@@ -1,0 +1,1278 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="04.05.04 失败案例复盘：为什么机器人项目会死, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>04.05.04 失败案例复盘：为什么机器人项目会死 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">04.05.04 失败案例复盘：为什么机器人项目会死</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/">04 应用与工程落地</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04-05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/">04.05 行业观察与案例复盘</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%BA%94%E7%94%A8/">
+                                <span class="chip bg-color">应用</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/">
+                                <span class="chip bg-color">工程落地</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E4%BA%A7%E5%93%81%E5%8C%96/">
+                                <span class="chip bg-color">产品化</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/">
+                                <span class="chip bg-color">行业观察与案例复盘</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/" class="post-category">
+                                04 应用与工程落地
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04-05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/" class="post-category">
+                                04.05 行业观察与案例复盘
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>04 应用与工程落地</strong> › <strong>04.05 行业观察与案例复盘</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>“为什么机器人项目会死？”行业里最常见的答案是”技术不够好”，但复盘几十个失败项目会发现，<strong>大多数死于非技术原因</strong>：现金流在获得商业牵引之前耗尽、单位经济性永远算不过来、需求太慢或细分市场太小、技术做出来的东西没人要（没有 product-market fit）、团队分裂、监管&#x2F;认证卡死。本文用<strong>竞争风险（competing risks）生存模型</strong>把这些死因写成各自的年风险率 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，总风险 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 给出生存函数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">Λ</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span></span></span>，每个死因的失败占比为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/Λ</span></span></span></span></span>。用一组示例性风险率（总风险 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.52</span></span></span></span></span>&#x2F;年，中位寿命 1.33 年）算得 3 年存活率 21.0%、现金耗尽占失败 28.8%、技术没有 PMF 占 23.1%、单位经济性 19.2%、需求 17.3%；把最大风险（现金）的风险率减半，3 年存活率从 21.0% 提到 26.3%——<strong>有节奏地融资、控制烧钱确实能续命，但没法消除其他死因</strong>。最后用一个”烧钱按月增长 5%”的跑道模型说明：招聘计划会让跑道从 14 个月缩到 11 个月。</p>
+<table>
+<thead>
+<tr>
+<th>死因（风险模式）</th>
+<th>典型信号</th>
+<th>早期预警指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现金在牵引前耗尽</td>
+<td>跑道 &lt; 6 个月、融资窗口关闭</td>
+<td>月度净烧钱、现金跑道</td>
+</tr>
+<tr>
+<td>技术&#x2F;产品没有 PMF</td>
+<td>demo 好看、客户不付费、复购差</td>
+<td>试点转付费率、续约率</td>
+</tr>
+<tr>
+<td>单位经济性不成立</td>
+<td>卖一台亏一台、售后吃掉毛利</td>
+<td>单台边际贡献、BOM 成本</td>
+</tr>
+<tr>
+<td>需求太慢&#x2F;细分太小</td>
+<td>销售周期长、TAM 缩水</td>
+<td>管道转化率、客单价、可服务市场</td>
+</tr>
+<tr>
+<td>团队分裂</td>
+<td>核心成员离职、决策僵局</td>
+<td>关键人离职率、决策周期</td>
+</tr>
+<tr>
+<td>监管&#x2F;认证卡住</td>
+<td>认证反复不通过、标准变更</td>
+<td>认证里程碑、整改轮次</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人行业的失败项目有很长的名单：从 1980 年代的工业机器人集成商、2000 年代的家用服务机器人，到 2010 年代的消费无人机、仓储机器人、协作机器人新创，再到 2020 年代的送货机器人与人形&#x2F;具身智能公司。复盘这些项目时，常被归因为”技术不成熟”，但细看会发现更常见的模式是：</p>
+<ol>
+<li><strong>在需求验证前就把钱花在”造机器人”上</strong>。硬件创业的”死亡谷”是：样机 → 小批量 → 量产之间的每一步都要大量现金（NRE、模具、认证、备货、产线），而客户付费往往在很后面。现金耗尽是最常见的直接死因。</li>
+<li><strong>“能跑”与”能赚钱”之间的差距</strong>。Demo 能抓一个方块，但客户要的是每天 16 小时、每周 6 天、可用率 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">95%</span></span></span></span></span> 的工位；单位经济性（售价 − BOM − 运维 − 售后）若为负，规模越大死得越快。</li>
+<li><strong>需求侧的误判</strong>。客户”感兴趣”与”愿意付费”之间差好几个数量级；试点转付费率低、销售周期长于跑道、细分市场的可服务单元被高估。</li>
+<li><strong>组织因素</strong>。创始人分歧、关键技术人员流失、研发与交付团队脱节、过度扩张的招聘让烧钱速度失控。</li>
+<li><strong>监管与安全</strong>。在人形&#x2F;医疗&#x2F;物流等强监管场景，认证未通过或标准变化会让交付时间表崩盘。</li>
+</ol>
+<p>把这些死因并排看，它们不是”谁先发生”的简单顺序问题，而是<strong>同时存在的风险</strong>——任何一条都可能在任何时刻把项目杀死。这正是生存分析里”竞争风险”的设定：项目存活时间 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 的风险函数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>，每个模式贡献一部分风险。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-竞争风险生存模型"><a href="#2-1-竞争风险生存模型" class="headerlink" title="2.1 竞争风险生存模型"></a>2.1 竞争风险生存模型</h4><p>设项目处于风险集中的时间 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span>（年），各死因 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 的风险率为常数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>（简化假设，实际可随时间分段）。总风险率 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，生存函数</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">exp</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord">−</span><span class="mord">Λ</span><span class="mord mathnormal">t</span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3em;vertical-align:-1.25em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∏</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord">−</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></div>
+<p>注意 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span> 是各死因对应生存函数的<strong>乘积</strong>——这是”风险并联”的含义：只要有一条风险发生，项目就死。中位寿命 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">50</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2/Λ</span></span></span></span></span>。某个死因最终导致的失败占比（cause-specific fraction）为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.6214em;vertical-align:-1.25em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Λ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.</span></span></span></span></span></div>
+<p>若针对某个死因采取缓解措施使其风险率乘以因子 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>，新的生存函数满足</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">new</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mop">exp</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">[</span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">t</span><span class="mord"><span class="delimsizing size1">]</span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>即在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span> 年、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.15</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span></span> 时生存率提高 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.225</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.25</span></span></span></span></span> 倍（21.0%→26.3%）。<strong>关键是：缓解一个死因只按它的风险率比例地提高生存率，不会消除其他死因</strong>——所以”融到下一轮”延长现金 runway 只能提高生存率约 25%，并不能让项目”稳了”。</p>
+<h4 id="2-2-烧钱增长下的跑道"><a href="#2-2-烧钱增长下的跑道" class="headerlink" title="2.2 烧钱增长下的跑道"></a>2.2 烧钱增长下的跑道</h4><p>前述 runway 模型假设月烧钱不变；实际上拿到融资后往往扩招，烧钱按月增长 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span></span>。第 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 个月现金</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0652em;vertical-align:-1.4138em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">[</span></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1247em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8747em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2247em;vertical-align:-0.35em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8747em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">]</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>算例：现金 4000 万、月烧 300 万、收入 20–40 万时：不增长跑道 14 个月；烧钱月增 3% 时 12 个月；月增 5% 且收入 40 万时 11 个月。<strong>“融到 6000 万可以多撑 20 个月”的算法在扩招后往往不成立</strong>——招聘、试点、认证、备货都会推高烧钱。</p>
+<h4 id="2-3-早期预警指标与复盘框架"><a href="#2-3-早期预警指标与复盘框架" class="headerlink" title="2.3 早期预警指标与复盘框架"></a>2.3 早期预警指标与复盘框架</h4><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>关键问题</th>
+<th>可量化预警</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>概念验证</td>
+<td>有没有人愿意为它付钱？</td>
+<td>付费试点数量、意向书转合同率</td>
+</tr>
+<tr>
+<td>Demo</td>
+<td>客户现场能否连续跑？</td>
+<td>现场可用率、任务成功率、干预次数</td>
+</tr>
+<tr>
+<td>小批试产</td>
+<td>单位经济性能不能站住？</td>
+<td>单台边际贡献、FPY、BOM 达成率</td>
+</tr>
+<tr>
+<td>规模化</td>
+<td>销售能不能覆盖获客成本？</td>
+<td>销售周期、复购&#x2F;续约率、CAC 回收期</td>
+</tr>
+<tr>
+<td>组织</td>
+<td>关键人是否在？</td>
+<td>核心岗位空缺天数、决策周期</td>
+</tr>
+</tbody></table>
+<p>复盘时建议用”五问法”：当时最依赖的假设是什么？它被验证&#x2F;证伪的证据是什么？哪一步没设退出条件？如果重来，哪个决策点会不同？以及——<strong>哪些是行业共性（谁都会遇到），哪些是团队特有（方法问题）</strong>。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-复盘流程"><a href="#3-1-复盘流程" class="headerlink" title="3.1 复盘流程"></a>3.1 复盘流程</h4><svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="a28" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="120" height="44" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="70" y="38" font-size="12" text-anchor="middle" fill="#1e3a8a">事实梳理</text>
+  <text x="70" y="53" font-size="11" text-anchor="middle" fill="#475467">时间线、钱、人、客户</text>
+  <rect x="160" y="20" width="130" height="44" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="225" y="38" font-size="12" text-anchor="middle" fill="#1e3a8a">死因归类</text>
+  <text x="225" y="53" font-size="11" text-anchor="middle" fill="#475467">竞争风险六类</text>
+  <rect x="320" y="20" width="140" height="44" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="390" y="38" font-size="12" text-anchor="middle" fill="#1e3a8a">风险率与占比</text>
+  <text x="390" y="53" font-size="11" text-anchor="middle" fill="#475467">λ/Λ → 在哪类死因上</text>
+  <rect x="490" y="20" width="160" height="44" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="570" y="38" font-size="12" text-anchor="middle" fill="#14532d">可迁移教训</text>
+  <text x="570" y="53" font-size="11" text-anchor="middle" fill="#14532d">早期预警 + 退出条件</text>
+  <line x1="130" y1="42" x2="158" y2="42" stroke="#2563eb" stroke-width="2" marker-end="url(#a28)"/>
+  <line x1="290" y1="42" x2="318" y2="42" stroke="#2563eb" stroke-width="2" marker-end="url(#a28)"/>
+  <line x1="460" y1="42" x2="488" y2="42" stroke="#2563eb" stroke-width="2" marker-end="url(#a28)"/>
+
+  <rect x="160" y="105" width="200" height="46" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="260" y="125" font-size="12" text-anchor="middle" fill="#7c2d12">现金 runway 监控</text>
+  <text x="260" y="141" font-size="11" text-anchor="middle" fill="#78350f">月烧 × (1+β) → 续命</text>
+  <rect x="380" y="105" width="250" height="46" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="505" y="125" font-size="12" text-anchor="middle" fill="#7c2d12">需求与单位经济验证</text>
+  <text x="505" y="141" font-size="11" text-anchor="middle" fill="#78350f">付费试点、单台贡献、续约率</text>
+  <text x="30" y="190" font-size="12" fill="#101828">S(t) = exp(−Λt)，Λ = Σ λ_m；π_m = λ_m / Λ；中位寿命 = ln2 / Λ</text>
+  <text x="30" y="213" font-size="12" fill="#475467">缓解一个死因：S_new/S = exp[(1−α)λ_m t] —— 只按比例改善，不消除其他风险</text>
+  <text x="30" y="236" font-size="12" fill="#475467">复盘的价值：把"运气不好"翻译成"哪个假设、哪个预警、哪个退出条件"</text>
+</svg>
+
+<h4 id="3-2-算法步骤"><a href="#3-2-算法步骤" class="headerlink" title="3.2 算法步骤"></a>3.2 算法步骤</h4><ol>
+<li>事实梳理：项目时间线、融资与烧钱、人员变化、客户试点与合同、关键里程碑；数据来自公开信息或内部复盘。</li>
+<li>把直接死因归入六类竞争风险（现金、PMF、单位经济、需求、团队、监管），估计每类的年化风险率（可用同类项目的先验 + 本项目实际情况）。</li>
+<li>算 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 与中位寿命；比较”最大的干预杠杆是什么”（按 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 或 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 排序）。</li>
+<li>评估缓解：若把某风险率降到一半，生存率能提高多少；不要只盯一个风险。</li>
+<li>输出可迁移的教训：每个阶段该有哪些预警指标、退出条件与”止损线”（如”12 个月内没有 N 个付费试点就转向&#x2F;关停”）。</li>
+</ol>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Robot project post-mortem: competing-risks survival and runway.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Models project death as competing exponential hazards (technical,</span></span><br><span class="line"><span class="string">unit economics, cash, demand, team, regulatory), computes survival</span></span><br><span class="line"><span class="string">and the share of failures attributable to each mode, shows the effect</span></span><br><span class="line"><span class="string">of halving the top mode, and estimates cash runway under a burn ramp.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># (mode, annual hazard rate) - illustrative values for a deep-tech</span></span><br><span class="line"><span class="comment"># robotics startup in its first product cycle.</span></span><br><span class="line">HAZARDS = [</span><br><span class="line">    (<span class="string">&quot;technical_no_product_market_fit&quot;</span>, <span class="number">0.12</span>),</span><br><span class="line">    (<span class="string">&quot;unit_economics_never_closes&quot;</span>, <span class="number">0.10</span>),</span><br><span class="line">    (<span class="string">&quot;cash_runs_out_before_traction&quot;</span>, <span class="number">0.15</span>),</span><br><span class="line">    (<span class="string">&quot;demand_too_slow_or_vertical_too_small&quot;</span>, <span class="number">0.09</span>),</span><br><span class="line">    (<span class="string">&quot;team_or_cofounder_breakup&quot;</span>, <span class="number">0.035</span>),</span><br><span class="line">    (<span class="string">&quot;regulatory_or_certification_block&quot;</span>, <span class="number">0.025</span>),</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">survival</span>(<span class="params">t_years: <span class="built_in">float</span>, hazards: <span class="built_in">list</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Survival probability of a competing-risks exponential model.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        t_years: Time horizon, years.</span></span><br><span class="line"><span class="string">        hazards: list of (mode, annual_rate).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Probability the project is still alive at t, exp(-Lambda t),</span></span><br><span class="line"><span class="string">        with Lambda the sum of the mode hazards.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Raises:</span></span><br><span class="line"><span class="string">        ValueError: If t_years is negative or any rate is negative.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> t_years &lt; <span class="number">0.0</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;t_years must be non-negative&quot;</span>)</span><br><span class="line">    total = <span class="number">0.0</span></span><br><span class="line">    <span class="keyword">for</span> _, rate <span class="keyword">in</span> hazards:</span><br><span class="line">        <span class="keyword">if</span> rate &lt; <span class="number">0.0</span>:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&quot;hazard rates must be non-negative&quot;</span>)</span><br><span class="line">        total += rate</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">float</span>(np.exp(-total * t_years))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">failure_shares</span>(<span class="params">hazards: <span class="built_in">list</span></span>) -&gt; <span class="built_in">list</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Share of failures attributable to each mode (proportional hazards).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        hazards: list of (mode, annual_rate).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        List of (mode, share) sorted by share descending.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    total = <span class="built_in">sum</span>(r <span class="keyword">for</span> _, r <span class="keyword">in</span> hazards)</span><br><span class="line">    items = [(m, r / total) <span class="keyword">for</span> m, r <span class="keyword">in</span> hazards]</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">sorted</span>(items, key=<span class="keyword">lambda</span> x: -x[<span class="number">1</span>])</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">mitigate</span>(<span class="params">hazards: <span class="built_in">list</span>, mode: <span class="built_in">str</span>, factor: <span class="built_in">float</span></span>) -&gt; <span class="built_in">list</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return hazards with one mode&#x27;s rate multiplied by factor.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        hazards: list of (mode, annual_rate).</span></span><br><span class="line"><span class="string">        mode: Mode to change.</span></span><br><span class="line"><span class="string">        factor: Multiplier in [0, 1]; 0.5 halves the hazard.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        New list of (mode, annual_rate).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Raises:</span></span><br><span class="line"><span class="string">        KeyError: If the mode is not found.</span></span><br><span class="line"><span class="string">        ValueError: If factor is outside [0, 1].</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> <span class="number">0.0</span> &lt;= factor &lt;= <span class="number">1.0</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;factor must be in [0, 1]&quot;</span>)</span><br><span class="line">    names = [m <span class="keyword">for</span> m, _ <span class="keyword">in</span> hazards]</span><br><span class="line">    <span class="keyword">if</span> mode <span class="keyword">not</span> <span class="keyword">in</span> names:</span><br><span class="line">        <span class="keyword">raise</span> KeyError(<span class="string">f&quot;unknown mode: <span class="subst">&#123;mode&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> [(m, r * factor <span class="keyword">if</span> m == mode <span class="keyword">else</span> r) <span class="keyword">for</span> m, r <span class="keyword">in</span> hazards]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">runway</span>(<span class="params">cash: <span class="built_in">float</span>, monthly_burn: <span class="built_in">float</span>, burn_growth: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">           monthly_revenue: <span class="built_in">float</span> = <span class="number">0.0</span>, gm: <span class="built_in">float</span> = <span class="number">0.4</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Months of runway with growing burn and revenue.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        cash: Current cash.</span></span><br><span class="line"><span class="string">        monthly_burn: Current monthly operating cost.</span></span><br><span class="line"><span class="string">        burn_growth: Monthly growth rate of the burn (hiring, pilot</span></span><br><span class="line"><span class="string">            builds, tooling).</span></span><br><span class="line"><span class="string">        monthly_revenue: Current monthly revenue.</span></span><br><span class="line"><span class="string">        gm: Gross margin on revenue.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Months until cash reaches zero (capped at 600).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Raises:</span></span><br><span class="line"><span class="string">        ValueError: If burn_growth is negative.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> burn_growth &lt; <span class="number">0.0</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;burn_growth must be non-negative&quot;</span>)</span><br><span class="line">    m = <span class="number">0</span></span><br><span class="line">    <span class="keyword">while</span> cash &gt; <span class="number">0.0</span> <span class="keyword">and</span> m &lt; <span class="number">600</span>:</span><br><span class="line">        burn = monthly_burn * (<span class="number">1.0</span> + burn_growth) ** m</span><br><span class="line">        rev = monthly_revenue * (<span class="number">1.05</span>) ** m</span><br><span class="line">        cash -= burn - rev * gm</span><br><span class="line">        m += <span class="number">1</span></span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">float</span>(m)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="keyword">for</span> years <span class="keyword">in</span> (<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">5.0</span>):</span><br><span class="line">        s = survival(years, HAZARDS)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;survival at <span class="subst">&#123;years:<span class="number">.0</span>f&#125;</span> yr = <span class="subst">&#123;s * <span class="number">100</span>:<span class="number">.1</span>f&#125;</span>%&quot;</span>)</span><br><span class="line">    lam = <span class="built_in">sum</span>(r <span class="keyword">for</span> _, r <span class="keyword">in</span> HAZARDS)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;total hazard = <span class="subst">&#123;lam:<span class="number">.2</span>f&#125;</span>/yr (median life = &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;np.log(<span class="number">2</span>) / lam:<span class="number">.2</span>f&#125;</span> yr)&quot;</span>)</span><br><span class="line"></span><br><span class="line">    shares = failure_shares(HAZARDS)</span><br><span class="line">    <span class="keyword">for</span> mode, sh <span class="keyword">in</span> shares:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  <span class="subst">&#123;mode:46s&#125;</span> <span class="subst">&#123;sh * <span class="number">100</span>:<span class="number">4.1</span>f&#125;</span>% of failures&quot;</span>)</span><br><span class="line"></span><br><span class="line">    top = shares[<span class="number">0</span>][<span class="number">0</span>]</span><br><span class="line">    fixed = mitigate(HAZARDS, top, <span class="number">0.5</span>)</span><br><span class="line">    s3 = survival(<span class="number">3.0</span>, HAZARDS)</span><br><span class="line">    s3f = survival(<span class="number">3.0</span>, fixed)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;halving &#x27;<span class="subst">&#123;top&#125;</span>&#x27; hazard: 3-yr survival &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;s3 * <span class="number">100</span>:<span class="number">.1</span>f&#125;</span>% -&gt; <span class="subst">&#123;s3f * <span class="number">100</span>:<span class="number">.1</span>f&#125;</span>%&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> s3f &gt; s3</span><br><span class="line"></span><br><span class="line">    fixed_tech = mitigate(HAZARDS, <span class="string">&quot;technical_no_product_market_fit&quot;</span>,</span><br><span class="line">                          <span class="number">0.5</span>)</span><br><span class="line">    s3t = survival(<span class="number">3.0</span>, fixed_tech)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;halving technical hazard: 3-yr survival &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;s3t * <span class="number">100</span>:<span class="number">.1</span>f&#125;</span>% (vs <span class="subst">&#123;s3f * <span class="number">100</span>:<span class="number">.1</span>f&#125;</span>% for cash)&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> s3f &gt; s3t</span><br><span class="line">    ratio = np.exp(<span class="number">0.5</span> * <span class="number">0.15</span> * <span class="number">3.0</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;expected survival ratio from halving cash hazard: &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;ratio:<span class="number">.3</span>f&#125;</span> (got <span class="subst">&#123;s3f / s3:<span class="number">.3</span>f&#125;</span>)&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> <span class="built_in">abs</span>(s3f / s3 - ratio) &lt; <span class="number">1e-9</span></span><br><span class="line"></span><br><span class="line">    r0 = runway(<span class="number">4.0e7</span>, <span class="number">3.0e6</span>, burn_growth=<span class="number">0.0</span>)</span><br><span class="line">    r1 = runway(<span class="number">4.0e7</span>, <span class="number">3.0e6</span>, burn_growth=<span class="number">0.03</span>,</span><br><span class="line">                monthly_revenue=<span class="number">0.2e6</span>)</span><br><span class="line">    r2 = runway(<span class="number">4.0e7</span>, <span class="number">3.0e6</span>, burn_growth=<span class="number">0.05</span>,</span><br><span class="line">                monthly_revenue=<span class="number">0.4e6</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;runway: flat burn=<span class="subst">&#123;r0:<span class="number">.0</span>f&#125;</span> mo, burn +3%/mo=<span class="subst">&#123;r1:<span class="number">.0</span>f&#125;</span> mo, &quot;</span></span><br><span class="line">          <span class="string">f&quot;burn +5%/mo with revenue=<span class="subst">&#123;r2:<span class="number">.0</span>f&#125;</span> mo&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> r0 &gt; r1</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;hiring plan that grows burn 5%/mo: runway / flat = &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;r2 / r0:<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">survival at 1 yr = 59.5%</span><br><span class="line">survival at 2 yr = 35.3%</span><br><span class="line">survival at 3 yr = 21.0%</span><br><span class="line">survival at 5 yr = 7.4%</span><br><span class="line">total hazard = 0.52/yr (median life = 1.33 yr)</span><br><span class="line">  cash_runs_out_before_traction                  28.8% of failures</span><br><span class="line">  technical_no_product_market_fit                23.1% of failures</span><br><span class="line">  unit_economics_never_closes                    19.2% of failures</span><br><span class="line">  demand_too_slow_or_vertical_too_small          17.3% of failures</span><br><span class="line">  team_or_cofounder_breakup                       6.7% of failures</span><br><span class="line">  regulatory_or_certification_block               4.8% of failures</span><br><span class="line">halving &#x27;cash_runs_out_before_traction&#x27; hazard: 3-yr survival 21.0% -&gt; 26.3%</span><br><span class="line">halving technical hazard: 3-yr survival 25.2% (vs 26.3% for cash)</span><br><span class="line">expected survival ratio from halving cash hazard: 1.252 (got 1.252)</span><br><span class="line">runway: flat burn=14 mo, burn +3%/mo=12 mo, burn +5%/mo with revenue=11 mo</span><br><span class="line">hiring plan that grows burn 5%/mo: runway / flat = 0.79</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：六类风险率合计 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.52</span></span></span></span></span>&#x2F;年，中位寿命仅 1.33 年；生存率 1 年 59.5%、2 年 35.3%、3 年 21.0%、5 年 7.4%——<strong>“活过三年”在示例假设下只有五分之一</strong>（这些风险率是示例性先验，不是行业统计）。失败占比排序：现金耗尽 28.8% &gt; 技术没有 PMF 23.1% &gt; 单位经济性 19.2% &gt; 需求 17.3% &gt; 团队 6.7% &gt; 监管 4.8%——<strong>现金与技术 PMF 合计超过一半</strong>，说明”融资节奏”与”尽早验证客户付费”是两项最高杠杆的工作。把现金风险减半后 3 年生存率从 21.0% 升到 26.3%（比值 1.252，与解析式 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.5</span><span class="mbin mtight">×</span><span class="mord mtight">0.15</span><span class="mbin mtight">×</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.252</span></span></span></span></span> 一致）；把技术风险减半只到 25.2%——<strong>缓解只在被缓解的那个风险上起作用，且效果按比例而非”翻倍”</strong>。跑道：4000 万现金、月烧 300 万时平烧 14 个月，烧钱月增 3% 降到 12 个月，月增 5% 且月收入 40 万时 11 个月（仅为平烧的 0.79）——<strong>“融资后扩招”是最常见的自加速死亡方式</strong>。</p>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>别把”技术不行”当默认答案</strong>：复盘先看钱、客户与市场；技术往往是次要原因或被归因偏差放大。</li>
+<li><strong>不要在一个死因上花全部精力</strong>：缓解一个风险只提高对应比例，其他死因仍在；生存率是乘积。</li>
+<li><strong>把假设写出来</strong>：复盘的价值在于把”运气不好”翻译为”哪个假设没验证、哪个预警没设、哪个退出条件没执行”；否则无法迁移到下一个项目。</li>
+<li><strong>设置止损线（kill criteria）</strong>：立项时定好”若 12 个月内未达到 X 就关停&#x2F;转型”的条件；没有止损线的项目往往在现金耗尽前都在”再给一次机会”。</li>
+<li><strong>跑道要盯”净烧钱增长率”</strong>：融资后最常见的是招人导致烧钱按 3%–5%&#x2F;月增长，把预期的”24 个月跑道”压缩到 12–15 个月。</li>
+<li><strong>试点转付费率</strong>：客户”感兴趣的试点”与”付费续约”之间差距巨大；把”有多少客户在试点后付费”当作 PMF 的硬指标，而不是 demo 的好评。</li>
+<li><strong>组织风险早识别</strong>：联合创始人方向分歧、关键工程师离职要求在早期就通过股权&#x2F;治理&#x2F;职责分工处理，而不是等到危机。</li>
+<li><strong>监管时间要当作”最坏情况下的关键路径”</strong>：认证整改的轮次与周期常常翻倍，排期时应单列并有备选方案（见 04.04.07）。</li>
+<li><strong>对数据保持谦逊</strong>：本文的 hazard 数值是示例，不是统计事实；真实复盘应以同行业、同阶段的样本统计为基础。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>机器人项目的失败是多种竞争风险共同作用的结果：用年化风险率 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 对现金、技术 PMF、单位经济性、需求、团队与监管六类死因建模，生存函数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">Λ</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span></span></span>、失败占比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/Λ</span></span></span></span></span>，可以定量比较干预杠杆——示例中现金耗尽占 28.8%、把它的风险减半可把 3 年生存率从 21.0% 提到 26.3%。烧钱增长模型说明”融资后扩招”会让跑道大幅缩短。复盘的产出应是可迁移的预警指标与止损线，而不是一句”技术不成熟”。延伸方向包括对失败案例的公开数据库进行统计、用生存分析比较不同商业模式的风险结构、以及把风险登记册（04.04.07）与投资决策结合。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="04-章通用"><a href="#04-章通用" class="headerlink" title="04 章通用"></a>04 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>ISO 10218-1&#x2F;-2:2011, <em>Robots and robotic devices — Safety requirements for industrial robots</em>.</li>
+<li>ISO&#x2F;TS 15066:2016, <em>Collaborative robots — Safety requirements</em>.</li>
+<li>GB 26860-2011, 《电力安全工作规程 发电厂和变电站电气部分》.</li>
+<li>Mike Wilson, <em>Implementation of Robot Systems: An Introduction to Robotics, Automation, and Successful Systems Integration in Manufacturing</em>, Butterworth-Heinemann, 2014.</li>
+<li>Bruno Siciliano et al., <em>Robotics: Modelling, Planning and Control</em>, Springer, 2009.</li>
+</ul>
+<p><strong>论文</strong></p>
+<ul>
+<li>Macenski et al., “Robot Operating System 2: Design, architecture, and uses in the wild”, Science Robotics, 2022.</li>
+<li>Mahler et al., “Dex-Net 2.0: Deep Learning to Plan Robust Grasps”, RSS, 2017.</li>
+<li>Morrison et al., “Cartman: The low-cost Cartesian Manipulator that won the Amazon Robotics Challenge”, ICRA, 2018.</li>
+<li>Kalakrishnan et al., “Learning force control policies for compliant manipulation”, IROS, 2011.</li>
+<li>O’Neill et al., “Open X-Embodiment: Robotic Learning Datasets and RT-X Models”, ICRA, 2024.</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>MoveIt 2 — <a target="_blank" rel="noopener" href="https://moveit.picknik.ai/">https://moveit.picknik.ai</a></li>
+<li>Nav2 — <a target="_blank" rel="noopener" href="https://docs.nav2.org/">https://docs.nav2.org</a></li>
+<li>ROS-Industrial — <a target="_blank" rel="noopener" href="https://rosindustrial.org/">https://rosindustrial.org</a></li>
+<li>LeRobot — <a target="_blank" rel="noopener" href="https://github.com/huggingface/lerobot">https://github.com/huggingface/lerobot</a></li>
+<li>Open Dynamic Robot Initiative — <a target="_blank" rel="noopener" href="https://open-dynamic-robot-initiative.github.io/">https://open-dynamic-robot-initiative.github.io</a></li>
+<li>LEAP Hand — <a target="_blank" rel="noopener" href="https://leaphand.com/">https://leaphand.com</a></li>
+</ul>
+<h3 id="04-05-04-专属"><a href="#04-05-04-专属" class="headerlink" title="04.05.04 专属"></a>04.05.04 专属</h3><p><strong>教材与专著</strong></p>
+<ul>
+<li>Clayton M. Christensen et al., <em>The Innovator’s Solution</em>, Harvard Business School Press, 2003 — 创新失败与市场假设的数据。</li>
+<li>Rita Gunther McGrath &amp; Ian MacMillan, <em>Discovery-Driven Growth</em>, Harvard Business Press, 2009 — 用”假设—检验—止损”管理不确定项目。</li>
+<li>Steve Blank, <em>Why the Lean Start-Up Changes Everything</em>, Harvard Business Review, 2013 — 客户验证与转型（pivot）方法。</li>
+<li>国家标准化管理委员会, GB&#x2F;T 27908-2011 《质量管理体系 项目风险管理应用指南》相关参考。</li>
+</ul>
+<p><strong>论文与报告</strong></p>
+<ul>
+<li>CB Insights, <em>The Top Reasons Startups Fail</em>（历年更新）— 创业失败原因调查（常引用的统计来源）。</li>
+<li>IEEE Spectrum Robotics 专栏关于机器人初创公司兴衰的专题评论（多篇，按年份）— <a target="_blank" rel="noopener" href="https://spectrum.ieee.org/robotics">https://spectrum.ieee.org/robotics</a></li>
+<li>McGrath, <em>Discovery-Driven Growth</em>, 2009 — 假设驱动的项目管理。</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>CB Insights 报告 — <a target="_blank" rel="noopener" href="https://www.cbinsights.com/">https://www.cbinsights.com</a></li>
+<li>统计生存分析工具（R <code>survival</code> &#x2F; Python <code>lifelines</code>）— <a target="_blank" rel="noopener" href="https://lifelines.readthedocs.io/">https://lifelines.readthedocs.io</a></li>
+<li>公开的机器人公司融资与倒闭时间线（媒体数据库）— 行业新闻与维基百科。</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04.05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/04.05.03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E5%88%9B%E4%B8%9A%E5%85%AC%E5%8F%B8%E4%B8%8E%E6%8A%80%E6%9C%AF%E6%A0%88%E6%8B%86%E8%A7%A3/" title="04.05.03 具身智能创业公司与技术栈拆解">具身智能创业公司与技术栈拆解</a></li>
+<li><a href="/BlogNotes/2026/12/16/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04.05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/04.05.01-%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A7%E4%B8%9A%E7%8E%B0%E7%8A%B6%E4%B8%8E%E8%B7%AF%E7%BA%BF%E5%88%86%E6%AD%A7/" title="04.05.01 人形机器人产业现状与路线分歧">人形机器人产业现状与路线分歧</a></li>
+<li><a href="/BlogNotes/2026/12/16/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04.04-%E4%BA%A7%E5%93%81%E5%8C%96%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86/04.04.07-%E9%A1%B9%E7%9B%AE%E6%8E%92%E6%9C%9F%E3%80%81%E9%87%8C%E7%A8%8B%E7%A2%91%E4%B8%8E%E9%A3%8E%E9%99%A9%E7%99%BB%E8%AE%B0/" title="04.04.07 项目排期、里程碑与风险登记">项目排期、里程碑与风险登记</a></li>
+<li><a href="/BlogNotes/2026/12/16/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04.04-%E4%BA%A7%E5%93%81%E5%8C%96%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86/04.04.05-%E4%BB%8E-Demo-%E5%88%B0%E9%87%8F%E4%BA%A7%E7%9A%84%E9%B8%BF%E6%B2%9F%E6%B8%85%E5%8D%95/" title="04.04.05 从 Demo 到量产的鸿沟清单">从 Demo 到量产的鸿沟清单</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04.05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/04.05.04-%E5%A4%B1%E8%B4%A5%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%A1%B9%E7%9B%AE%E4%BC%9A%E6%AD%BB/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04.05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/04.05.04-%E5%A4%B1%E8%B4%A5%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%A1%B9%E7%9B%AE%E4%BC%9A%E6%AD%BB/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%BA%94%E7%94%A8/">
+                                    <span class="chip bg-color">应用</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/">
+                                    <span class="chip bg-color">工程落地</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E4%BA%A7%E5%93%81%E5%8C%96/">
+                                    <span class="chip bg-color">产品化</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/">
+                                    <span class="chip bg-color">行业观察与案例复盘</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.01-%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%BD%93%E7%B3%BB/05.01.01-%E4%B8%89%E9%81%8D%E8%AF%BB%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84%E5%8C%96%E7%AC%94%E8%AE%B0%E6%A8%A1%E6%9D%BF/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/2.jpg" class="responsive-img" alt="05.01.01 三遍读法与结构化笔记模板">
+                        
+                        <span class="card-title">05.01.01 三遍读法与结构化笔记模板</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-01-%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%BD%93%E7%B3%BB/" class="post-category">
+                                    05.01 论文阅读体系
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%BD%93%E7%B3%BB/">
+                        <span class="chip bg-color">论文阅读体系</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%B8%89%E9%81%8D%E8%AF%BB%E6%B3%95/">
+                        <span class="chip bg-color">三遍读法</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%BB%93%E6%9E%84%E5%8C%96%E7%AC%94%E8%AE%B0/">
+                        <span class="chip bg-color">结构化笔记</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/">
+                        <span class="chip bg-color">论文阅读</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04.05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/04.05.03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E5%88%9B%E4%B8%9A%E5%85%AC%E5%8F%B8%E4%B8%8E%E6%8A%80%E6%9C%AF%E6%A0%88%E6%8B%86%E8%A7%A3/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/16.jpg" class="responsive-img" alt="04.05.03 具身智能创业公司与技术栈拆解">
+                        
+                        <span class="card-title">04.05.03 具身智能创业公司与技术栈拆解</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/" class="post-category">
+                                    04 应用与工程落地
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/04-%E5%BA%94%E7%94%A8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/04-05-%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/" class="post-category">
+                                    04.05 行业观察与案例复盘
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%BA%94%E7%94%A8/">
+                        <span class="chip bg-color">应用</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0/">
+                        <span class="chip bg-color">工程落地</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BA%A7%E5%93%81%E5%8C%96/">
+                        <span class="chip bg-color">产品化</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F%E4%B8%8E%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98/">
+                        <span class="chip bg-color">行业观察与案例复盘</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

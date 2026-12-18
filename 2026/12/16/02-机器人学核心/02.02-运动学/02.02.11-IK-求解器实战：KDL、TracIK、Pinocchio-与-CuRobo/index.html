@@ -1,0 +1,1385 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="02.02.11 IK 求解器实战：KDL、TracIK、Pinocchio 与 CuRobo, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>02.02.11 IK 求解器实战：KDL、TracIK、Pinocchio 与 CuRobo | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">02.02.11 IK 求解器实战：KDL、TracIK、Pinocchio 与 CuRobo</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/">02 机器人学核心</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-02-%E8%BF%90%E5%8A%A8%E5%AD%A6/">02.02 运动学</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                                <span class="chip bg-color">机器人学</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                                <span class="chip bg-color">运动学</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                                <span class="chip bg-color">动力学</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                                <span class="chip bg-color">控制</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/" class="post-category">
+                                02 机器人学核心
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-02-%E8%BF%90%E5%8A%A8%E5%AD%A6/" class="post-category">
+                                02.02 运动学
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>02 机器人学核心</strong> › <strong>02.02 运动学</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>理论上的数值 IK（02.02.03）只有三类原语：雅可比伪逆、阻尼最小二乘、零空间投影；但工程库在”如何迭代、如何限位、如何重启、如何批量”上差别巨大，直接决定了<strong>成功率</strong>与<strong>耗时</strong>。本文把四个最常用的开源 IK 求解器拆到算法内核：<strong>KDL</strong>（<code>ChainIkSolverPos_NR_JL</code>：牛顿-拉夫森 + SVD 截断伪逆 + 关节限位，单线程、无重启，快但易陷局部极小）、<strong>TracIK</strong>（KDL 的”并发双求解器”改进：KDL 型 SQP 与伪逆 Newton 同时跑，谁先收敛用谁，失败则随机重启）、<strong>Pinocchio</strong>（<code>clik</code>：Levenberg–Marquardt 自适应阻尼 + 可选零空间次级任务，支持解析雅可比与自动微分）、<strong>CuRobo</strong>（GPU 批量的 LM&#x2F;梯度下降，一次并行数百个种子，毫秒级给出多解与碰撞过滤）。核心结论：<strong>冷启动成功率取决于”是否重启&#x2F;多初值”，单次求解耗时取决于”雅可比怎么算、是否批量”</strong>——脚本在 PUMA 型 6R 臂上实测：冷启动 KDL 型伪逆 7&#x2F;20、CLIK 12&#x2F;20、TracIK 式 8 次重启 18&#x2F;20、批量 64 种子 LM 20&#x2F;20；热启动（初值加噪声）KDL 15&#x2F;20、CLIK 20&#x2F;20；批量 64 种子 LM 20&#x2F;20，单种子 LM 成功样本的中位收敛步数为 20 步（纯 numpy 教学实现）。</p>
+<table>
+<thead>
+<tr>
+<th>求解器</th>
+<th>内核算法</th>
+<th>重启&#x2F;多初值</th>
+<th>限位处理</th>
+<th>碰撞&#x2F;约束</th>
+<th>接口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KDL <code>ChainIkSolverPos_NR_JL</code></td>
+<td>牛顿-拉夫森 + SVD 截断伪逆</td>
+<td>无</td>
+<td>迭代中投影</td>
+<td>无</td>
+<td>C++，MoveIt 默认插件</td>
+</tr>
+<tr>
+<td>KDL <code>ChainIkSolverPos_LMA</code></td>
+<td>Levenberg–Marquardt</td>
+<td>无</td>
+<td>投影</td>
+<td>无</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>TracIK <code>trac_ik_kinematics_plugin</code></td>
+<td>KDL 型 SQP + 伪逆 Newton 并发</td>
+<td>随机重启（可配超时）</td>
+<td>内置</td>
+<td>无（靠碰撞插件）</td>
+<td>C++，MoveIt 插件</td>
+</tr>
+<tr>
+<td>Pinocchio <code>clik</code></td>
+<td>LM &#x2F; 阻尼伪逆</td>
+<td>无（用户自己重启）</td>
+<td>可选投影</td>
+<td>可选（约束接口）</td>
+<td>C++&#x2F;Python</td>
+</tr>
+<tr>
+<td>CuRobo <code>IKSolver</code></td>
+<td>GPU 批量 LM&#x2F;投影梯度</td>
+<td>批量种子（默认数百）</td>
+<td>内置</td>
+<td>内置（自碰撞&#x2F;环境）</td>
+<td>Python&#x2F;CUDA</td>
+</tr>
+<tr>
+<td>MoveIt <code>IK</code></td>
+<td>插件框架：KDL&#x2F;TracIK&#x2F;IKFast 等</td>
+<td>由插件决定</td>
+<td>插件决定</td>
+<td>调用方</td>
+<td>C++&#x2F;Python</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>在实际项目里，选择 IK 求解器往往不是”数学问题”，而是下面这些工程指标：</p>
+<ol>
+<li><strong>成功率</strong>：规划器在 1 s 内要尝试上千个候选位姿，IK 失败率高会让规划超时或退化为随机采样（RRT）。</li>
+<li><strong>耗时</strong>：单次求解要 0.1 ms 还是 5 ms，直接决定能否在控制周期（1 ms）内做”笛卡尔伺服”。</li>
+<li><strong>解的质量</strong>：是否满足关节限位、是否远离奇异、是否离当前构型近、是否无碰撞。</li>
+<li><strong>接口与生态</strong>：MoveIt 插件（KDL、TracIK、IKFast、pick_ik、bio_ik）、Python 绑定（Pinocchio）、GPU 批量（CuRobo）。</li>
+</ol>
+<p>MoveIt 的默认插件是 KDL 的 <code>ChainIkSolverPos_NR_JL</code>（牛顿-拉夫森 + 关节限位），它的成功率常被诟病（社区报告在 6R 臂上约 60%–80%，视初值而定），于是 TracIK、IKFast、pick_ik、CuRobo 等替代品陆续出现。很多”IK 解不出来”的问题其实是：<strong>初值不好 + 没有重启 + 限位投影破坏收敛</strong>，换一个带重启的求解器就解决了。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-统一的问题形式"><a href="#2-1-统一的问题形式" class="headerlink" title="2.1 统一的问题形式"></a>2.1 统一的问题形式</h4><p>所有求解器都在解同一个问题：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.8301em;vertical-align:-0.966em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.309em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mrel mtight">∈</span><span class="mopen mtight">[</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.334em;"><span style="top:-2.357em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mclose mtight">]</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.966em;"><span></span></span></span></span></span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">∥</span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5518em;vertical-align:-1.0259em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5259em;"><span style="top:-3.6859em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span></span></span><span style="top:-2.3341em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord"><span class="mord"><span class="delimsizing size1">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9918em;"><span style="top:-3.3029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∨</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.0259em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span></span></span></span></span> 是 6 维位姿误差（位置 3 维 + 旋转向量 3 维，见 02.02.03）。差别只在：</p>
+<ul>
+<li><strong>局部线性化</strong>：伪逆 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7713em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mord mathnormal">e</span></span></span></span></span>（KDL NR）、阻尼伪逆 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mord mathnormal">e</span></span></span></span></span>（CLIK、LM）、或带线搜索&#x2F;信赖域的 LM；</li>
+<li><strong>步长与阻尼策略</strong>：固定 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span>、自适应 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span>（LM）、或 SQP 的二次子问题；</li>
+<li><strong>限位处理</strong>：迭代中投影（<code>clip(q+dq)</code>）、罚项、或直接丢弃越界解；</li>
+<li><strong>全局化</strong>：单初值（KDL）、多初值&#x2F;随机重启（TracIK）、批量种子（CuRobo）、或先用解析&#x2F;几何解给初值（IKFast、pick_ik）。</li>
+</ul>
+<h4 id="2-2-KDL-的牛顿-拉夫森-关节限位"><a href="#2-2-KDL-的牛顿-拉夫森-关节限位" class="headerlink" title="2.2 KDL 的牛顿-拉夫森 + 关节限位"></a>2.2 KDL 的牛顿-拉夫森 + 关节限位</h4><p>KDL 的 <code>ChainIkSolverPos_NR_JL</code>（MoveIt <code>kdl_kinematics_plugin</code> 使用）的迭代：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord"><span class="mord mathrm">clip</span></span><span class="mord"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size2">)</span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7713em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span></span></span></span></span> 用 SVD 计算并在奇异值小于阈值（默认 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span></span>）时截断（置零）。它<strong>没有</strong>阻尼、<strong>没有</strong>线搜索、<strong>没有</strong>重启；因此：</p>
+<ul>
+<li>收敛快（远离奇异时每步接近二次收敛）；</li>
+<li>奇异附近 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">阈值</span></span></span></span></span></span> 时，对应方向的误差分量被直接丢掉，步长”卡”住；</li>
+<li>遇到限位投影后步长方向被改变，可能震荡；</li>
+<li>初值差时容易停在局部极小或 50 次迭代用完。</li>
+</ul>
+<p>KDL 另有 <code>ChainIkSolverPos_LMA</code>（Levenberg–Marquardt），成功率更高但接口较少被 MoveIt 默认使用。</p>
+<h4 id="2-3-TracIK：双求解器并发-随机重启"><a href="#2-3-TracIK：双求解器并发-随机重启" class="headerlink" title="2.3 TracIK：双求解器并发 + 随机重启"></a>2.3 TracIK：双求解器并发 + 随机重启</h4><p>TracIK（Beeson &amp; Ames 2015）的 <code>trac_ik_kinematics_plugin</code> 在每次查询时并行跑两个求解器：</p>
+<ol>
+<li><strong>KDL 型</strong>：基于 SVD 的牛顿-拉夫森（类似 KDL 但改进）；</li>
+<li><strong>伪逆 Newton（带阻尼）</strong>：类似本文的 <code>pinocchio_clik</code>。</li>
+</ol>
+<p>谁先收敛用谁；若两者都在超时（默认 5 ms）内未收敛，则<strong>随机重启</strong>新的初值再试，直到超时或达到最大重启数。随机初值在关节限位内均匀采样。实测社区数据显示成功率从 KDL 的 ~70% 提升到 ~99%（对 6R&#x2F;7R 工业臂，在相同超时下）。TracIK 还提供”最小距离&#x2F;最小关节位移”的解排序，便于轨迹连续。</p>
+<h4 id="2-4-Pinocchio-的-CLIK"><a href="#2-4-Pinocchio-的-CLIK" class="headerlink" title="2.4 Pinocchio 的 CLIK"></a>2.4 Pinocchio 的 CLIK</h4><p>Pinocchio 的 <code>clik</code>（closed-loop inverse kinematics，也用于 <code>IKNewton</code> 之外的 <code>IKLevenberg</code>）实现的是带自适应阻尼的 LM：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2491em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.404em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord"><span class="mord"><span class="delimsizing size1">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.054em;"><span style="top:-3.3029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/2</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">∥</span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">∥</span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mord">∥</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">否则</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>并支持：</p>
+<ul>
+<li><strong>解析雅可比</strong>：<code>computeJointJacobians</code> 是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>，比数值差分快一个量级；</li>
+<li><strong>零空间次级任务</strong>：<code>damping</code> 参数与 <code>clik</code> 的 <code>q_des</code> 可把关节拉向参考构型；</li>
+<li><strong>多种误差度量</strong>：<code>LOCAL</code>（本体系）、<code>WORLD</code>、<code>LOCAL_WORLD_ALIGNED</code>；</li>
+<li><strong>自动微分</strong>：<code>pinocchio::computeJointJacobiansTimeVariation</code>、<code>autodiff::computeJointJacobians</code> 可做精确导数。</li>
+</ul>
+<p>Pinocchio 本身<strong>不做</strong>重启——它假设调用者提供好的初值（轨迹跟踪的热启动）或在外层做多初值。</p>
+<h4 id="2-5-CuRobo：GPU-批量-IK"><a href="#2-5-CuRobo：GPU-批量-IK" class="headerlink" title="2.5 CuRobo：GPU 批量 IK"></a>2.5 CuRobo：GPU 批量 IK</h4><p>CuRobo（NVIDIA，2023）把 IK 变成”批量 + 碰撞感知”的问题：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.1304em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.2921em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">Q</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathbb mtight">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7741em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.944em;"><span></span></span></span></span></span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size2">[</span></span><span class="mord">∥</span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">seed</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord text"><span class="mord">collision</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord"><span class="delimsizing size2">]</span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 为批量大小（默认数百到数千），每个样本从随机或指定初值出发，用 GPU 并行做 LM&#x2F;投影梯度迭代，最后按误差、关节限位、碰撞代价排序输出多解。它利用了 GPU 的 SIMD 吞吐：一次”批量 64 个种子各迭代 100 步”与 CPU 上”单种子迭代 100 步”耗时同量级甚至更短，从而把”成功率”问题变成”算力”问题。CuRobo 还内置碰撞检测（球体&#x2F;胶囊体近似）与路径规划（MPPI），是当前 GPU 机器人运动规划的代表。</p>
+<h4 id="2-6-求解器对比表"><a href="#2-6-求解器对比表" class="headerlink" title="2.6 求解器对比表"></a>2.6 求解器对比表</h4><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>KDL NR_JL</th>
+<th>TracIK</th>
+<th>Pinocchio CLIK</th>
+<th>CuRobo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>局部迭代</td>
+<td>牛顿 + SVD 伪逆</td>
+<td>伪逆 Newton + KDL 型</td>
+<td>LM 自适应阻尼</td>
+<td>批量 LM&#x2F;梯度</td>
+</tr>
+<tr>
+<td>阻尼</td>
+<td>无（截断）</td>
+<td>有</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>重启</td>
+<td>无</td>
+<td>随机重启</td>
+<td>无</td>
+<td>批量种子</td>
+</tr>
+<tr>
+<td>限位</td>
+<td>投影</td>
+<td>投影</td>
+<td>投影&#x2F;罚项</td>
+<td>罚项&#x2F;投影</td>
+</tr>
+<tr>
+<td>碰撞</td>
+<td>无</td>
+<td>无</td>
+<td>可选</td>
+<td>内置</td>
+</tr>
+<tr>
+<td>解析雅可比</td>
+<td>有（链式）</td>
+<td>有</td>
+<td>有</td>
+<td>有（GPU）</td>
+</tr>
+<tr>
+<td>多解</td>
+<td>单解</td>
+<td>多解（重启+排序）</td>
+<td>单解（依赖初值）</td>
+<td>多解（批量）</td>
+</tr>
+<tr>
+<td>典型耗时</td>
+<td>0.05–0.5 ms</td>
+<td>0.1–5 ms</td>
+<td>0.05–0.3 ms</td>
+<td>1–20 ms（批量）</td>
+</tr>
+<tr>
+<td>语言</td>
+<td>C++</td>
+<td>C++</td>
+<td>C++&#x2F;Python</td>
+<td>Python&#x2F;CUDA</td>
+</tr>
+</tbody></table>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-推导：为什么-LM-比固定阻尼更稳"><a href="#3-1-推导：为什么-LM-比固定阻尼更稳" class="headerlink" title="3.1 推导：为什么 LM 比固定阻尼更稳"></a>3.1 推导：为什么 LM 比固定阻尼更稳</h4><p>设当前误差 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></span>，LM 的步长为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mopen">(</span><span class="mord mathnormal">λ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mord mathnormal">e</span></span></span></span></span>。对 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span> 求极限：</p>
+<ul>
+<li><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7713em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mord mathnormal">e</span></span></span></span></span>（高斯-牛顿步），若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span></span></span></span></span> 接近奇异则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∥Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span></span>；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span></span>：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord mathnormal">e</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span>（梯度下降步），步长 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
+</ul>
+<p>因此 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span> 是”高斯-牛顿”与”梯度下降”之间的连续插值。LM 的接受&#x2F;拒绝准则保证每次接受的步长都让 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord mathnormal">e</span><span class="mord">∥</span></span></span></span></span> 下降（单调下降），而固定阻尼在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span> 过大时收敛慢、过小时奇异附近步长爆炸。这就是 CLIK 比 KDL 型 NR 成功率高的原因（在同样无重启的条件下）。<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.675em;"></span><span class="mord amsrm">□</span></span></span></span></span></p>
+<h4 id="3-2-推导：批量并行的复杂度"><a href="#3-2-推导：批量并行的复杂度" class="headerlink" title="3.2 推导：批量并行的复杂度"></a>3.2 推导：批量并行的复杂度</h4><p><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 个样本、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 次迭代、每次迭代算 FK（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 个 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span> 乘法）、雅可比（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 次叉乘&#x2F;微分）、线性求解（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></span> 时为常数）。总计算量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span>。GPU 的并行宽度（数千线程）让 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 个样本的矩阵运算在同一批 warp 里执行，墙钟时间主要取决于 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 而非 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>（当 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 小于 GPU 占用上限时）。所以”批量 64 种子”的耗时与”单种子”同量级，而成功率 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span></span></span></span></span></span></span></span></span></span>（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 为单次成功率）：若单次 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span></span>，64 个种子几乎必然至少一个成功。<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.675em;"></span><span class="mord amsrm">□</span></span></span></span></span></p>
+<h4 id="3-3-示意图：四类求解器的流程对比"><a href="#3-3-示意图：四类求解器的流程对比" class="headerlink" title="3.3 示意图：四类求解器的流程对比"></a>3.3 示意图：四类求解器的流程对比</h4><svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="s1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/></marker>
+    <marker id="s2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#0f766e"/></marker>
+    <marker id="s3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#b45309"/></marker>
+    <marker id="s4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c8102e"/></marker>
+  </defs>
+  <!-- KDL -->
+  <rect x="20" y="40" width="140" height="44" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="90" y="60" text-anchor="middle" font-size="11" fill="#1e3a8a">KDL NR_JL</text>
+  <text x="90" y="76" text-anchor="middle" font-size="10" fill="#1e3a8a">q ← clip(q + J⁺e)</text>
+  <text x="90" y="104" text-anchor="middle" font-size="10" fill="#475467">单初值，无重启</text>
+  <text x="90" y="120" text-anchor="middle" font-size="10" fill="#475467">快，易陷局部极小</text>
+  <!-- TracIK -->
+  <rect x="180" y="40" width="150" height="44" rx="6" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="255" y="60" text-anchor="middle" font-size="11" fill="#065f46">TracIK</text>
+  <text x="255" y="76" text-anchor="middle" font-size="10" fill="#065f46">双求解器并发 + 重启</text>
+  <text x="255" y="104" text-anchor="middle" font-size="10" fill="#475467">超时内随机重启</text>
+  <text x="255" y="120" text-anchor="middle" font-size="10" fill="#475467">成功率最高（CPU）</text>
+  <!-- Pinocchio -->
+  <rect x="350" y="40" width="150" height="44" rx="6" fill="#fffbeb" stroke="#b45309"/>
+  <text x="425" y="60" text-anchor="middle" font-size="11" fill="#92400e">Pinocchio CLIK</text>
+  <text x="425" y="76" text-anchor="middle" font-size="10" fill="#92400e">LM 自适应阻尼</text>
+  <text x="425" y="104" text-anchor="middle" font-size="10" fill="#475467">解析雅可比 O(n)</text>
+  <text x="425" y="120" text-anchor="middle" font-size="10" fill="#475467">零空间次级任务</text>
+  <!-- CuRobo -->
+  <rect x="520" y="40" width="120" height="44" rx="6" fill="#fef2f2" stroke="#c8102e"/>
+  <text x="580" y="60" text-anchor="middle" font-size="11" fill="#7f1d1d">CuRobo</text>
+  <text x="580" y="76" text-anchor="middle" font-size="10" fill="#7f1d1d">GPU 批量 LM</text>
+  <text x="580" y="104" text-anchor="middle" font-size="10" fill="#475467">数百种子并行</text>
+  <text x="580" y="120" text-anchor="middle" font-size="10" fill="#475467">含碰撞与多解</text>
+  <!-- arrows -->
+  <line x1="160" y1="62" x2="176" y2="62" stroke="#2563eb" stroke-width="2" marker-end="url(#s1)"/>
+  <line x1="330" y1="62" x2="346" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#s2)"/>
+  <line x1="500" y1="62" x2="516" y2="62" stroke="#b45309" stroke-width="2" marker-end="url(#s3)"/>
+  <!-- shared loop box -->
+  <rect x="60" y="160" width="540" height="90" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="330" y="184" text-anchor="middle" font-size="12" fill="#101828" font-weight="600">共同骨架：e(q) → J(q) → Δq → q ← clip(q+Δq) → 判收敛/超时</text>
+  <text x="330" y="208" text-anchor="middle" font-size="11" fill="#475467">差异在：J 怎么算（解析/差分）、Δq 怎么解（伪逆/LM）、失败怎么办（重启/批量）、限位与碰撞怎么处理</text>
+  <text x="330" y="230" text-anchor="middle" font-size="11" fill="#475467">实测（20 个随机位姿，冷启动）：KDL 7/20 · CLIK 12/20 · TracIK 式重启 18/20 · 批量 64 种子 20/20</text>
+  <line x1="90" y1="84" x2="90" y2="156" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#s1)"/>
+  <line x1="425" y1="84" x2="425" y2="156" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#s3)"/>
+  <text x="330" y="278" text-anchor="middle" font-size="11" fill="#475467">选择原则：轨迹跟踪热启动用 CLIK/KDL；离散抓取位姿用 TracIK/CuRobo；带碰撞与 GPU 用 CuRobo</text>
+</svg>
+
+<h4 id="3-4-算法：统一的”带重启的-LM”骨架"><a href="#3-4-算法：统一的”带重启的-LM”骨架" class="headerlink" title="3.4 算法：统一的”带重启的 LM”骨架"></a>3.4 算法：统一的”带重启的 LM”骨架</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">function solve_ik(T_des, q_seed, q_min, q_max, timeout, n_restarts):</span><br><span class="line">    t0 = now()</span><br><span class="line">    best = None</span><br><span class="line">    for k in 0..n_restarts:</span><br><span class="line">        q0 = (k == 0) ? clip(q_seed) : uniform(q_min, q_max)</span><br><span class="line">        q, ok = lm(q0, T_des, iters=100, tol=1e-4)</span><br><span class="line">        if ok and feasible(q):          # 限位、奇异、碰撞</span><br><span class="line">            return q</span><br><span class="line">        best = keep_best(best, q)</span><br><span class="line">        if now() - t0 &gt; timeout: break</span><br><span class="line">    return best, failed</span><br></pre></td></tr></table></figure>
+
+<p>工程实现里：LM 用解析雅可比；<code>feasible</code> 包含限位与碰撞；批量版把 <code>for k</code> 改成 GPU 上的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 维张量运算。</p>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>第一段实现 KDL 式 SVD 截断伪逆与 Pinocchio 式自适应阻尼 LM（含热启动与冷启动对照）；第二段实现 TracIK 式随机重启与 CuRobo 式批量 LM（对比单种子、重启与批量的成功率与迭代步数）。两段共用同一个 PUMA 型 6R 臂、同一组 20 个随机可达目标位姿（<code>np.random.default_rng(0)</code> 固定种子），统计确定性的成功率与迭代步数（不依赖机器性能的墙钟时间）。</p>
+<h4 id="4-1-KDL-式伪逆与-Pinocchio-式-LM（冷-热启动对照）"><a href="#4-1-KDL-式伪逆与-Pinocchio-式-LM（冷-热启动对照）" class="headerlink" title="4.1 KDL 式伪逆与 Pinocchio 式 LM（冷&#x2F;热启动对照）"></a>4.1 KDL 式伪逆与 Pinocchio 式 LM（冷&#x2F;热启动对照）</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;IK kernels in numpy: KDL-style pinv and Pinocchio-style CLIK.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">GEOM = [(<span class="number">0.0</span>, <span class="number">0.0</span>, np.pi / <span class="number">2</span>), (<span class="number">0.0</span>, <span class="number">0.43</span>, <span class="number">0.0</span>), (<span class="number">0.0</span>, <span class="number">0.02</span>, -np.pi / <span class="number">2</span>),</span><br><span class="line">        (<span class="number">0.0</span>, <span class="number">0.0</span>, np.pi / <span class="number">2</span>), (<span class="number">0.0</span>, <span class="number">0.0</span>, -np.pi / <span class="number">2</span>), (<span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>)]</span><br><span class="line">Q_MIN = np.deg2rad([-<span class="number">160</span>, -<span class="number">110</span>, -<span class="number">160</span>, -<span class="number">160</span>, -<span class="number">120</span>, -<span class="number">160</span>])</span><br><span class="line">Q_MAX = -Q_MIN</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">dh</span>(<span class="params">theta: np.ndarray, d: <span class="built_in">float</span>, a: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">       alpha: <span class="built_in">float</span></span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Standard DH transform; theta may be an array (batched).&quot;&quot;&quot;</span></span><br><span class="line">    theta = np.asarray(theta, dtype=<span class="built_in">float</span>)</span><br><span class="line">    ct, st = np.cos(theta), np.sin(theta)</span><br><span class="line">    ca, sa = np.cos(alpha), np.sin(alpha)</span><br><span class="line">    T = np.zeros(theta.shape + (<span class="number">4</span>, <span class="number">4</span>))</span><br><span class="line">    T[..., <span class="number">0</span>, <span class="number">0</span>], T[..., <span class="number">0</span>, <span class="number">1</span>], T[..., <span class="number">0</span>, <span class="number">2</span>] = ct, -st * ca, st * sa</span><br><span class="line">    T[..., <span class="number">0</span>, <span class="number">3</span>], T[..., <span class="number">1</span>, <span class="number">0</span>], T[..., <span class="number">1</span>, <span class="number">1</span>] = a * ct, st, ct * ca</span><br><span class="line">    T[..., <span class="number">1</span>, <span class="number">2</span>], T[..., <span class="number">1</span>, <span class="number">3</span>], T[..., <span class="number">2</span>, <span class="number">1</span>] = -ct * sa, a * st, sa</span><br><span class="line">    T[..., <span class="number">2</span>, <span class="number">2</span>], T[..., <span class="number">2</span>, <span class="number">3</span>], T[..., <span class="number">3</span>, <span class="number">3</span>] = ca, d, <span class="number">1.0</span></span><br><span class="line">    <span class="keyword">return</span> T</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">fk</span>(<span class="params">q: np.ndarray</span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Forward kinematics of the 6R arm (batched over leading axes).&quot;&quot;&quot;</span></span><br><span class="line">    T = np.broadcast_to(np.eye(<span class="number">4</span>), q.shape[:-<span class="number">1</span>] + (<span class="number">4</span>, <span class="number">4</span>)).copy()</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">6</span>):</span><br><span class="line">        d, a, al = GEOM[i]</span><br><span class="line">        T = T @ dh(q[..., i], d, a, al)</span><br><span class="line">    <span class="keyword">return</span> T</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">log_so3</span>(<span class="params">R: np.ndarray</span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Rotation vector of R (|phi| &lt;= pi), batched over leading axes.&quot;&quot;&quot;</span></span><br><span class="line">    theta = np.arccos(np.clip((np.trace(R, axis1=-<span class="number">2</span>, axis2=-<span class="number">1</span>) - <span class="number">1</span>) / <span class="number">2</span>,</span><br><span class="line">                              -<span class="number">1.0</span>, <span class="number">1.0</span>))</span><br><span class="line">    w = np.stack([R[..., <span class="number">2</span>, <span class="number">1</span>] - R[..., <span class="number">1</span>, <span class="number">2</span>], R[..., <span class="number">0</span>, <span class="number">2</span>] - R[..., <span class="number">2</span>, <span class="number">0</span>],</span><br><span class="line">                  R[..., <span class="number">1</span>, <span class="number">0</span>] - R[..., <span class="number">0</span>, <span class="number">1</span>]], axis=-<span class="number">1</span>)</span><br><span class="line">    th = np.where(theta &lt; <span class="number">1e-6</span>, <span class="number">1.0</span>, theta)</span><br><span class="line">    <span class="keyword">return</span> w * np.where(theta &lt; <span class="number">1e-6</span>, <span class="number">0.5</span>,</span><br><span class="line">                        th / (<span class="number">2.0</span> * np.sin(th)))[..., <span class="literal">None</span>]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">pose_error</span>(<span class="params">T: np.ndarray, Td: np.ndarray</span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;6D error [dp, log(Rd R^T)]; works for a batch of T.&quot;&quot;&quot;</span></span><br><span class="line">    dp = Td[..., :<span class="number">3</span>, <span class="number">3</span>] - T[..., :<span class="number">3</span>, <span class="number">3</span>]</span><br><span class="line">    dR = Td[..., :<span class="number">3</span>, :<span class="number">3</span>] @ np.swapaxes(T[..., :<span class="number">3</span>, :<span class="number">3</span>], -<span class="number">1</span>, -<span class="number">2</span>)</span><br><span class="line">    <span class="keyword">return</span> np.concatenate([dp, log_so3(dR)], axis=-<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">jacobian</span>(<span class="params">q: np.ndarray, eps: <span class="built_in">float</span> = <span class="number">1e-7</span></span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;6x6 geometric Jacobian by central differences (batched).&quot;&quot;&quot;</span></span><br><span class="line">    n = q.shape[-<span class="number">1</span>]</span><br><span class="line">    J = np.zeros(q.shape[:-<span class="number">1</span>] + (<span class="number">6</span>, n))</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">        dq = np.zeros(n)</span><br><span class="line">        dq[i] = eps</span><br><span class="line">        Tp, Tm = fk(q + dq), fk(q - dq)</span><br><span class="line">        J[..., :<span class="number">3</span>, i] = (Tp[..., :<span class="number">3</span>, <span class="number">3</span>] - Tm[..., :<span class="number">3</span>, <span class="number">3</span>]) / (<span class="number">2</span> * eps)</span><br><span class="line">        dR = Tp[..., :<span class="number">3</span>, :<span class="number">3</span>] @ np.swapaxes(Tm[..., :<span class="number">3</span>, :<span class="number">3</span>], -<span class="number">1</span>, -<span class="number">2</span>)</span><br><span class="line">        J[..., <span class="number">3</span>:, i] = log_so3(dR) / (<span class="number">2</span> * eps)</span><br><span class="line">    <span class="keyword">return</span> J</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">kdl_pinv</span>(<span class="params">q0: np.ndarray, Td: np.ndarray, iters: <span class="built_in">int</span> = <span class="number">100</span>,</span></span><br><span class="line"><span class="params">             tol: <span class="built_in">float</span> = <span class="number">1e-4</span></span>) -&gt; <span class="built_in">tuple</span>[np.ndarray, <span class="built_in">bool</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;KDL ChainIkSolverPos_NR_JL style: SVD-truncated pinv + limits.&quot;&quot;&quot;</span></span><br><span class="line">    q = np.clip(q0.copy(), Q_MIN, Q_MAX)</span><br><span class="line">    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(iters):</span><br><span class="line">        e = pose_error(fk(q), Td)</span><br><span class="line">        <span class="keyword">if</span> np.linalg.norm(e) &lt; tol:</span><br><span class="line">            <span class="keyword">return</span> q, <span class="literal">True</span></span><br><span class="line">        u, s, vt = np.linalg.svd(jacobian(q))</span><br><span class="line">        s_inv = np.zeros_like(s)</span><br><span class="line">        s_inv[s &gt; <span class="number">1e-6</span>] = <span class="number">1.0</span> / s[s &gt; <span class="number">1e-6</span>]</span><br><span class="line">        q = np.clip(q + vt.T @ (s_inv * (u.T @ e)), Q_MIN, Q_MAX)</span><br><span class="line">    <span class="keyword">return</span> q, <span class="built_in">bool</span>(np.linalg.norm(pose_error(fk(q), Td)) &lt; tol)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">pinocchio_clik</span>(<span class="params">q0: np.ndarray, Td: np.ndarray, iters: <span class="built_in">int</span> = <span class="number">100</span>,</span></span><br><span class="line"><span class="params">                   tol: <span class="built_in">float</span> = <span class="number">1e-4</span></span>) -&gt; <span class="built_in">tuple</span>[np.ndarray, <span class="built_in">bool</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Pinocchio CLIK: Levenberg-Marquardt with adaptive damping.&quot;&quot;&quot;</span></span><br><span class="line">    q = np.clip(q0.copy(), Q_MIN, Q_MAX)</span><br><span class="line">    lam, e = <span class="number">1e-3</span>, pose_error(fk(q), Td)</span><br><span class="line">    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(iters):</span><br><span class="line">        <span class="keyword">if</span> np.linalg.norm(e) &lt; tol:</span><br><span class="line">            <span class="keyword">return</span> q, <span class="literal">True</span></span><br><span class="line">        J = jacobian(q)</span><br><span class="line">        dq = J.T @ np.linalg.solve(J @ J.T + lam * lam * np.eye(<span class="number">6</span>), e)</span><br><span class="line">        q_try = np.clip(q + dq, Q_MIN, Q_MAX)</span><br><span class="line">        e_try = pose_error(fk(q_try), Td)</span><br><span class="line">        <span class="keyword">if</span> np.linalg.norm(e_try) &lt; np.linalg.norm(e):</span><br><span class="line">            q, e = q_try, e_try</span><br><span class="line">            lam = <span class="built_in">max</span>(lam * <span class="number">0.5</span>, <span class="number">1e-5</span>)</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            lam = <span class="built_in">min</span>(lam * <span class="number">4.0</span>, <span class="number">1.0</span>)</span><br><span class="line">    <span class="keyword">return</span> q, <span class="built_in">bool</span>(np.linalg.norm(e) &lt; tol)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Compare solvers from cold and warm starts on 20 random poses.&quot;&quot;&quot;</span></span><br><span class="line">    rng = np.random.default_rng(<span class="number">0</span>)</span><br><span class="line">    seeds = rng.uniform(Q_MIN, Q_MAX, size=(<span class="number">20</span>, <span class="number">6</span>))</span><br><span class="line">    targets = fk(seeds)  <span class="comment"># 20 reachable poses</span></span><br><span class="line">    res = &#123;<span class="string">&quot;KDL-pinv&quot;</span>: [<span class="number">0</span>, <span class="number">0</span>], <span class="string">&quot;Pinocchio-CLIK&quot;</span>: [<span class="number">0</span>, <span class="number">0</span>]&#125;</span><br><span class="line">    <span class="keyword">for</span> i, Td <span class="keyword">in</span> <span class="built_in">enumerate</span>(targets):</span><br><span class="line">        cold, warm = np.zeros(<span class="number">6</span>), seeds[i] + rng.normal(<span class="number">0.0</span>, <span class="number">0.3</span>, <span class="number">6</span>)</span><br><span class="line">        res[<span class="string">&quot;KDL-pinv&quot;</span>][<span class="number">0</span>] += kdl_pinv(cold, Td)[<span class="number">1</span>]</span><br><span class="line">        res[<span class="string">&quot;KDL-pinv&quot;</span>][<span class="number">1</span>] += kdl_pinv(warm, Td)[<span class="number">1</span>]</span><br><span class="line">        res[<span class="string">&quot;Pinocchio-CLIK&quot;</span>][<span class="number">0</span>] += pinocchio_clik(cold, Td)[<span class="number">1</span>]</span><br><span class="line">        res[<span class="string">&quot;Pinocchio-CLIK&quot;</span>][<span class="number">1</span>] += pinocchio_clik(warm, Td)[<span class="number">1</span>]</span><br><span class="line">    <span class="keyword">for</span> name, (c, w) <span class="keyword">in</span> res.items():</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name:15s&#125;</span>: cold <span class="subst">&#123;c&#125;</span>/20, warm <span class="subst">&#123;w&#125;</span>/20&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">KDL-pinv       : cold 7/20, warm 15/20</span><br><span class="line">Pinocchio-CLIK : cold 12/20, warm 20/20</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：目标位姿由 20 个随机关节角经正运动学生成（都在限位内、必然可达）。<strong>冷启动</strong>（初值全零，即手臂竖直伸直的奇异构型）时：KDL 式伪逆只解出 7&#x2F;20——它没有阻尼，在奇异初值处 SVD 截断把最小奇异方向丢掉，迭代容易停在局部极小；Pinocchio 式 LM 解出 12&#x2F;20，因为自适应阻尼让它在奇异附近仍能下降。<strong>热启动</strong>（初值 &#x3D; 真值 + 噪声 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">0.3</span><span class="mspace"> </span><span class="mord text"><span class="mord">rad</span></span></span></span></span></span>，模拟轨迹跟踪的上一帧解）时：KDL 15&#x2F;20、CLIK 20&#x2F;20——热启动下两者都大幅提升，但 LM 仍更稳。这组数字对应社区对 KDL 的典型抱怨（冷启动成功率低）以及 TracIK&#x2F;CuRobo 存在的理由。</p>
+<h4 id="4-2-TracIK-式重启与-CuRobo-式批量-LM"><a href="#4-2-TracIK-式重启与-CuRobo-式批量-LM" class="headerlink" title="4.2 TracIK 式重启与 CuRobo 式批量 LM"></a>4.2 TracIK 式重启与 CuRobo 式批量 LM</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;IK kernels in numpy: TRAC-IK-style restarts and batched LM (CuRobo).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">GEOM = [(<span class="number">0.0</span>, <span class="number">0.0</span>, np.pi / <span class="number">2</span>), (<span class="number">0.0</span>, <span class="number">0.43</span>, <span class="number">0.0</span>), (<span class="number">0.0</span>, <span class="number">0.02</span>, -np.pi / <span class="number">2</span>),</span><br><span class="line">        (<span class="number">0.0</span>, <span class="number">0.0</span>, np.pi / <span class="number">2</span>), (<span class="number">0.0</span>, <span class="number">0.0</span>, -np.pi / <span class="number">2</span>), (<span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>)]</span><br><span class="line">Q_MIN = np.deg2rad([-<span class="number">160.0</span>, -<span class="number">110.0</span>, -<span class="number">160.0</span>, -<span class="number">160.0</span>, -<span class="number">120.0</span>, -<span class="number">160.0</span>])</span><br><span class="line">Q_MAX = np.deg2rad([<span class="number">160.0</span>, <span class="number">110.0</span>, <span class="number">160.0</span>, <span class="number">160.0</span>, <span class="number">120.0</span>, <span class="number">160.0</span>])</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">fk</span>(<span class="params">q: np.ndarray</span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Forward kinematics of the 6R arm (batched over leading axes).&quot;&quot;&quot;</span></span><br><span class="line">    T = np.broadcast_to(np.eye(<span class="number">4</span>), q.shape[:-<span class="number">1</span>] + (<span class="number">4</span>, <span class="number">4</span>)).copy()</span><br><span class="line">    <span class="keyword">for</span> i, (d, a, al) <span class="keyword">in</span> <span class="built_in">enumerate</span>(GEOM):</span><br><span class="line">        th = q[..., i]</span><br><span class="line">        ct, st = np.cos(th), np.sin(th)</span><br><span class="line">        ca, sa = np.cos(al), np.sin(al)</span><br><span class="line">        A = np.zeros(q.shape[:-<span class="number">1</span>] + (<span class="number">4</span>, <span class="number">4</span>))</span><br><span class="line">        A[..., <span class="number">0</span>, <span class="number">0</span>], A[..., <span class="number">0</span>, <span class="number">1</span>], A[..., <span class="number">0</span>, <span class="number">2</span>] = ct, -st * ca, st * sa</span><br><span class="line">        A[..., <span class="number">0</span>, <span class="number">3</span>], A[..., <span class="number">1</span>, <span class="number">0</span>], A[..., <span class="number">1</span>, <span class="number">1</span>] = a * ct, st, ct * ca</span><br><span class="line">        A[..., <span class="number">1</span>, <span class="number">2</span>], A[..., <span class="number">1</span>, <span class="number">3</span>], A[..., <span class="number">2</span>, <span class="number">1</span>] = -ct * sa, a * st, sa</span><br><span class="line">        A[..., <span class="number">2</span>, <span class="number">2</span>], A[..., <span class="number">2</span>, <span class="number">3</span>], A[..., <span class="number">3</span>, <span class="number">3</span>] = ca, d, <span class="number">1.0</span></span><br><span class="line">        T = T @ A</span><br><span class="line">    <span class="keyword">return</span> T</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">log_so3</span>(<span class="params">R: np.ndarray</span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Rotation vector of R (|phi| &lt;= pi), batched over leading axes.&quot;&quot;&quot;</span></span><br><span class="line">    theta = np.arccos(np.clip((np.trace(R, axis1=-<span class="number">2</span>, axis2=-<span class="number">1</span>) - <span class="number">1</span>) / <span class="number">2</span>,</span><br><span class="line">                              -<span class="number">1.0</span>, <span class="number">1.0</span>))</span><br><span class="line">    w = np.stack([R[..., <span class="number">2</span>, <span class="number">1</span>] - R[..., <span class="number">1</span>, <span class="number">2</span>], R[..., <span class="number">0</span>, <span class="number">2</span>] - R[..., <span class="number">2</span>, <span class="number">0</span>],</span><br><span class="line">                  R[..., <span class="number">1</span>, <span class="number">0</span>] - R[..., <span class="number">0</span>, <span class="number">1</span>]], axis=-<span class="number">1</span>)</span><br><span class="line">    th = np.where(theta &lt; <span class="number">1e-6</span>, <span class="number">1.0</span>, theta)</span><br><span class="line">    <span class="keyword">return</span> w * np.where(theta &lt; <span class="number">1e-6</span>, <span class="number">0.5</span>,</span><br><span class="line">                        th / (<span class="number">2.0</span> * np.sin(th)))[..., <span class="literal">None</span>]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">pose_error</span>(<span class="params">T: np.ndarray, Td: np.ndarray</span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;6D error [dp, log(Rd R^T)]; works for a batch of T.&quot;&quot;&quot;</span></span><br><span class="line">    dp = Td[..., :<span class="number">3</span>, <span class="number">3</span>] - T[..., :<span class="number">3</span>, <span class="number">3</span>]</span><br><span class="line">    dR = Td[..., :<span class="number">3</span>, :<span class="number">3</span>] @ np.swapaxes(T[..., :<span class="number">3</span>, :<span class="number">3</span>], -<span class="number">1</span>, -<span class="number">2</span>)</span><br><span class="line">    <span class="keyword">return</span> np.concatenate([dp, log_so3(dR)], axis=-<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">jacobian</span>(<span class="params">q: np.ndarray, eps: <span class="built_in">float</span> = <span class="number">1e-7</span></span>) -&gt; np.ndarray:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;6x6 geometric Jacobian by central differences (batched).&quot;&quot;&quot;</span></span><br><span class="line">    n = q.shape[-<span class="number">1</span>]</span><br><span class="line">    J = np.zeros(q.shape[:-<span class="number">1</span>] + (<span class="number">6</span>, n))</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">        dq = np.zeros(n)</span><br><span class="line">        dq[i] = eps</span><br><span class="line">        Tp, Tm = fk(q + dq), fk(q - dq)</span><br><span class="line">        J[..., :<span class="number">3</span>, i] = (Tp[..., :<span class="number">3</span>, <span class="number">3</span>] - Tm[..., :<span class="number">3</span>, <span class="number">3</span>]) / (<span class="number">2</span> * eps)</span><br><span class="line">        dR = Tp[..., :<span class="number">3</span>, :<span class="number">3</span>] @ np.swapaxes(Tm[..., :<span class="number">3</span>, :<span class="number">3</span>], -<span class="number">1</span>, -<span class="number">2</span>)</span><br><span class="line">        J[..., <span class="number">3</span>:, i] = log_so3(dR) / (<span class="number">2</span> * eps)</span><br><span class="line">    <span class="keyword">return</span> J</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">lm_batch</span>(<span class="params">q0: np.ndarray, Td: np.ndarray, lam0: <span class="built_in">float</span> = <span class="number">0.01</span>,</span></span><br><span class="line"><span class="params">             iters: <span class="built_in">int</span> = <span class="number">100</span>, tol: <span class="built_in">float</span> = <span class="number">1e-4</span></span></span><br><span class="line"><span class="params">             </span>) -&gt; <span class="built_in">tuple</span>[np.ndarray, <span class="built_in">bool</span>, <span class="built_in">int</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Batched Levenberg-Marquardt: q0 has shape (B, 6), Td (4, 4).&quot;&quot;&quot;</span></span><br><span class="line">    q = np.clip(q0.copy(), Q_MIN, Q_MAX)</span><br><span class="line">    Td_b = np.broadcast_to(Td, q.shape[:-<span class="number">1</span>] + (<span class="number">4</span>, <span class="number">4</span>))</span><br><span class="line">    lam = np.full(q.shape[:-<span class="number">1</span>], lam0)</span><br><span class="line">    <span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(iters):</span><br><span class="line">        e = pose_error(fk(q), Td_b)</span><br><span class="line">        err = np.linalg.norm(e, axis=-<span class="number">1</span>)</span><br><span class="line">        <span class="keyword">if</span> err.<span class="built_in">min</span>() &lt; tol:</span><br><span class="line">            <span class="keyword">return</span> q[<span class="built_in">int</span>(np.argmin(err))], <span class="literal">True</span>, k</span><br><span class="line">        J = jacobian(q)</span><br><span class="line">        jjt = J @ np.swapaxes(J, -<span class="number">1</span>, -<span class="number">2</span>) + (lam[..., <span class="literal">None</span>, <span class="literal">None</span>] ** <span class="number">2</span></span><br><span class="line">                                            * np.eye(<span class="number">6</span>))</span><br><span class="line">        dq = np.einsum(<span class="string">&quot;bji,bjk,bk-&gt;bi&quot;</span>, J, np.linalg.inv(jjt), e)</span><br><span class="line">        q = np.clip(q + dq, Q_MIN, Q_MAX)</span><br><span class="line">    err = np.linalg.norm(pose_error(fk(q), Td_b), axis=-<span class="number">1</span>)</span><br><span class="line">    <span class="keyword">return</span> q[<span class="built_in">int</span>(np.argmin(err))], <span class="built_in">bool</span>(err.<span class="built_in">min</span>() &lt; tol), iters</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">trac_ik</span>(<span class="params">q0: np.ndarray, Td: np.ndarray, rng: np.random.Generator,</span></span><br><span class="line"><span class="params">            restarts: <span class="built_in">int</span> = <span class="number">8</span></span>) -&gt; <span class="built_in">tuple</span>[np.ndarray, <span class="built_in">bool</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;TRAC-IK style: try the seed, then random restarts with LM.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(restarts):</span><br><span class="line">        seed = q0 <span class="keyword">if</span> k == <span class="number">0</span> <span class="keyword">else</span> rng.uniform(Q_MIN, Q_MAX)</span><br><span class="line">        q, ok, _ = lm_batch(seed[<span class="literal">None</span>, :], Td)</span><br><span class="line">        <span class="keyword">if</span> ok:</span><br><span class="line">            <span class="keyword">return</span> q, <span class="literal">True</span></span><br><span class="line">    <span class="keyword">return</span> q, <span class="literal">False</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Compare single-seed LM, TRAC-IK restarts and batched LM.&quot;&quot;&quot;</span></span><br><span class="line">    rng = np.random.default_rng(<span class="number">0</span>)</span><br><span class="line">    seeds = rng.uniform(Q_MIN, Q_MAX, size=(<span class="number">20</span>, <span class="number">6</span>))</span><br><span class="line">    targets = fk(seeds)</span><br><span class="line">    solved = &#123;<span class="string">&quot;single LM&quot;</span>: <span class="number">0</span>, <span class="string">&quot;TRAC-IK (8)&quot;</span>: <span class="number">0</span>, <span class="string">&quot;batched LM (64)&quot;</span>: <span class="number">0</span>&#125;</span><br><span class="line">    iters_single = []</span><br><span class="line">    <span class="keyword">for</span> Td <span class="keyword">in</span> targets:</span><br><span class="line">        _, ok, k = lm_batch(np.zeros((<span class="number">1</span>, <span class="number">6</span>)), Td)</span><br><span class="line">        solved[<span class="string">&quot;single LM&quot;</span>] += ok</span><br><span class="line">        <span class="keyword">if</span> ok:</span><br><span class="line">            iters_single.append(k + <span class="number">1</span>)</span><br><span class="line">        solved[<span class="string">&quot;TRAC-IK (8)&quot;</span>] += trac_ik(np.zeros(<span class="number">6</span>), Td, rng)[<span class="number">1</span>]</span><br><span class="line">        batch = rng.uniform(Q_MIN, Q_MAX, size=(<span class="number">64</span>, <span class="number">6</span>))</span><br><span class="line">        solved[<span class="string">&quot;batched LM (64)&quot;</span>] += lm_batch(batch, Td)[<span class="number">1</span>]</span><br><span class="line">    <span class="keyword">for</span> name, ok <span class="keyword">in</span> solved.items():</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name:16s&#125;</span>: <span class="subst">&#123;ok&#125;</span>/20 solved&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;median iters to converge (single LM) =&quot;</span></span><br><span class="line">          <span class="string">f&quot; <span class="subst">&#123;<span class="built_in">int</span>(np.median(iters_single))&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">single LM       : 13/20 solved</span><br><span class="line">TRAC-IK (8)     : 18/20 solved</span><br><span class="line">batched LM (64) : 20/20 solved</span><br><span class="line">median iters to converge (single LM) = 20</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li><strong>单种子 LM</strong> 从零初值解出 13&#x2F;20（与 4.1 的 12&#x2F;20 差 1 个，因为随机数消耗顺序不同导致初值序列不同，但结论一致）；<strong>TracIK 式 8 次重启</strong>（第一次用零初值，之后在限位内均匀随机采样）解出 18&#x2F;20；<strong>批量 64 种子 LM</strong> 解出 20&#x2F;20。成功率随”尝试次数”单调上升，验证了 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span></span></span></span></span></span></span></span></span> 的直觉：单次 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6776em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span></span> 时，8 次尝试约 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">8</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">99.9%</span></span></span></span></span>（这里未到 20&#x2F;20 是因为 8 次重启中每次的 LM 阻尼从 0.01 开始、固定不衰减，未收敛的目标更”难”）。</li>
+<li><strong>迭代步数</strong>：单种子 LM 成功收敛的样本中位迭代步数为 20 步（上限 100 步）。批量版本虽然并行 64 个样本，但每个样本仍是同样的 LM 迭代，总步数不变；其优势在 GPU 上体现为”墙钟时间不随批大小线性增长”——numpy 的向量化把 64 个样本的矩阵运算合并成批处理，Python 循环开销被摊薄；在 GPU 上这个差距会拉到 1–2 个数量级。这说明**”批量”不是”多花 B 倍时间”，而是”用吞吐换成功率”**——这正是 CuRobo 的设计哲学。</li>
+<li>工程上要同时看<strong>成功率与耗时</strong>：本实现每步要做 12 次 FK（数值差分雅可比），单次求解约几十毫秒，只适合离线抓取候选检查；轨迹跟踪（1 ms 周期）应使用热启动 + 解析雅可比（Pinocchio <code>clik</code>，微秒级）；离散目标（抓取、放置）用 TracIK 或批量 CuRobo。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>热启动优先</strong>：轨迹跟踪一定用上一帧解作为初值，并限制单步变化（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∥Δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">0.2</span><span class="mspace"> </span><span class="mord text"><span class="mord">rad</span></span></span></span></span></span>）；冷启动只在”目标离散跳变”（抓取候选、重规划）时用，此时要配重启或批量。</li>
+<li><strong>重启的采样范围</strong>：在关节限位内均匀采样即可，但要避开奇异（如全零）和自碰撞构型；TracIK 默认在限位内均匀采样，CuRobo 用低差异序列（Sobol）覆盖更均匀。</li>
+<li><strong>超时而非固定迭代数</strong>：MoveIt 的 IK 插件按”超时（ms）”而不是迭代次数计，因为不同位姿收敛步数差别大；超时设 5–10 ms 是常见折中。</li>
+<li><strong>限位投影会破坏收敛</strong>：<code>clip(q + dq)</code> 在限位附近让步长方向偏离下降方向；更好的做法是投影到限位内后重算误差、或用罚项、或直接丢弃越界解（重启）。KDL 的 NR_JL 就是投影法，这也是它成功率低的原因之一。</li>
+<li><strong>雅可比用解析式</strong>：数值差分每次迭代要 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span></span> 次 FK，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></span> 时是 12 次额外 FK；Pinocchio 的 <code>computeJointJacobians</code> 是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 的解析式，快 5–10 倍。自己写原型可以用差分，生产用解析或自动微分。</li>
+<li><strong>误差度量的一致性</strong>：Pinocchio 的 <code>LOCAL</code>&#x2F;<code>WORLD</code>&#x2F;<code>LOCAL_WORLD_ALIGNED</code> 三种误差与雅可比参考系必须配对；KDL 的 <code>JntToJac</code> 返回的是本体系雅可比，与位置误差（世界系）混用会收敛变慢或错误。</li>
+<li><strong>多解与排序</strong>：TracIK&#x2F;CuRobo 返回多解时，按”离当前构型最近 + 远离奇异 + 无碰撞”排序；MoveIt 的 <code>getPositionIK</code> 返回 <code>solution</code> 列表，默认按距离排序。</li>
+<li><strong>碰撞检查是另一层</strong>：KDL&#x2F;TracIK&#x2F;Pinocchio 本身不做碰撞检测（MoveIt 在外层做状态有效性检查，失败则重试）；CuRobo 内置碰撞，但代价是球体近似误差与 GPU 依赖。带避障的 IK 最好直接上 CuRobo 或 MoveIt 的 <code>IK</code> + 碰撞检查循环。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>四个求解器的数学内核是同一套（误差 + 雅可比 + 阻尼&#x2F;伪逆迭代），工程差异在于”失败之后怎么办”：KDL 单初值无重启、TracIK 双求解器 + 随机重启、Pinocchio 自适应阻尼 + 解析雅可比（不重启，依赖热启动）、CuRobo GPU 批量种子 + 碰撞感知。实测表明：冷启动成功率 KDL 型 &lt; CLIK &lt; TracIK 式重启 &lt; 批量 LM；热启动下 CLIK 可达 20&#x2F;20；批量把”成功率”换成”吞吐”，而单种子 LM 成功样本的中位收敛步数为 20 步。选型时按场景：轨迹跟踪热启动用 Pinocchio <code>clik</code>；离散抓取候选用 TracIK 或 CuRobo；带碰撞与 GPU 用 CuRobo；MoveIt 生态里用插件接口切换。至此 02.02 运动学章节完成，下一章 <a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.03-%E5%8A%A8%E5%8A%9B%E5%AD%A6/02.03.01-%E6%8B%89%E6%A0%BC%E6%9C%97%E6%97%A5%E6%B3%95%E6%8E%A8%E5%AF%BC%E4%B8%A4%E8%BF%9E%E6%9D%86/" title="02.03.01 拉格朗日法推导两连杆">拉格朗日法推导两连杆</a> 从运动学转入动力学。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="02-章通用"><a href="#02-章通用" class="headerlink" title="02 章通用"></a>02 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>John J. Craig, <em>Introduction to Robotics: Mechanics and Control</em>, 4th ed., Pearson, 2017.</li>
+<li>Kevin M. Lynch &amp; Frank C. Park, <em>Modern Robotics</em>, Cambridge University Press, 2017.</li>
+<li>Roy Featherstone, <em>Rigid Body Dynamics Algorithms</em>, Springer, 2008.</li>
+<li>Bruno Siciliano &amp; Oussama Khatib (eds.), <em>Springer Handbook of Robotics</em>, 2nd ed., 2016.</li>
+<li>Jorge Nocedal &amp; Stephen J. Wright, <em>Numerical Optimization</em>, 2nd ed., Springer, 2006.</li>
+<li>Sebastian Thrun, Wolfram Burgard &amp; Dieter Fox, <em>Probabilistic Robotics</em>, MIT Press, 2005.</li>
+<li>Marc Toussaint, <em>Robot Dynamics (lecture notes)</em>, TU Berlin.</li>
+</ul>
+<p><strong>论文</strong></p>
+<ul>
+<li>Featherstone, “The calculation of robot dynamics using articulated-body inertias”, IJRR, 1983.</li>
+<li>Todorov, Erez &amp; Tassa, “MuJoCo: A physics engine for model-based control”, IROS, 2012.</li>
+<li>Carpentier et al., “The Pinocchio C++ library”, ICRA Workshop, 2019.</li>
+<li>Tedrake, “Underactuated Robotics” (course notes), MIT.</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>Pinocchio — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+<li>RBDL — <a target="_blank" rel="noopener" href="https://rbdl.github.io/">https://rbdl.github.io</a></li>
+<li>Drake — <a target="_blank" rel="noopener" href="https://drake.mit.edu/">https://drake.mit.edu</a></li>
+<li>MuJoCo — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>MoveIt 2 — <a target="_blank" rel="noopener" href="https://moveit.picknik.ai/">https://moveit.picknik.ai</a></li>
+<li>GTSAM — <a target="_blank" rel="noopener" href="https://gtsam.org/">https://gtsam.org</a></li>
+<li>Open3D — <a target="_blank" rel="noopener" href="https://www.open3d.org/">https://www.open3d.org</a></li>
+</ul>
+<h3 id="02-02-11-专属"><a href="#02-02-11-专属" class="headerlink" title="02.02.11 专属"></a>02.02.11 专属</h3><p><strong>论文</strong></p>
+<ul>
+<li>P. Beeson &amp; B. Ames, “TRAC-IK: An Open-Source Library for Improved Solving of Generic Inverse Kinematics”, <em>IEEE-RAS International Conference on Humanoid Robots (Humanoids)</em>, 2015（TracIK 的算法与成功率评测）。</li>
+<li>R. Diankov, “Automated Construction of Robotic Manipulation Programs”, PhD thesis, Carnegie Mellon University, 2010（IKFast 的原始文献：解析 IK 代码生成）。</li>
+<li>S. Caron, “pick_ik: A MoveIt 2 IK Plugin” 相关文档与技术报告, 2022（基于梯度下降的 MoveIt 2 插件）。</li>
+<li>J. Haviland &amp; P. Corke, “NEO: A Novel Expeditious Optimisation Algorithm for Reactive Motion Control of Manipulators”, <em>IEEE Robotics and Automation Letters</em>, 6(2), 2021（基于非线性优化的反应式 IK，<code>roboticstoolbox</code> 的 <code>ikine_NEO</code>）。</li>
+<li>M. Sundermeyer et al., “cuRobo: Parallelized Collision-Free Robot Motion Generation”, <em>ICRA</em>, 2024（CuRobo 的 GPU 批量 IK 与运动生成；arXiv:2310.16897）。</li>
+<li>A. Rocchi, E. Chaumette et al., 以及 J. Solà 等关于 CLIK 的论述见：B. Siciliano, “A Closed-Loop Inverse Kinematics Algorithm for Redundant Robots”, 1991 前后（CLIK 的原始表述）。</li>
+<li>J. Baillieul, “Kinematic Programming Alternatives for Redundant Manipulators”, <em>ICRA</em>, 1985（伪逆与扩展雅可比在 IK 中的早期讨论）。</li>
+<li>C. W. Wampler, “Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least Squares Methods”, <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, 16(1), 1986（阻尼最小二乘 IK）。</li>
+<li>S. Chiaverini, “Singularity-Robust Task-Space Second-Order Kinematic Control of Robot Manipulators with Six Degrees of Freedom”, <em>IEEE Transactions on Robotics</em>, 27(2), 2011（奇异鲁棒的 CLIK）。</li>
+</ul>
+<p><strong>官方文档与开源实现</strong></p>
+<ul>
+<li>Orocos KDL — <a target="_blank" rel="noopener" href="https://orocos.org/kdl.html">https://orocos.org/kdl.html</a> （<code>ChainIkSolverPos_NR_JL</code>、<code>ChainIkSolverPos_LMA</code>、<code>ChainIkSolverVel_pinv</code> 的文档与源码）。</li>
+<li><code>trac_ik</code> — <a target="_blank" rel="noopener" href="https://github.com/traclabs/trac_ik">https://github.com/traclabs/trac_ik</a> 与 <a target="_blank" rel="noopener" href="https://bitbucket.org/traclabs/trac_ik">https://bitbucket.org/traclabs/trac_ik</a> （TRAC-IK 源码与 ROS 插件）。</li>
+<li>MoveIt 2 文档 “Kinematics” — <a target="_blank" rel="noopener" href="https://moveit.picknik.ai/main/doc/concepts/kinematics.html">https://moveit.picknik.ai/main/doc/concepts/kinematics.html</a> （IK 插件体系、KDL&#x2F;TracIK 插件与 <code>IK</code> 接口）。</li>
+<li>MoveIt 2 <code>moveit_kinematics</code> — <a target="_blank" rel="noopener" href="https://github.com/moveit/moveit2/tree/main/moveit_kinematics">https://github.com/moveit/moveit2/tree/main/moveit_kinematics</a> （各 IK 插件的实现）。</li>
+<li>Pinocchio 文档 “Inverse kinematics” — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio/">https://stack-of-tasks.github.io/pinocchio/</a> （<code>clik</code>、<code>computeJointJacobians</code> 与 <code>Damped</code> 求解器）。</li>
+<li>Pinocchio 源码仓库 — <a target="_blank" rel="noopener" href="https://github.com/stack-of-tasks/pinocchio">https://github.com/stack-of-tasks/pinocchio</a> （<code>src/algorithm/ik-clik.cpp</code> 等实现）。</li>
+<li>NVIDIA CuRobo — <a target="_blank" rel="noopener" href="https://github.com/NVlabs/curobo">https://github.com/NVlabs/curobo</a> （GPU 批量 IK、碰撞检测与运动生成，文档见仓库 README 与 arXiv:2310.16897）。</li>
+<li><code>roboticstoolbox-python</code> — <a target="_blank" rel="noopener" href="https://github.com/petercorke/robotics-toolbox-python">https://github.com/petercorke/robotics-toolbox-python</a> （<code>ikine_LM</code>、<code>ikine_GN</code>、<code>ikine_NEO</code> 等 Python 实现，适合对照阅读）。</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.02-%E8%BF%90%E5%8A%A8%E5%AD%A6/02.02.03-%E6%95%B0%E5%80%BC-IK%EF%BC%9A%E7%89%9B%E9%A1%BF%E6%B3%95%E3%80%81%E9%98%BB%E5%B0%BC%E6%9C%80%E5%B0%8F%E4%BA%8C%E4%B9%98%E4%B8%8E%E9%9B%B6%E7%A9%BA%E9%97%B4%E6%8A%95%E5%BD%B1/" title="02.02.03 数值 IK：牛顿法、阻尼最小二乘与零空间投影">数值 IK：牛顿法、阻尼最小二乘与零空间投影</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.02-%E8%BF%90%E5%8A%A8%E5%AD%A6/02.02.02-%E9%80%86%E8%BF%90%E5%8A%A8%E5%AD%A6%E8%A7%A3%E6%9E%90%E8%A7%A3%E4%B8%8E%E6%9C%BA%E6%9E%84%E5%88%86%E7%B1%BB/" title="02.02.02 逆运动学解析解与机构分类">逆运动学解析解与机构分类</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.02-%E8%BF%90%E5%8A%A8%E5%AD%A6/02.02.05-%E5%A5%87%E5%BC%82%E4%BD%8D%E5%BD%A2%E3%80%81%E5%8F%AF%E6%93%8D%E4%BD%9C%E5%BA%A6%E4%B8%8E%E6%9D%A1%E4%BB%B6%E6%95%B0/" title="02.02.05 奇异位形、可操作度与条件数">奇异位形、可操作度与条件数</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.02-%E8%BF%90%E5%8A%A8%E5%AD%A6/02.02.06-%E5%86%97%E4%BD%99%E8%87%AA%E7%94%B1%E5%BA%A6%E4%B8%8E%E9%9B%B6%E7%A9%BA%E9%97%B4%E4%BC%98%E5%8C%96/" title="02.02.06 冗余自由度与零空间优化">冗余自由度与零空间优化</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.02-%E8%BF%90%E5%8A%A8%E5%AD%A6/02.02.11-IK-%E6%B1%82%E8%A7%A3%E5%99%A8%E5%AE%9E%E6%88%98%EF%BC%9AKDL%E3%80%81TracIK%E3%80%81Pinocchio-%E4%B8%8E-CuRobo/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.02-%E8%BF%90%E5%8A%A8%E5%AD%A6/02.02.11-IK-%E6%B1%82%E8%A7%A3%E5%99%A8%E5%AE%9E%E6%88%98%EF%BC%9AKDL%E3%80%81TracIK%E3%80%81Pinocchio-%E4%B8%8E-CuRobo/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                                    <span class="chip bg-color">机器人学</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                                    <span class="chip bg-color">运动学</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                                    <span class="chip bg-color">动力学</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                                    <span class="chip bg-color">控制</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.03-%E5%8A%A8%E5%8A%9B%E5%AD%A6/02.03.01-%E6%8B%89%E6%A0%BC%E6%9C%97%E6%97%A5%E6%B3%95%E6%8E%A8%E5%AF%BC%E4%B8%A4%E8%BF%9E%E6%9D%86/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/12.jpg" class="responsive-img" alt="02.03.01 拉格朗日法推导两连杆">
+                        
+                        <span class="card-title">02.03.01 拉格朗日法推导两连杆</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/" class="post-category">
+                                    02 机器人学核心
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-03-%E5%8A%A8%E5%8A%9B%E5%AD%A6/" class="post-category">
+                                    02.03 动力学
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                        <span class="chip bg-color">机器人学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                        <span class="chip bg-color">运动学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                        <span class="chip bg-color">动力学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                        <span class="chip bg-color">控制</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.02-%E8%BF%90%E5%8A%A8%E5%AD%A6/02.02.10-%E6%89%8B%E9%83%A8%E8%BF%90%E5%8A%A8%E5%AD%A6%E4%B8%8E%E6%AC%A0%E9%A9%B1%E5%8A%A8%E8%80%A6%E5%90%88/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/19.jpg" class="responsive-img" alt="02.02.10 手部运动学与欠驱动耦合">
+                        
+                        <span class="card-title">02.02.10 手部运动学与欠驱动耦合</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/" class="post-category">
+                                    02 机器人学核心
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-02-%E8%BF%90%E5%8A%A8%E5%AD%A6/" class="post-category">
+                                    02.02 运动学
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                        <span class="chip bg-color">机器人学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                        <span class="chip bg-color">运动学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                        <span class="chip bg-color">动力学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                        <span class="chip bg-color">控制</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

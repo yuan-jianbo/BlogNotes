@@ -1,0 +1,1309 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.03.02 类型注解与 mypy 静态检查, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.03.02 类型注解与 mypy 静态检查 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.03.02 类型注解与 mypy 静态检查</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">01.03 Python 工程化</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                <span class="chip bg-color">Python 工程化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                01.03 Python 工程化
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.03 Python 工程化</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Python 是动态类型语言，但<strong>类型注解</strong>（type hints）在运行时不检查，只是可被静态分析器读取的元数据。<code>mypy</code>（以及 <code>pyright</code>、<code>pyre</code>）在提交前把”函数契约”变成可验证的命题：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">def </span></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 意味着”任何调用点传入 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span> 的子类型、返回 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 的超类型”。本文解释类型系统的几个核心概念——子类型（Liskov 替换、<code>Sequence</code> vs <code>List</code> 的协变&#x2F;不变）、<code>Optional</code>&#x2F;<code>Union</code> 收窄、<code>Protocol</code> 结构化子类型、泛型 TypeVar——并以”类型检查器 &#x3D; 对程序做抽象解释”的视角说明 mypy 的推断与报错；最后给出一个纯标准库的迷你类型检查器，用注解字典验证一个”机器人动力学节点”的函数签名集合（参数数量、类型、返回类型），演示静态检查能在不运行代码的情况下发现什么。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>记法</th>
+<th>语义</th>
+<th>常见误用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>子类型</td>
+<td><code>int &lt;: float &lt;: complex</code></td>
+<td>可替换</td>
+<td>把 <code>list[int]</code> 当 <code>list[float]</code>（不变）</td>
+</tr>
+<tr>
+<td>联合&#x2F;可选</td>
+<td><code>A | None</code></td>
+<td>或</td>
+<td>忘记判 <code>None</code> 就访问属性</td>
+</tr>
+<tr>
+<td>协议（结构化）</td>
+<td><code>Protocol</code></td>
+<td>只要有方法就满足</td>
+<td>用抽象基类强绑实现</td>
+</tr>
+<tr>
+<td>泛型</td>
+<td><code>TypeVar(&quot;T&quot;)</code></td>
+<td>参数化</td>
+<td>用 <code>Any</code> 逃避</td>
+</tr>
+<tr>
+<td>可调用</td>
+<td><code>Callable[[A], B]</code></td>
+<td>函数签名</td>
+<td>参数是 <code>...</code> 丢失检查</td>
+</tr>
+<tr>
+<td>字面量&#x2F;终值</td>
+<td><code>Literal[&quot;a&quot;]</code>、<code>Final</code></td>
+<td>常量收窄</td>
+<td>用 str 比较拼写错误</td>
+</tr>
+<tr>
+<td>类型守卫</td>
+<td><code>TypeGuard[B]</code></td>
+<td>收窄返回值</td>
+<td>误用导致下游误判</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人代码里符号多、张量形状多、单位多，这些问题在运行时才暴露的代价很大：</p>
+<ol>
+<li><strong>形状&#x2F;单位错了跑 10 分钟才崩</strong>：<code>def apply(dx: np.ndarray, dt: float)</code> 被调用时传入了 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 而不是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mclose">)</span></span></span></span></span> 的数组，广播后得到错误结果而不是异常。类型注解虽然不检查形状（numpy 的 ndarray 类型里不含 shape），但能把”这是向量不是矩阵””这是弧度不是度”写进名字与注释、并用 <code>NewType</code> 区分。</li>
+<li><strong><code>None</code> 传播</strong>：<code>robot = get_robot()</code> 可能返回 <code>None</code>，下游 <code>robot.step()</code> 时 <code>AttributeError</code>。mypy 在 <code>Optional[Robot]</code> 加显式 <code>if robot is None: raise</code> 后立刻报出漏检。</li>
+<li><strong>重构时漏改调用点</strong>：把 <code>solve(q: np.ndarray, max_iter: int)</code> 改成 <code>solve(q: np.ndarray, *, max_iter: int = 100)</code>，mypy 会在所有仍用位置参数传 <code>max_iter</code> 的地方报错；没有注解就只能靠测试覆盖。</li>
+<li><strong>第三方库的 stub 缺失</strong>：<code>torch</code>、<code>cv2</code>、ROS 2 的 <code>rclpy</code> 的注解覆盖参差不齐，需要 <code>stubgen</code> 生成 stub 或 <code>ignore_missing_imports</code>，否则全是 <code>import-untyped</code> 噪声。</li>
+</ol>
+<p>要获得收益又不被噪声淹没，需要理解三件事：<strong>Python 类型注解的语义（子类型与协变规则）、mypy 的严格度分级（<code>--strict</code> 与逐项开关）、以及如何在遗留代码里渐进式引入</strong>。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-类型关系的格结构"><a href="#2-1-类型关系的格结构" class="headerlink" title="2.1 类型关系的格结构"></a>2.1 类型关系的格结构</h4><p>把类型看作集合，子类型关系 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span></span></span></span></span> 是偏序，形成格（lattice）。顶层是 <code>object</code>（或 <code>Any</code> 为”动态逃逸口”），底层是 <code>Never</code>（空集）。关键规则：</p>
+<ul>
+<li><strong>标量</strong>：<code>int &lt;: float &lt;: complex</code>，<code>bool &lt;: int</code>（Python 的 <code>bool</code> 是 <code>int</code> 的子类，这常造成 <code>True</code> 被当作 1）。</li>
+<li><strong>联合</strong>：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>，且 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7073em;vertical-align:-0.024em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span>（最小上界&#x2F;最大下界）。</li>
+<li><strong>容器的不变性</strong>：<code>list[A]</code> 对 <code>A</code> <strong>不变</strong>（invariant），因为 <code>list</code> 既可读又可写：</li>
+</ul>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord text"><span class="mord cjk_fallback">若</span><span class="mord"> </span></span><span class="mord text"><span class="mord">int</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">float</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">则</span><span class="mord"> </span></span><span class="mord text"><span class="mord">list[int]</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">list[float]</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>写成反证：若允许 <code>xs: list[float] = [1, 2]</code>（一个 <code>list[int]</code>），则 <code>xs.append(1.5)</code> 会往整数列表里塞进浮点数，破坏原列表的类型。<strong>而只读接口是协变的</strong>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8038em;vertical-align:-0.136em;"></span><span class="mord text"><span class="mord">int</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7184em;vertical-align:-0.024em;"></span><span class="mord text"><span class="mord">float</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Sequence[int]</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Sequence[float]</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Mapping[str, int]</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Mapping[str, float]</span></span><span class="mord">.</span></span></span></span></span></div>
+<p><strong>函数类型是逆变参数、协变返回</strong>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9379em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>含义：一个接受更宽输入、返回更窄输出的函数能替换原函数。<code>Callable</code> 的检查是 mypy 报错里经常出现”argument incompatible with supertype”的来源。</p>
+<h4 id="2-2-类型推导与抽象解释"><a href="#2-2-类型推导与抽象解释" class="headerlink" title="2.2 类型推导与抽象解释"></a>2.2 类型推导与抽象解释</h4><p>mypy 不执行程序，它对每个变量&#x2F;表达式维护一个类型上界。对 <code>x = f(a)</code>：若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 且 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8879em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span>，则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>。对分支汇合：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord">Γ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">if</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord">Γ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">then</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊔</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">Γ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">else</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">join</span><span class="mord cjk_fallback">，取最小上界</span></span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <code>None</code> 汇合进 <code>A</code> 得到 <code>A | None</code>（这正是”忘记判断 <code>None</code>“报错的来源）。对 <code>x is not None</code> 这类条件，mypy 做<strong>类型收窄（narrowing）</strong>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">None</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">[</span><span class="mord mathnormal">x</span><span class="mord text"><span class="mord"> is not None</span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord">.</span></span></span></span></span></div>
+<p>对可变对象的属性收窄更保守（属性可能被其他函数改），局部变量最彻底。</p>
+<h4 id="2-3-结构化子类型：Protocol"><a href="#2-3-结构化子类型：Protocol" class="headerlink" title="2.3 结构化子类型：Protocol"></a>2.3 结构化子类型：<code>Protocol</code></h4><p><code>Protocol</code> 定义”只要方法签名匹配就满足”，不要求显式继承：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Protocol </span></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mclose">}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel">≤</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">struct</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7073em;vertical-align:-0.024em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">∀</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">有</span><span class="mord"> </span></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">且签名兼容</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>这在机器人代码里有天然用例：<code>implements_controller(obj)</code> 只要求 <code>obj.compute(u: np.ndarray, t: float) -&gt; float</code>，而不必是某个基类的子类。mypy 对 <code>Protocol</code> 做结构化检查，但<strong>不做运行时检查</strong>（<code>isinstance</code> 需 <code>@runtime_checkable</code>，且只检查方法名存在，不检查签名）。</p>
+<h4 id="2-4-mypy-的严格度参数"><a href="#2-4-mypy-的严格度参数" class="headerlink" title="2.4 mypy 的严格度参数"></a>2.4 mypy 的严格度参数</h4><p><code>pyproject.toml</code> 的 <code>[tool.mypy]</code> 常用开关：</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>效果</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>strict = true</code></td>
+<td>启用下面全套</td>
+<td>新项目开启</td>
+</tr>
+<tr>
+<td><code>disallow_untyped_defs</code></td>
+<td>所有函数必须有注解</td>
+<td>渐进开启</td>
+</tr>
+<tr>
+<td><code>disallow_incomplete_defs</code></td>
+<td>有注解就必须完整</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>no_implicit_optional</code></td>
+<td><code>x: int = None</code> 报错</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>warn_return_any</code></td>
+<td>返回 <code>Any</code> 警告</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>warn_unused_ignores</code></td>
+<td>多余 <code># type: ignore</code> 警告</td>
+<td>是（防过期）</td>
+</tr>
+<tr>
+<td><code>check_untyped_defs</code></td>
+<td>即使没注解也检查函数体</td>
+<td>遗留代码开</td>
+</tr>
+<tr>
+<td><code>disallow_any_generics</code></td>
+<td><code>list</code> 必须写 <code>list[int]</code></td>
+<td>严格项目</td>
+</tr>
+<tr>
+<td><code>ignore_missing_imports</code></td>
+<td>第三方无 stub 时忽略</td>
+<td>按模块用 <code>[[tool.mypy.overrides]]</code> 精确设</td>
+</tr>
+</tbody></table>
+<h4 id="2-5-与运行时校验的边界"><a href="#2-5-与运行时校验的边界" class="headerlink" title="2.5 与运行时校验的边界"></a>2.5 与运行时校验的边界</h4><p>类型注解<strong>不校验外部输入</strong>。从 YAML、JSON、命令行来的数据是 <code>Any</code>，需要 pydantic&#x2F;attrs&#x2F;手写校验转成有类型的对象；mypy 保证的是”类型正确的程序内部没有 <code>AttributeError</code> 这一类错”，而不是”外部数据符合预期”。两者是<strong>静态类型系统</strong>与<strong>运行时契约</strong>的分工：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.3503em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord cjk_fallback">验证</span><span class="mord">(</span><span class="mord cjk_fallback">外部输入</span><span class="mord">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1003em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">反序列化</span></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1113em;vertical-align:-0.011em;"></span><span class="mord text"><span class="mord cjk_fallback">带类型对象</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1003em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">mypy </span><span class="mord cjk_fallback mtight">静态检查</span></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">内部一致的类型流</span></span><span class="mord">.</span></span></span></span></span></div>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-一个可变性反例：为什么-list-int-不能赋给-list-float"><a href="#3-1-一个可变性反例：为什么-list-int-不能赋给-list-float" class="headerlink" title="3.1 一个可变性反例：为什么 list[int] 不能赋给 list[float]"></a>3.1 一个可变性反例：为什么 <code>list[int]</code> 不能赋给 <code>list[float]</code></h4><p>设 <code>def total(xs: list[float]) -&gt; float: return sum(xs)</code>，调用 <code>total([1, 2, 3])</code> 在 mypy 下报 <code>list[int]</code> incompatible with <code>list[float]</code>。若允许，函数内部完全可能 <code>xs.append(1.5)</code>，使调用者持有的 <code>list[int]</code> 混入浮点数，破坏 <code>sum</code> 的整数语义。<strong>修正</strong>：参数类型写成 <code>Sequence[float]</code>（只读协变）或 <code>Iterable[float]</code>；返回处若要可变则返回新 <code>list</code>。这个例子说明”容器不变性并不是语言苛刻，而是类型安全的必要条件”。</p>
+<h4 id="3-2-类型守卫与收窄"><a href="#3-2-类型守卫与收窄" class="headerlink" title="3.2 类型守卫与收窄"></a>3.2 类型守卫与收窄</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">def is_vec(x: object) -&gt; TypeGuard[np.ndarray]:</span><br><span class="line">    return isinstance(x, np.ndarray) and x.ndim == 1</span><br></pre></td></tr></table></figure>
+
+<p><code>TypeGuard[T]</code> 告诉 mypy”若返回 True，则 x 是 T”。使用它后：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">if is_vec</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">ndarray</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">else</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">object</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>注意 <code>TypeGuard</code> 只对一个参数收窄，且是”单向”承诺（返回 True 时必为 T）；<code>TypeIs</code>（PEP 742）更强：返回 False 也排除 T。</p>
+<h4 id="3-3-迷你类型检查器：用字典描述的函数签名"><a href="#3-3-迷你类型检查器：用字典描述的函数签名" class="headerlink" title="3.3 迷你类型检查器：用字典描述的函数签名"></a>3.3 迷你类型检查器：用字典描述的函数签名</h4><p>为了把”静态检查”落到可执行，我们实现一个”签名表 + 参数绑定理线”的工具：每个函数用 <code>&#123;name: (params: [(name, type)], ret: type)&#125;</code> 描述；给定一个调用 <code>call(fname, args)</code> 与”实参类型”，按 2.1 的规则检查：</p>
+<ol>
+<li>参数个数是否匹配（是否 <code>*args</code>&#x2F;<code>**kwargs</code>）；</li>
+<li>每个参数类型是否 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span></span></span></span></span> 声明类型（按一个简化的子类型表）；</li>
+<li>返回类型由签名给出。</li>
+</ol>
+<p>这个模型略去了重载与泛型推断，但抓住了 mypy 报错中最核心的三类：<strong>args-count、arg-type、return-value</strong>。</p>
+<h4 id="3-4-示意图：注解-→-检查器-→-反馈环"><a href="#3-4-示意图：注解-→-检查器-→-反馈环" class="headerlink" title="3.4 示意图：注解 → 检查器 → 反馈环"></a>3.4 示意图：注解 → 检查器 → 反馈环</h4><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="t1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="20" y="30" width="150" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="32" y="52" font-size="12" fill="#1e3a8a">源码 + 注解</text>
+  <text x="32" y="70" font-size="10" fill="#475467" font-family="monospace">def step(q: Vec,</text>
+  <text x="32" y="84" font-size="10" fill="#475467" font-family="monospace">         dt: float) -&gt; State</text>
+  <rect x="230" y="30" width="180" height="70" rx="8" fill="#dcfce7" stroke="#15803d"/>
+  <text x="242" y="52" font-size="12" fill="#065f46">mypy 抽象解释</text>
+  <text x="242" y="70" font-size="10" fill="#475467">每个变量维护类型上界</text>
+  <text x="242" y="84" font-size="10" fill="#475467">分支汇合取 join（∪）</text>
+  <rect x="470" y="30" width="190" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="482" y="52" font-size="12" fill="#92400e">诊断</text>
+  <text x="482" y="70" font-size="10" fill="#92400e">arg-type / return-value</text>
+  <text x="482" y="84" font-size="10" fill="#92400e">union-attr / assignment</text>
+  <line x1="170" y1="65" x2="230" y2="65" stroke="#2563eb" stroke-width="1.5" marker-end="url(#t1)"/>
+  <line x1="410" y1="65" x2="470" y2="65" stroke="#2563eb" stroke-width="1.5" marker-end="url(#t1)"/>
+
+  <rect x="20" y="140" width="640" height="140" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="32" y="160" font-size="12" fill="#0f172a" font-weight="600">子类型格的三个规则（mypy 判定的基础）</text>
+  <text x="32" y="184" font-size="11" fill="#475467">1. 数值：bool ≤ int ≤ float ≤ complex （所以 True 可传进 int 参数）</text>
+  <text x="32" y="204" font-size="11" fill="#475467">2. 容器不变：list[int] ≰ list[float]；只读接口协变：Sequence[int] ≤ Sequence[float]</text>
+  <text x="32" y="224" font-size="11" fill="#475467">3. 函数：参数逆变、返回协变 —— 接受更宽的输入、返回更窄的输出才可替换</text>
+  <text x="32" y="248" font-size="11" fill="#475467">推论：给"只读"的参数用 Sequence/Mapping/Iterable，而不是 list/dict</text>
+  <text x="32" y="266" font-size="11" fill="#475467">检查时机在 CI 的 lint job 里（几秒钟），不占用运行测试的分钟数</text>
+</svg>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;A toy static type checker over a signature table (stdlib only).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Models the three diagnostics mypy reports most: too-many-arguments,</span></span><br><span class="line"><span class="string">arg-type (subtype check against a lattice), and return-value.</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">SUPERTYPES = &#123;</span><br><span class="line">    <span class="string">&quot;bool&quot;</span>: &#123;<span class="string">&quot;int&quot;</span>&#125;, <span class="string">&quot;int&quot;</span>: &#123;<span class="string">&quot;float&quot;</span>&#125;, <span class="string">&quot;float&quot;</span>: &#123;<span class="string">&quot;complex&quot;</span>&#125;,</span><br><span class="line">    <span class="string">&quot;complex&quot;</span>: <span class="built_in">set</span>(), <span class="string">&quot;str&quot;</span>: &#123;<span class="string">&quot;Any&quot;</span>&#125;, <span class="string">&quot;None&quot;</span>: <span class="built_in">set</span>(),</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">is_subtype</span>(<span class="params">actual: <span class="built_in">str</span>, declared: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return True if actual &lt;= declared in the simplified lattice.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        actual: Type of the argument expression.</span></span><br><span class="line"><span class="string">        declared: Type in the function signature.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        True when actual is declared itself, Any, or a subtype via the</span></span><br><span class="line"><span class="string">        transitive closure of SUPERTYPES.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> declared == <span class="string">&quot;Any&quot;</span> <span class="keyword">or</span> actual == declared:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">True</span></span><br><span class="line">    seen, stack = <span class="built_in">set</span>(), [actual]</span><br><span class="line">    <span class="keyword">while</span> stack:</span><br><span class="line">        cur = stack.pop()</span><br><span class="line">        <span class="keyword">for</span> sup <span class="keyword">in</span> SUPERTYPES.get(cur, <span class="built_in">set</span>()):</span><br><span class="line">            <span class="keyword">if</span> sup == declared:</span><br><span class="line">                <span class="keyword">return</span> <span class="literal">True</span></span><br><span class="line">            <span class="keyword">if</span> sup <span class="keyword">not</span> <span class="keyword">in</span> seen:</span><br><span class="line">                seen.add(sup)</span><br><span class="line">                stack.append(sup)</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check_call</span>(<span class="params">sig: <span class="built_in">dict</span>, args: <span class="built_in">list</span>[<span class="built_in">str</span>]</span>) -&gt; <span class="built_in">list</span>[<span class="built_in">str</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Type-check a call against &#123;&quot;params&quot;: [(name, type)], &quot;ret&quot;: str&#125;.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        sig: Signature table entry for the callee.</span></span><br><span class="line"><span class="string">        args: Types of positional arguments at the call site.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        List of diagnostics; empty means the call type-checks.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    errs, params = [], sig[<span class="string">&quot;params&quot;</span>]</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(args) &gt; <span class="built_in">len</span>(params):</span><br><span class="line">        errs.append(<span class="string">f&quot;too-many-arguments: got <span class="subst">&#123;<span class="built_in">len</span>(args)&#125;</span>, &quot;</span></span><br><span class="line">                    <span class="string">f&quot;expected <span class="subst">&#123;<span class="built_in">len</span>(params)&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> i, (pname, ptype) <span class="keyword">in</span> <span class="built_in">enumerate</span>(params[:<span class="built_in">len</span>(args)]):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> is_subtype(args[i], ptype):</span><br><span class="line">            errs.append(<span class="string">f&quot;arg-type: arg <span class="subst">&#123;i&#125;</span> (<span class="subst">&#123;pname&#125;</span>) gets &quot;</span></span><br><span class="line">                        <span class="string">f&quot;<span class="subst">&#123;args[i]&#125;</span>, wants <span class="subst">&#123;ptype&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(args) &lt; <span class="built_in">len</span>(params):</span><br><span class="line">        missing = [p <span class="keyword">for</span> p, _ <span class="keyword">in</span> params[<span class="built_in">len</span>(args):]]</span><br><span class="line">        errs.append(<span class="string">f&quot;missing-arguments: <span class="subst">&#123;missing&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> errs</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check_body</span>(<span class="params">sig: <span class="built_in">dict</span>, returned: <span class="built_in">str</span>, has_none_path: <span class="built_in">bool</span></span>) -&gt; <span class="built_in">list</span>[<span class="built_in">str</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return diagnostics if a function body returns the wrong type.&quot;&quot;&quot;</span></span><br><span class="line">    errs = []</span><br><span class="line">    <span class="keyword">if</span> has_none_path <span class="keyword">and</span> sig[<span class="string">&quot;ret&quot;</span>] != <span class="string">&quot;None&quot;</span>:</span><br><span class="line">        errs.append(<span class="string">f&quot;return-value: implicit None in &#x27;<span class="subst">&#123;sig[<span class="string">&#x27;ret&#x27;</span>]&#125;</span>&#x27; &quot;</span></span><br><span class="line">                    <span class="string">&quot;function (add an explicit raise or return)&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> is_subtype(returned, sig[<span class="string">&quot;ret&quot;</span>]):</span><br><span class="line">        errs.append(<span class="string">f&quot;return-value: returns <span class="subst">&#123;returned&#125;</span>, &quot;</span></span><br><span class="line">                    <span class="string">f&quot;declared <span class="subst">&#123;sig[<span class="string">&#x27;ret&#x27;</span>]&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> errs</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">SIGS = &#123;</span><br><span class="line">    <span class="string">&quot;step&quot;</span>: &#123;<span class="string">&quot;params&quot;</span>: [(<span class="string">&quot;q&quot;</span>, <span class="string">&quot;float&quot;</span>), (<span class="string">&quot;dt&quot;</span>, <span class="string">&quot;float&quot;</span>)],</span><br><span class="line">             <span class="string">&quot;ret&quot;</span>: <span class="string">&quot;float&quot;</span>&#125;,</span><br><span class="line">    <span class="string">&quot;norm&quot;</span>: &#123;<span class="string">&quot;params&quot;</span>: [(<span class="string">&quot;v&quot;</span>, <span class="string">&quot;float&quot;</span>)], <span class="string">&quot;ret&quot;</span>: <span class="string">&quot;float&quot;</span>&#125;,</span><br><span class="line">    <span class="string">&quot;name_of&quot;</span>: &#123;<span class="string">&quot;params&quot;</span>: [(<span class="string">&quot;c&quot;</span>, <span class="string">&quot;str&quot;</span>)], <span class="string">&quot;ret&quot;</span>: <span class="string">&quot;str&quot;</span>&#125;,</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;is_subtype table:&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> a, b <span class="keyword">in</span> [(<span class="string">&quot;bool&quot;</span>, <span class="string">&quot;int&quot;</span>), (<span class="string">&quot;int&quot;</span>, <span class="string">&quot;float&quot;</span>), (<span class="string">&quot;float&quot;</span>, <span class="string">&quot;int&quot;</span>),</span><br><span class="line">                 (<span class="string">&quot;str&quot;</span>, <span class="string">&quot;float&quot;</span>), (<span class="string">&quot;int&quot;</span>, <span class="string">&quot;Any&quot;</span>), (<span class="string">&quot;None&quot;</span>, <span class="string">&quot;float&quot;</span>)]:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  <span class="subst">&#123;a:6s&#125;</span> &lt;= <span class="subst">&#123;b:6s&#125;</span> ? <span class="subst">&#123;is_subtype(a, b)&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    calls = [</span><br><span class="line">        (<span class="string">&quot;step&quot;</span>, [<span class="string">&quot;float&quot;</span>, <span class="string">&quot;float&quot;</span>]),</span><br><span class="line">        (<span class="string">&quot;step&quot;</span>, [<span class="string">&quot;bool&quot;</span>, <span class="string">&quot;int&quot;</span>]),</span><br><span class="line">        (<span class="string">&quot;step&quot;</span>, [<span class="string">&quot;str&quot;</span>, <span class="string">&quot;float&quot;</span>]),</span><br><span class="line">        (<span class="string">&quot;step&quot;</span>, [<span class="string">&quot;float&quot;</span>]),</span><br><span class="line">        (<span class="string">&quot;step&quot;</span>, [<span class="string">&quot;float&quot;</span>, <span class="string">&quot;float&quot;</span>, <span class="string">&quot;float&quot;</span>]),</span><br><span class="line">        (<span class="string">&quot;name_of&quot;</span>, [<span class="string">&quot;bool&quot;</span>]),</span><br><span class="line">    ]</span><br><span class="line">    <span class="keyword">for</span> fname, args <span class="keyword">in</span> calls:</span><br><span class="line">        errs = check_call(SIGS[fname], args)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;fname&#125;</span>(<span class="subst">&#123;<span class="string">&#x27;, &#x27;</span>.join(args)&#125;</span>): <span class="subst">&#123;errs <span class="keyword">or</span> <span class="string">&#x27;OK&#x27;</span>&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;body checks:&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;  ok   :&quot;</span>, check_body(SIGS[<span class="string">&quot;norm&quot;</span>], <span class="string">&quot;float&quot;</span>, <span class="literal">False</span>) <span class="keyword">or</span> <span class="string">&quot;OK&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;  none :&quot;</span>, check_body(SIGS[<span class="string">&quot;norm&quot;</span>], <span class="string">&quot;float&quot;</span>, <span class="literal">True</span>))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;  bool :&quot;</span>, check_body(SIGS[<span class="string">&quot;norm&quot;</span>], <span class="string">&quot;bool&quot;</span>, <span class="literal">False</span>) <span class="keyword">or</span> <span class="string">&quot;OK&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;  str  :&quot;</span>, check_body(SIGS[<span class="string">&quot;norm&quot;</span>], <span class="string">&quot;str&quot;</span>, <span class="literal">False</span>))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">assert</span> is_subtype(<span class="string">&quot;bool&quot;</span>, <span class="string">&quot;int&quot;</span>) <span class="keyword">and</span> is_subtype(<span class="string">&quot;int&quot;</span>, <span class="string">&quot;float&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> <span class="keyword">not</span> is_subtype(<span class="string">&quot;float&quot;</span>, <span class="string">&quot;int&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> check_call(SIGS[<span class="string">&quot;step&quot;</span>], [<span class="string">&quot;float&quot;</span>, <span class="string">&quot;float&quot;</span>]) == []</span><br><span class="line">    <span class="keyword">assert</span> check_call(SIGS[<span class="string">&quot;step&quot;</span>], [<span class="string">&quot;str&quot;</span>, <span class="string">&quot;float&quot;</span>]) != []</span><br><span class="line">    <span class="keyword">assert</span> check_body(SIGS[<span class="string">&quot;norm&quot;</span>], <span class="string">&quot;float&quot;</span>, <span class="literal">True</span>) != []</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">is_subtype table:</span><br><span class="line">  bool   &lt;= int    ? True</span><br><span class="line">  int    &lt;= float  ? True</span><br><span class="line">  float  &lt;= int    ? False</span><br><span class="line">  str    &lt;= float  ? False</span><br><span class="line">  int    &lt;= Any    ? True</span><br><span class="line">  None   &lt;= float  ? False</span><br><span class="line">step(float, float): OK</span><br><span class="line">step(bool, int): OK</span><br><span class="line">step(str, float): [&#x27;arg-type: arg 0 (q) gets str, wants float&#x27;]</span><br><span class="line">step(float): [&quot;missing-arguments: [&#x27;dt&#x27;]&quot;]</span><br><span class="line">step(float, float, float): [&#x27;too-many-arguments: got 3, expected 2&#x27;]</span><br><span class="line">name_of(bool): [&#x27;arg-type: arg 0 (c) gets bool, wants str&#x27;]</span><br><span class="line">body checks:</span><br><span class="line">  ok   : OK</span><br><span class="line">  none : [&quot;return-value: implicit None in &#x27;float&#x27; function (add an explicit raise or return)&quot;]</span><br><span class="line">  bool : OK</span><br><span class="line">  str  : [&#x27;return-value: returns str, declared float&#x27;]</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li><code>is_subtype</code> 表验证了偏序的传递性（<code>bool</code>→<code>int</code>→<code>float</code> 所以 <code>bool &lt;= float</code> 也能通过，虽然表里没直接写；代码里的循环在 <code>bool</code>→<code>int</code>，<code>int</code>→<code>float</code> 时会返回 True）以及不可逆（<code>float &lt;= int</code> 为 False）。<code>str &lt;= float</code> 为 False，<code>None &lt;= float</code> 为 False。</li>
+<li>合法调用通过：<code>step(float, float)</code> 精确匹配；<code>step(bool, int)</code> 因 <code>bool &lt;: int &lt;: float</code> 而合法（对应 Python 的 <code>True</code> 是 <code>int</code> 子类的现实）；<code>step(str, float)</code> 报 <code>arg-type</code>，第 0 个参数 <code>q</code> 被标出，与 mypy 报错格式 <code>Argument 1 to &quot;step&quot; has incompatible type &quot;str&quot;; expected &quot;float&quot;</code> 同构。</li>
+<li><code>missing-arguments</code> 与 <code>too-many-arguments</code> 对应 mypy 的 <code>Missing positional argument</code> &#x2F; <code>Too many arguments</code>；<code>check_body</code> 的 <code>implicit None</code> 对应 mypy 的 <code>Missing return statement</code>（函数声明返回 <code>float</code> 却有一条控制流没返回值）。<code>name_of(bool)</code> 被拒，正说明 <code>bool</code> 虽是 <code>int</code> 子类，但不是 <code>str</code> 子类。</li>
+<li>注释里标明的三种诊断正是 <code>--strict</code> 下最常见的错误类别；真实 mypy 还有 <code>union-attr</code>（对 <code>A|None</code> 访问属性）、<code>assignment</code>（变量重赋值改变类型）、<code>call-overload</code> 等。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong><code>--strict</code> 不是一次性开关，是逐项开启的</strong>：遗留代码先开 <code>check_untyped_defs = true</code> 与 <code>warn_unused_ignores = true</code>，再逐步 <code>disallow_untyped_defs</code>（按模块用 <code>[[tool.mypy.overrides]]</code> 打开）；给每个 <code># type: ignore[code]</code> 写具体错误码，<code>warn_unused_ignores</code> 会在升级 mypy 后自动报”过期 ignore”。</li>
+<li><strong>用 <code>Sequence</code>&#x2F;<code>Mapping</code>&#x2F;<code>Iterable</code> 接收只读参数</strong>，而不是 <code>list</code>&#x2F;<code>dict</code>；返回处用 <code>list</code> 时要确保返回的是新列表，避免调用者改到内部缓存。这是 2.1 不变性的直接应用。</li>
+<li><strong><code>Optional</code> 要尽早收窄</strong>：<code>def f(x: T | None)</code> 里用 <code>if x is None: raise ValueError(...)</code> 或 <code>assert x is not None</code>，之后 mypy 按 2.2 的规则把 <code>x</code> 视为 <code>T</code>。不要用 <code>x: T = None</code>（<code>no_implicit_optional</code> 会报）这种老写法掩盖。</li>
+<li><strong><code>Any</code> 是泄漏源</strong>：一个 <code>Any</code> 会在表达式树里传播（<code>Any + int</code> 还是 <code>Any</code>），越早 <code>cast</code>&#x2F;校验为具体类型越好。<code>reveal_type(x)</code> 是调试推断的利器（mypy 会输出 <code>Revealed type is ...</code>），检查完记得删掉。</li>
+<li><strong>第三方 stub</strong>：<code>numpy</code> 有官方 <code>numpy.typing</code> 与 <code>NDArray</code>，<code>torch</code> 自 2.x 起自带较完整注解但仍有大量 <code>Any</code>；<code>cv2</code>、<code>rclpy</code> 缺 stub 时用 <code>ignore_missing_imports = true</code> 的<strong>模块级 override</strong>，不要全局关闭。</li>
+<li><strong><code>from __future__ import annotations</code> 与 <code>TYPE_CHECKING</code></strong>：前者让注解延迟求值（避免循环引用、省 <code>typing.List</code> 兼容），后者把仅用于注解的导入放进 <code>if TYPE_CHECKING:</code> 块，既给 mypy 看又不引入运行时 import 开销。对 ROS 2 这类重导入的包很有用。</li>
+<li><strong>mypy 与 <code>pyright</code> 的取舍</strong>：mypy 覆盖面广、可插拔、社区在 Python 生态；pyright 更快、对 <code>Literal</code>&#x2F;泛型推断更激进、VS Code 默认。两者报错集不完全重合，CI 里固定一个即可，局部用 <code># pyright: ignore</code> 标注。</li>
+<li><strong>注解不是运行时检查</strong>：<code>def f(x: int)</code> 收到 <code>&quot;3&quot;</code> 不会报错；需要运行时验证用 pydantic（见 01.03.07）或在入口处 <code>assert isinstance</code>。dataclass 的 <code>__post_init__</code> 也能做校验，但只看数据不看调用点。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>Python 的类型注解是”给静态分析器的契约”：mypy 在类型格上做抽象解释，按子类型偏序（<code>bool ≤ int ≤ float</code>）、容器不变 &#x2F; 只读接口协变、函数参数逆变-返回协变的规则，检查实参是否 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span></span></span></span></span> 形参、返回值是否 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span></span></span></span></span> 声明。<code>Optional</code> 的收窄、<code>Protocol</code> 的结构化子类型、<code>TypeGuard</code> 的条件收窄与 <code>TypeVar</code> 的泛型，构成了从”弱类型脚本”走向”可重构工程”的工具箱；在 robot 代码里它们最先拦下的是 <code>None</code> 传播与重构漏改。注解不碰外部输入，运行时校验交给 pydantic&#x2F;手写守卫；静态检查放 CI 的 lint job，几秒钟即可给出反馈。下一篇把风格统一到工具层：ruff&#x2F;black&#x2F;isort。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-03-02-专属"><a href="#01-03-02-专属" class="headerlink" title="01.03.02 专属"></a>01.03.02 专属</h3><p><strong>规范与文档</strong></p>
+<ul>
+<li>PEP 484 — <em>Type Hints</em> — <a target="_blank" rel="noopener" href="https://peps.python.org/pep-0484/">https://peps.python.org/pep-0484/</a></li>
+<li>PEP 526 — <em>Syntax for Variable Annotations</em> — <a target="_blank" rel="noopener" href="https://peps.python.org/pep-0526/">https://peps.python.org/pep-0526/</a></li>
+<li>PEP 544 — <em>Protocols: Structural subtyping</em> — <a target="_blank" rel="noopener" href="https://peps.python.org/pep-0544/">https://peps.python.org/pep-0544/</a></li>
+<li>PEP 561 — <em>Distributing and Packaging Type Information</em> — <a target="_blank" rel="noopener" href="https://peps.python.org/pep-0561/">https://peps.python.org/pep-0561/</a></li>
+<li>PEP 586 — <em>Literal Types</em> &#x2F; PEP 604 — <em>Allow <code>X | Y</code></em> &#x2F; PEP 647 — <em>TypeGuard</em> &#x2F; PEP 695 — <em>Type Parameter Syntax</em> — <a target="_blank" rel="noopener" href="https://peps.python.org/">https://peps.python.org/</a></li>
+<li>mypy, <em>Documentation</em> — <a target="_blank" rel="noopener" href="https://mypy.readthedocs.io/en/stable/">https://mypy.readthedocs.io/en/stable/</a> （”Type inference and type annotations”、”Strictness flags”）。</li>
+<li>Python Documentation, <em>typing</em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/typing.html">https://docs.python.org/3/library/typing.html</a></li>
+<li>NumPy, <em>Typing (numpy.typing)</em> — <a target="_blank" rel="noopener" href="https://numpy.org/doc/stable/reference/typing.html">https://numpy.org/doc/stable/reference/typing.html</a></li>
+</ul>
+<p><strong>书与教程</strong></p>
+<ul>
+<li>Jukka Lehtosalo et al., <em>mypy documentation</em>, “Common issues and solutions” — <a target="_blank" rel="noopener" href="https://mypy.readthedocs.io/en/stable/common_issues.html">https://mypy.readthedocs.io/en/stable/common_issues.html</a></li>
+<li>Adam Johnson, <em>Python Type Hints</em> 与博客系列 — <a target="_blank" rel="noopener" href="https://adamj.eu/tech/">https://adamj.eu/tech/</a> （”mypy strict” 渐进式启用）</li>
+<li>Pydantic, <em>Why use Pydantic</em> — <a target="_blank" rel="noopener" href="https://docs.pydantic.dev/latest/why/">https://docs.pydantic.dev/latest/why/</a></li>
+</ul>
+<p><strong>工具</strong></p>
+<ul>
+<li>mypy — <a target="_blank" rel="noopener" href="https://github.com/python/mypy">https://github.com/python/mypy</a></li>
+<li>pyright — <a target="_blank" rel="noopener" href="https://github.com/microsoft/pyright">https://github.com/microsoft/pyright</a></li>
+<li>typeshed — <a target="_blank" rel="noopener" href="https://github.com/python/typeshed">https://github.com/python/typeshed</a></li>
+<li><code>stubgen</code> — <a target="_blank" rel="noopener" href="https://mypy.readthedocs.io/en/stable/stubgen.html">https://mypy.readthedocs.io/en/stable/stubgen.html</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.01-%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E4%B8%8E-uv-conda-pip-%E5%8F%96%E8%88%8D/" title="01.03.01 解释器、虚拟环境与 uv&#x2F;conda&#x2F;pip 取舍">解释器、虚拟环境与 uv&#x2F;conda&#x2F;pip 取舍</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.07-dataclass-%E4%B8%8E-pydantic-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86/" title="01.03.07 dataclass 与 pydantic 配置管理">dataclass 与 pydantic 配置管理</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.03-ruff-black-isort-%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83/" title="01.03.03 ruff&#x2F;black&#x2F;isort 代码规范">ruff&#x2F;black&#x2F;isort 代码规范</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.05-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83%E4%B8%8E-pyproject.toml/" title="01.03.05 打包发布与 pyproject.toml">打包发布与 pyproject.toml</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.02-%E7%B1%BB%E5%9E%8B%E6%B3%A8%E8%A7%A3%E4%B8%8E-mypy-%E9%9D%99%E6%80%81%E6%A3%80%E6%9F%A5/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.02-%E7%B1%BB%E5%9E%8B%E6%B3%A8%E8%A7%A3%E4%B8%8E-mypy-%E9%9D%99%E6%80%81%E6%A3%80%E6%9F%A5/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                    <span class="chip bg-color">Python 工程化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.03-ruff-black-isort-%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/13.jpg" class="responsive-img" alt="01.03.03 ruff/black/isort 代码规范">
+                        
+                        <span class="card-title">01.03.03 ruff/black/isort 代码规范</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.01-%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E4%B8%8E-uv-conda-pip-%E5%8F%96%E8%88%8D/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/6.jpg" class="responsive-img" alt="01.03.01 解释器、虚拟环境与 uv/conda/pip 取舍">
+                        
+                        <span class="card-title">01.03.01 解释器、虚拟环境与 uv/conda/pip 取舍</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

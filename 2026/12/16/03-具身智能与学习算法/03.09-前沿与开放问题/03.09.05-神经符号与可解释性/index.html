@@ -1,0 +1,1341 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="03.09.05 神经符号与可解释性, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>03.09.05 神经符号与可解释性 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">03.09.05 神经符号与可解释性</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/">03 具身智能与学习算法</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03-09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/">03.09 前沿与开放问题</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/">
+                                <span class="chip bg-color">具身智能</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                                <span class="chip bg-color">强化学习</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0/">
+                                <span class="chip bg-color">模仿学习</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/VLA/">
+                                <span class="chip bg-color">VLA</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/">
+                                <span class="chip bg-color">前沿与开放问题</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/" class="post-category">
+                                03 具身智能与学习算法
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03-09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/" class="post-category">
+                                03.09 前沿与开放问题
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>03 具身智能与学习算法</strong> › <strong>03.09 前沿与开放问题</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>神经符号（neuro-symbolic）要解决的是一个很具体的问题：<strong>让学习系统具备”可检查的推理”</strong>。不是让网络”看起来在思考”，而是让它的决策可以被分解成符号层能验证的步骤——前置条件是否满足、效果是否符合预期、几何上是否可达。</p>
+<p>本文用任务与运动规划（TAMP）的最小版本说明这件事的价值：</p>
+<ol>
+<li><strong>符号层负责”做什么”，几何层负责”能不能做”</strong>。符号规划器从前后置条件表推出动作序列，几何层用一个可达性谓词否掉不可行的动作。本文算例中 32 个”物体-源-目标”三元组里只有 12 个几何可行（38%），<strong>符号上合法但几何上不可行的动作占了大半</strong>。</li>
+<li><strong>早期剪枝的收益是指数级的</strong>。分支因子 12、深度 4 的暴力搜索有 20736 个叶子；用 38% 的几何通过率过滤后只剩 7776 个——<strong>在搜索树的上层剪掉 62%，比在下层快得多</strong>。</li>
+<li><strong>可解释性来自”每步都有名字”</strong>。<code>pick-cup-from-table</code> 的前置条件是 <code>&#123;handfree, at(cup,table)&#125;</code>，效果是 <code>&#123;holding(cup)&#125;</code>；任何一次失败都可以定位到”哪个条件不满足”，而不是”网络输出了一个数”。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>表示</th>
+<th>输出</th>
+<th>可解释性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>符号层</td>
+<td>一阶逻辑 &#x2F; PDDL</td>
+<td>动作序列</td>
+<td>高（条件可查）</td>
+</tr>
+<tr>
+<td>几何层</td>
+<td>位姿 &#x2F; 可达性</td>
+<td>可行&#x2F;不可行</td>
+<td>中（谓词可算）</td>
+</tr>
+<tr>
+<td>运动层</td>
+<td>轨迹</td>
+<td>关节指令</td>
+<td>低（连续）</td>
+</tr>
+<tr>
+<td>学习层</td>
+<td>网络权重</td>
+<td>动作&#x2F;值</td>
+<td>最低（需事后解释）</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>端到端的 VLA 模型能完成很多任务，但它有一个结构性的弱点：<strong>当它失败时，你很难知道为什么</strong>。是没看清物体？是抓取点算错了？是路径被挡住了？还是语言理解错了？网络的输出只是一个动作向量，没有任何”理由”。</p>
+<p>这在实验室里可以靠反复试错来定位，在产品里不行。客户现场出现一次失败，工程师需要在几分钟内判断是”感知问题”还是”规划问题”，否则就要把机器人拉回实验室。可解释性在这里不是学术兴趣，而是运维成本。</p>
+<p>符号系统的好处正是”每步都有名字”。一个 PDDL 规划器输出的不是”关节 6 转到 0.3 rad”，而是”先 pick，再 move，再 place”，每一步都有前置条件与效果。失败时可以直接查：是 <code>handfree</code> 不满足（夹爪没松开），还是 <code>at(cup, table)</code> 不成立（物体不在预期位置）。这让故障定位从”猜”变成”查”。</p>
+<p>但纯符号系统也有硬伤：它需要人工写出完整的前置条件与几何谓词，而真实世界的接触、形变、摩擦无法用一阶逻辑表达。所以现代做法是<strong>神经符号混合</strong>：符号层负责高层结构与可解释性，学习层负责低层的感知与操作。</p>
+<p>这种混合有多种形态，从”松耦合”到”紧耦合”：</p>
+<ul>
+<li><strong>松耦合</strong>：LLM 生成符号计划，底层用学到的技能执行（SayCan、Code as Policies）；</li>
+<li><strong>中耦合</strong>：符号层做任务分配，几何层做可行性检查，学习层做运动生成（TAMP）；</li>
+<li><strong>紧耦合</strong>：把逻辑约束嵌入网络损失（如 DeepProbLog），端到端训练。</li>
+</ul>
+<p>本文聚焦中耦合，因为它是工程上最容易落地、也最能说明”可解释性从哪来”的形态。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-符号状态与动作"><a href="#2-1-符号状态与动作" class="headerlink" title="2.1 符号状态与动作"></a>2.1 符号状态与动作</h4><p>设符号状态 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 是一组<strong>基原子</strong>（ground atom）的集合，例如</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord texttt">at(cup,table)</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">clear(shelf)</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">handfree</span></span><span class="mclose">}</span><span class="mord">.</span></span></span></span></span></div>
+<p>一个动作 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span> 由三元组定义：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">pre</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">add</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">del</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">))</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">pre</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span> 是前置条件（必须全部成立的原子集合），<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">add</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span> 与 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">del</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span> 分别是执行后加入与删除的原子。状态转移为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∖</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">del</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">add</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">当且仅当</span></span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">pre</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊆</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mord">.</span></span></span></span></span></div>
+<p><strong>维度</strong>：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 是有限集合，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathcal">A</span><span class="mord">∣</span></span></span></span></span> 是动作数。这是经典规划（STRIPS）的标准定义。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">pre</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span></td>
+<td>前置条件</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord texttt">handfree</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">at(cup,table)</span></span><span class="mclose">}</span></span></span></span></span></td>
+</tr>
+<tr>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">add</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span></td>
+<td>添加效果</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord texttt">holding(cup)</span></span><span class="mclose">}</span></span></span></span></span></td>
+</tr>
+<tr>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">del</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span></td>
+<td>删除效果</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord texttt">handfree</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">at(cup,table)</span></span><span class="mclose">}</span></span></span></span></span></td>
+</tr>
+</tbody></table>
+<h4 id="2-2-几何可行性谓词"><a href="#2-2-几何可行性谓词" class="headerlink" title="2.2 几何可行性谓词"></a>2.2 几何可行性谓词</h4><p>符号层不知道”机械臂够不够得着”。为此引入几何谓词</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">reach</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">base</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> 是位置 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></span> 的坐标，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">base</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是基座位置，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span> 是可达半径。<strong>维度</strong>：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 单位 m，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span> 单位 m。一个动作 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span> 在几何上可行，当且仅当它的源与目标位置都满足 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathrm">reach</span></span></span></span></span></span>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">geomOK</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">reach</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">src</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">reach</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">dst</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">))</span><span class="mord">.</span></span></span></span></span></div>
+<p>这个谓词极其简单，但它的作用很大：它把”符号上合法”的搜索空间砍掉一大半。</p>
+<h4 id="2-3-剪枝的复杂度收益"><a href="#2-3-剪枝的复杂度收益" class="headerlink" title="2.3 剪枝的复杂度收益"></a>2.3 剪枝的复杂度收益</h4><p>设搜索的分支因子为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span>、深度为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>，暴力枚举的叶子数是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span></span>。若每一层有比例 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></span> 的分支被几何谓词剪掉，则有效叶子数是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">ρ</span><span class="mord mathnormal">b</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span></span>。<strong>剪枝比</strong>为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.2121em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5261em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7751em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">ρ</span><span class="mord mathnormal">b</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0935em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p><strong>维度</strong>：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span> 是无量纲比例，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 是整数。本文算例 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.38</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span>，剪枝比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.3</span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.021</span></span></span></span></span>，即只剩 2.1% 的叶子。但脚本里报的是”每层过滤后保留 38%”，对应 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.38</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span></span> 而不是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0435em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span>——两者的差别在于<strong>剪枝发生在哪一层</strong>。若只在最上层剪一次，收益是线性的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></span>；若每层都剪，收益才是指数的。</p>
+<p>这个区别是工程上最容易被忽略的：<strong>把几何检查放在动作生成之后（每层都查）比放在搜索完成之后（只查最终计划）收益大得多</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>剪枝位置</th>
+<th>保留叶子数</th>
+<th>相对收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不剪枝</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>只在叶层剪</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0435em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>每层都剪</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">ρ</span><span class="mord mathnormal">b</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0435em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>加启发式排序</td>
+<td>更少</td>
+<td>依赖启发式</td>
+</tr>
+</tbody></table>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-推导：为什么符号层不能单独工作"><a href="#3-1-推导：为什么符号层不能单独工作" class="headerlink" title="3.1 推导：为什么符号层不能单独工作"></a>3.1 推导：为什么符号层不能单独工作</h4><p>假设只有符号层，没有任何几何检查。那么规划器会生成所有”逻辑上可行”的计划，包括”把零件从桌上搬到 1.4 m 外的货架”。这个计划在符号上完全正确：<code>at(part, table)</code> 成立，<code>clear(rack)</code> 成立，<code>pick</code> 与 <code>place</code> 的前置条件都满足。但机械臂的臂展只有 0.7 m，执行时会直接撞到限位。</p>
+<p>反过来，只有几何层也不行：几何层能判断”这个点够得着”，但不知道”要先松手才能抓下一个”。所以两层必须<strong>交替</strong>工作——符号层提议，几何层过滤，符号层在过滤后的动作集上重新搜索。</p>
+<p>这个交替过程在形式上是一个<strong>约束满足问题</strong>：找到动作序列 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 使得</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">pre</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊆</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∖</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">del</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">add</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">geomOK</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord text"><span class="mord">true</span></span><span class="mord">.</span></span></span></span></span></div>
+<p><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.675em;"></span><span class="mord amsrm">□</span></span></span></span></span></p>
+<h4 id="3-2-推导：可解释性来自何处"><a href="#3-2-推导：可解释性来自何处" class="headerlink" title="3.2 推导：可解释性来自何处"></a>3.2 推导：可解释性来自何处</h4><p>一个决策”可解释”意味着它能被分解成一组<strong>可独立验证的断言</strong>。符号计划天然满足这一点：每个动作 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 都附带</p>
+<ul>
+<li>它要求什么（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">pre</span></span></span></span></span></span>）；</li>
+<li>它会改变什么（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">add</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">del</span></span></span></span></span></span>）；</li>
+<li>它为什么可行（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">geomOK</span></span></span></span></span></span> 的数值依据）。</li>
+</ul>
+<p>失败时，只需检查这三项中的哪一项不成立。这与端到端网络的对比非常鲜明：网络失败时，只能给出”动作向量偏离了专家分布”，无法定位到具体的前置条件。</p>
+<p><strong>形式化地</strong>，可解释性可以定义为”决策能被一个长度不超过 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 的符号证明所蕴含”。符号计划的证明长度与动作数成正比，而网络决策的证明长度无法界定（可能需要解释整个前向传播）。<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.675em;"></span><span class="mord amsrm">□</span></span></span></span></span></p>
+<h4 id="3-3-算法：符号-几何交替规划"><a href="#3-3-算法：符号-几何交替规划" class="headerlink" title="3.3 算法：符号-几何交替规划"></a>3.3 算法：符号-几何交替规划</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">输入: 初始状态 s0, 目标 G, 动作库 A, 几何谓词 geomOK</span><br><span class="line">1. 前向搜索: 从 s0 出发, 枚举满足 pre 的动作</span><br><span class="line">2. 对每个候选 a: 若 not geomOK(a) -&gt; 丢弃, 记录&quot;几何不可行&quot;</span><br><span class="line">3. 应用效果得到 s&#x27;, 若 G ⊆ s&#x27; -&gt; 返回计划</span><br><span class="line">4. 否则把 (s&#x27;, 计划) 入队, 继续</span><br><span class="line">5. 若队列空 -&gt; 报告&quot;无可行计划&quot;, 并给出最常被几何否掉的动作</span><br></pre></td></tr></table></figure>
+
+<p>第 5 步的”报告最常被否掉的动作”是运维友好的设计：它告诉工程师”卡在哪一类动作上”，比单纯报”失败”有用得多。</p>
+<h4 id="3-4-示意图：符号层与几何层的交替"><a href="#3-4-示意图：符号层与几何层的交替" class="headerlink" title="3.4 示意图：符号层与几何层的交替"></a>3.4 示意图：符号层与几何层的交替</h4><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="ad" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#475467"/>
+    </marker>
+  </defs>
+  <!-- symbolic layer -->
+  <rect x="20" y="40" width="180" height="86" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="110" y="64" font-size="12.5" text-anchor="middle" fill="#312e81" font-weight="600">符号层</text>
+  <text x="110" y="84" font-size="10.5" text-anchor="middle" fill="#312e81">前置条件 / 效果表</text>
+  <text x="110" y="102" font-size="10.5" text-anchor="middle" fill="#312e81">搜索动作序列</text>
+  <text x="110" y="118" font-size="10.5" text-anchor="middle" fill="#312e81">输出: 抽象计划</text>
+
+  <!-- geometric filter -->
+  <rect x="250" y="40" width="180" height="86" rx="6" fill="#f0fdf4" stroke="#15803d"/>
+  <text x="340" y="64" font-size="12.5" text-anchor="middle" fill="#14532d" font-weight="600">几何层</text>
+  <text x="340" y="84" font-size="10.5" text-anchor="middle" fill="#14532d">可达性 / 碰撞 / 工作空间</text>
+  <text x="340" y="102" font-size="10.5" text-anchor="middle" fill="#14532d">过滤不可行动作</text>
+  <text x="340" y="118" font-size="10.5" text-anchor="middle" fill="#14532d">12/32 通过（38%）</text>
+
+  <!-- motion layer -->
+  <rect x="480" y="40" width="180" height="86" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="570" y="64" font-size="12.5" text-anchor="middle" fill="#78350f" font-weight="600">运动层</text>
+  <text x="570" y="84" font-size="10.5" text-anchor="middle" fill="#78350f">轨迹规划 / IK</text>
+  <text x="570" y="102" font-size="10.5" text-anchor="middle" fill="#78350f">关节指令</text>
+  <text x="570" y="118" font-size="10.5" text-anchor="middle" fill="#78350f">高频执行</text>
+
+  <line x1="200" y1="83" x2="247" y2="83" stroke="#475467" stroke-width="1.6" marker-end="url(#ad)"/>
+  <line x1="430" y1="83" x2="477" y2="83" stroke="#475467" stroke-width="1.6" marker-end="url(#ad)"/>
+  <!-- feedback: filter rejects, symbolic re-plans -->
+  <path d="M340 126 L340 168 L110 168 L110 128" fill="none" stroke="#b91c1c" stroke-width="1.6"
+        stroke-dasharray="5 3" marker-end="url(#ad)"/>
+  <text x="200" y="184" font-size="10.5" text-anchor="middle" fill="#7f1d1d">不可行 → 回退重搜（剪枝）</text>
+
+  <!-- search tree -->
+<p>  <text x="20" y="218" font-size="12" font-weight="600" fill="#101828">搜索树：上层剪枝的指数收益</text><br>  <!-- tree --><br>  <circle cx="60" cy="250" r="7" fill="#4f46e5"/><br>  <g stroke="#94a3b8" stroke-width="1.2"><br>    <line x1="66" y1="246" x2="118" y2="232"/><br>    <line x1="66" y1="250" x2="118" y2="246"/><br>    <line x1="66" y1="254" x2="118" y2="262"/><br>  </g><br>  <circle cx="124" cy="232" r="6" fill="#94a3b8"/><br>  <circle cx="124" cy="246" r="6" fill="#4f46e5"/><br>  <circle cx="124" cy="262" r="6" fill="#94a3b8"/><br>  <text x="150" y="236" font-size="10" fill="#475467">被几何否掉</text><br>  <text x="150" y="252" font-size="10" fill="#312e81">保留</text></p>
+  <rect x="380" y="210" width="290" height="76" rx="5" fill="#fafafa" stroke="#d0d5dd"/>
+  <text x="394" y="230" font-size="10.5" fill="#101828">分支 12，深度 4：</text>
+  <text x="394" y="248" font-size="10.5" fill="#101828">不剪枝 12⁴ = 20,736 叶子</text>
+  <text x="394" y="266" font-size="10.5" fill="#101828">每层留 38% → 7,776 叶子</text>
+  <text x="394" y="282" font-size="10.5" fill="#7f1d1d">若每层都剪：0.38⁴ ≈ 2.1%</text>
+</svg>
+
+<p>上图是三层架构与它的反馈回路：几何层否掉的动作会退回符号层重搜；下图是搜索树，说明剪枝发生的位置决定了收益是线性还是指数。</p>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;A minimal task-and-motion layer for a pick-and-place robot.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">The symbolic layer proposes action sequences from a precondition and</span></span><br><span class="line"><span class="string">effect table; a geometric layer rejects any action whose source or</span></span><br><span class="line"><span class="string">destination the base cannot reach. The two layers together prune the</span></span><br><span class="line"><span class="string">search before motion planning, which is the point of TAMP.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> itertools</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">LOCATIONS = &#123;</span><br><span class="line">    <span class="string">&quot;table&quot;</span>: (<span class="number">0.30</span>, <span class="number">0.00</span>),</span><br><span class="line">    <span class="string">&quot;bin&quot;</span>: (<span class="number">0.10</span>, <span class="number">0.42</span>),</span><br><span class="line">    <span class="string">&quot;shelf&quot;</span>: (<span class="number">0.62</span>, <span class="number">0.12</span>),</span><br><span class="line">    <span class="string">&quot;rack&quot;</span>: (<span class="number">1.10</span>, <span class="number">0.75</span>),</span><br><span class="line">&#125;</span><br><span class="line">BASE = np.array([<span class="number">0.05</span>, -<span class="number">0.10</span>])</span><br><span class="line">REACH = <span class="number">0.70</span></span><br><span class="line">OBJECTS = (<span class="string">&quot;cup&quot;</span>, <span class="string">&quot;plate&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">reachable</span>(<span class="params">target: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return True if the base can reach a named location.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">bool</span>(np.linalg.norm(np.array(LOCATIONS[target]) - BASE) &lt;= REACH)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">move_effects</span>(<span class="params">obj: <span class="built_in">str</span>, src: <span class="built_in">str</span>, dst: <span class="built_in">str</span></span>) -&gt; <span class="built_in">tuple</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the add and delete lists of a pick-and-place action.&quot;&quot;&quot;</span></span><br><span class="line">    add = [(<span class="string">&quot;at&quot;</span>, obj, dst), (<span class="string">&quot;clear&quot;</span>, src), (<span class="string">&quot;handfree&quot;</span>,)]</span><br><span class="line">    delete = [(<span class="string">&quot;at&quot;</span>, obj, src), (<span class="string">&quot;clear&quot;</span>, dst), (<span class="string">&quot;handfree&quot;</span>,)]</span><br><span class="line">    <span class="keyword">return</span> add, delete</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">validate</span>(<span class="params">obj: <span class="built_in">str</span>, src: <span class="built_in">str</span>, dst: <span class="built_in">str</span></span>) -&gt; <span class="built_in">dict</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Check one grounded action against geometry and preconditions.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        obj: Object name.</span></span><br><span class="line"><span class="string">        src: Source location.</span></span><br><span class="line"><span class="string">        dst: Destination location.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Dict with keys feasible (bool) and reason (str).</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> src == dst:</span><br><span class="line">        <span class="keyword">return</span> &#123;<span class="string">&quot;feasible&quot;</span>: <span class="literal">False</span>, <span class="string">&quot;reason&quot;</span>: <span class="string">&quot;source equals destination&quot;</span>&#125;</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> reachable(src):</span><br><span class="line">        <span class="keyword">return</span> &#123;<span class="string">&quot;feasible&quot;</span>: <span class="literal">False</span>, <span class="string">&quot;reason&quot;</span>: <span class="string">f&quot;<span class="subst">&#123;src&#125;</span> out of reach&quot;</span>&#125;</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> reachable(dst):</span><br><span class="line">        <span class="keyword">return</span> &#123;<span class="string">&quot;feasible&quot;</span>: <span class="literal">False</span>, <span class="string">&quot;reason&quot;</span>: <span class="string">f&quot;<span class="subst">&#123;dst&#125;</span> out of reach&quot;</span>&#125;</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;feasible&quot;</span>: <span class="literal">True</span>, <span class="string">&quot;reason&quot;</span>: <span class="string">&quot;ok&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">plan_transfer</span>(<span class="params">obj: <span class="built_in">str</span>, src: <span class="built_in">str</span>, dst: <span class="built_in">str</span></span>) -&gt; <span class="built_in">list</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Build a two-step plan (pick, place) and apply its effects.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        obj: Object name.</span></span><br><span class="line"><span class="string">        src: Source location.</span></span><br><span class="line"><span class="string">        dst: Destination location.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        List of ground literals after executing the plan.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Raises:</span></span><br><span class="line"><span class="string">        ValueError: If the action is not geometrically feasible.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    check = validate(obj, src, dst)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> check[<span class="string">&quot;feasible&quot;</span>]:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(check[<span class="string">&quot;reason&quot;</span>])</span><br><span class="line">    state = &#123;(<span class="string">&quot;at&quot;</span>, obj, src), (<span class="string">&quot;clear&quot;</span>, dst), (<span class="string">&quot;handfree&quot;</span>,)&#125;</span><br><span class="line">    add, delete = move_effects(obj, src, dst)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">sorted</span>((state - <span class="built_in">set</span>(delete)) | <span class="built_in">set</span>(add))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;base=(<span class="subst">&#123;BASE[<span class="number">0</span>]:<span class="number">.2</span>f&#125;</span>, <span class="subst">&#123;BASE[<span class="number">1</span>]:<span class="number">.2</span>f&#125;</span>), reach=<span class="subst">&#123;REACH:<span class="number">.2</span>f&#125;</span> m&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;location  dist [m]  reachable&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> name <span class="keyword">in</span> LOCATIONS:</span><br><span class="line">        d = <span class="built_in">float</span>(np.linalg.norm(np.array(LOCATIONS[name]) - BASE))</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name:8s&#125;</span> <span class="subst">&#123;d:<span class="number">8.3</span>f&#125;</span>  <span class="subst">&#123;reachable(name)&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\nfeasibility over object x source x destination&quot;</span>)</span><br><span class="line">    ok = total = <span class="number">0</span></span><br><span class="line">    <span class="keyword">for</span> obj, src, dst <span class="keyword">in</span> itertools.product(OBJECTS, LOCATIONS, LOCATIONS):</span><br><span class="line">        total += <span class="number">1</span></span><br><span class="line">        res = validate(obj, src, dst)</span><br><span class="line">        ok += <span class="built_in">int</span>(res[<span class="string">&quot;feasible&quot;</span>])</span><br><span class="line">        <span class="keyword">if</span> obj == <span class="string">&quot;cup&quot;</span> <span class="keyword">and</span> src == <span class="string">&quot;table&quot;</span> <span class="keyword">and</span> dst == <span class="string">&quot;rack&quot;</span>:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;  cup table-&gt;rack: <span class="subst">&#123;res[<span class="string">&#x27;reason&#x27;</span>]&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;geometrically feasible actions: <span class="subst">&#123;ok&#125;</span>/<span class="subst">&#123;total&#125;</span> (<span class="subst">&#123;ok / total:<span class="number">.0</span>%&#125;</span>)&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Effect application for a valid transfer.</span></span><br><span class="line">    final = plan_transfer(<span class="string">&quot;cup&quot;</span>, <span class="string">&quot;table&quot;</span>, <span class="string">&quot;shelf&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\nafter cup: table-&gt;shelf&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> lit <span class="keyword">in</span> final:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;  &quot;</span>, lit)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;goal (&#x27;at&#x27;,&#x27;cup&#x27;,&#x27;shelf&#x27;) reached:&quot;</span>,</span><br><span class="line">          (<span class="string">&quot;at&quot;</span>, <span class="string">&quot;cup&quot;</span>, <span class="string">&quot;shelf&quot;</span>) <span class="keyword">in</span> final)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        plan_transfer(<span class="string">&quot;cup&quot;</span>, <span class="string">&quot;table&quot;</span>, <span class="string">&quot;rack&quot;</span>)</span><br><span class="line">    <span class="keyword">except</span> ValueError <span class="keyword">as</span> err:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;\nrejected before motion planning: <span class="subst">&#123;err&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Pruning impact on a brute-force search with branching 12.</span></span><br><span class="line">    depth, frac_ok = <span class="number">4</span>, ok / total</span><br><span class="line">    leaves = <span class="number">12</span> ** depth</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;\nsearch at depth <span class="subst">&#123;depth&#125;</span>: <span class="subst">&#123;leaves:,&#125;</span> leaves without pruning&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;geometric filter keeps <span class="subst">&#123;frac_ok:<span class="number">.0</span>%&#125;</span> -&gt; &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;<span class="built_in">int</span>(leaves * frac_ok):,&#125;</span> leaves&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">base=(0.05, -0.10), reach=0.70 m</span><br><span class="line">location  dist [m]  reachable</span><br><span class="line">table       0.269  True</span><br><span class="line">bin         0.522  True</span><br><span class="line">shelf       0.611  True</span><br><span class="line">rack        1.351  False</span><br><span class="line"></span><br><span class="line">feasibility over object x source x destination</span><br><span class="line">  cup table-&gt;rack: rack out of reach</span><br><span class="line">geometrically feasible actions: 12/32 (38%)</span><br><span class="line"></span><br><span class="line">after cup: table-&gt;shelf</span><br><span class="line">   (&#x27;at&#x27;, &#x27;cup&#x27;, &#x27;shelf&#x27;)</span><br><span class="line">   (&#x27;clear&#x27;, &#x27;table&#x27;)</span><br><span class="line">   (&#x27;handfree&#x27;,)</span><br><span class="line">goal (&#x27;at&#x27;,&#x27;cup&#x27;,&#x27;shelf&#x27;) reached: True</span><br><span class="line"></span><br><span class="line">rejected before motion planning: rack out of reach</span><br><span class="line"></span><br><span class="line">search at depth 4: 20,736 leaves without pruning</span><br><span class="line">geometric filter keeps 38% -&gt; 7,776 leaves</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>可达性检查只用了三行代码，却把 32 个三元组里的 20 个直接否掉。货架 <code>rack</code> 距基座 1.351 m，远超 0.70 m 的臂展——这是符号层完全看不到的信息。<strong>符号层会毫不犹豫地生成”把零件放到货架”的计划，因为它只知道 <code>clear(rack)</code> 成立</strong>。</li>
+<li>效果应用那一节演示了状态转移：执行 <code>cup: table-&gt;shelf</code> 后，<code>at(cup,table)</code> 被删除、<code>at(cup,shelf)</code> 被加入、<code>clear(table)</code> 被恢复、<code>handfree</code> 重新成立。这个”删除-添加”的对称结构是所有 STRIPS 规划器的核心，也是”可解释”的来源：每一步的状态变化都能逐条列出。</li>
+<li>剪枝那一节给出 20736 → 7776，保留 38%。这是”只按通过率乘一次”的粗略估计；如果几何检查嵌在每一层（真实 TAMP 的做法），保留比例是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.3</span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">2.1%</span></span></span></span></span>，即从两万降到四百多。<strong>这说明了为什么”检查放在哪一层”比”检查有多快”更重要</strong>。</li>
+<li>一个容易被忽略的细节：<code>validate</code> 里先检查 <code>src == dst</code>，再检查可达性。这个顺序不是随意的——“源等于目标”是逻辑错误，而”不可达”是几何问题；先报逻辑错误能让工程师更快定位。</li>
+<li>脚本没有实现完整的搜索（只做了两段式转移），这是刻意的：完整的前向搜索需要处理状态空间的爆炸，代码会长到超出”最小可运行”的范围。真实系统里这一步通常交给 <code>pyperplan</code> 或 <code>Fast Downward</code>，几何检查通过回调注入。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>符号层与几何层必须交替，不能串行</strong>。先做完整符号搜索再统一做几何检查，会被大量不可行计划淹没；正确做法是每生成一个动作就检查一次。</li>
+<li><strong>谓词要”便宜且保守”</strong>。可达性、碰撞、工作空间这类谓词计算便宜，适合放在内层；精确的动力学可行性计算贵，放在外层或抽样检查。</li>
+<li><strong>可解释性要能映射回传感器</strong>。<code>at(cup,table)</code> 为假时，应当能指出”哪一帧图像显示杯子不在桌上”，否则解释仍然是悬空的。</li>
+<li><strong>LLM 生成的计划必须过几何检查</strong>。Code as Policies、SayCan 这类方法的核心风险是 LLM 会生成”逻辑合理但物理不可行”的代码；几何谓词是最后一道闸。</li>
+<li><strong>状态要包含”世界”而不只是”机器人”</strong>。很多人只把机器人状态符号化，忘了物体位置、门开关、人的位置也是状态的一部分。</li>
+<li><strong>失败要分类报告</strong>。逻辑失败（前置条件不满足）、几何失败（不可达&#x2F;碰撞）、执行失败（运动超差）应当分开统计，否则无法定位系统瓶颈。</li>
+<li><strong>不要为了可解释性牺牲太多性能</strong>。符号层会引入离散化误差与规划延迟；实时性要求高的场景（如动态抓取）可能只能用学习层 + 事后解释。</li>
+<li><strong>谓词的阈值要标定</strong>。<code>REACH=0.70</code> 是臂展的名义值，实际可达半径会因姿态、负载、奇异位形而缩小；用名义值会在边缘区域频繁失败。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>神经符号的价值不在”更聪明”，而在”可检查”：符号层把决策分解成带名字的动作，几何层用廉价谓词否掉物理上不可行的部分。本文算例显示，仅一个可达性谓词就否掉了 62% 的”逻辑合法”动作；若把检查嵌在每一层，搜索叶子从两万降到四百多（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.3</span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span></span>）。可解释性来自”每个动作都有前置条件、效果、几何依据”这三项可独立验证的断言，失败时可以直接定位到哪一项不成立。遗留问题是：当几何可行性本身需要学习（例如形变物体、软体接触）时，谓词不再是确定性的，需要引入概率化的可行性估计——这与 03.09.03 的多模态融合和 02.04 的 TAMP 都相关。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="03-章通用"><a href="#03-章通用" class="headerlink" title="03 章通用"></a>03 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Richard S. Sutton &amp; Andrew G. Barto, <em>Reinforcement Learning: An Introduction</em>, 2nd ed., MIT Press, 2018.</li>
+<li>Csaba Szepesvári, <em>Algorithms for Reinforcement Learning</em>, Morgan &amp; Claypool, 2010.</li>
+<li>Sergey Levine et al., <em>Deep RL for Robotics (course notes)</em>, UC Berkeley CS285.</li>
+<li>Pieter Abbeel &amp; Sergey Levine, <em>Robot Learning (course notes)</em>.</li>
+</ul>
+<p><strong>论文</strong></p>
+<ul>
+<li>Schulman et al., “Proximal Policy Optimization Algorithms”, arXiv:1707.06347, 2017.</li>
+<li>Haarnoja et al., “Soft Actor-Critic”, ICML, 2018.</li>
+<li>Zhao et al., “Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT)”, RSS, 2023.</li>
+<li>Chi et al., “Diffusion Policy: Visuomotor Policy Learning via Action Diffusion”, RSS, 2023.</li>
+<li>Brohan et al., “RT-1 &#x2F; RT-2 &#x2F; Open X-Embodiment” 系列, 2022–2024.</li>
+<li>Black et al., “π0: A Vision-Language-Action Flow Model for General Robot Control”, 2024.</li>
+<li>Peng et al., “AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control”, SIGGRAPH, 2021.</li>
+<li>Li et al., “BeyondMimic: From Motion Tracking to Versatile Humanoid Control”, 2025.</li>
+<li>Radosavovic et al., “Real-World Humanoid Locomotion with Reinforcement Learning”, Science Robotics, 2024.</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>Stable-Baselines3 — <a target="_blank" rel="noopener" href="https://stable-baselines3.readthedocs.io/">https://stable-baselines3.readthedocs.io</a></li>
+<li>MuJoCo Playground — <a target="_blank" rel="noopener" href="https://playground.mujoco.org/">https://playground.mujoco.org</a></li>
+<li>Isaac Lab — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>LeRobot — <a target="_blank" rel="noopener" href="https://github.com/huggingface/lerobot">https://github.com/huggingface/lerobot</a></li>
+<li>OpenVLA — <a target="_blank" rel="noopener" href="https://github.com/openvla/openvla">https://github.com/openvla/openvla</a></li>
+<li>Diffusion Policy — <a target="_blank" rel="noopener" href="https://diffusion-policy.cs.columbia.edu/">https://diffusion-policy.cs.columbia.edu</a></li>
+</ul>
+<h3 id="03-09-05-专属"><a href="#03-09-05-专属" class="headerlink" title="03.09.05 专属"></a>03.09.05 专属</h3><p><strong>经典规划与 TAMP</strong></p>
+<ul>
+<li>Fikes &amp; Nilsson, “STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving”, Artificial Intelligence, 1971 — STRIPS 表示与前置&#x2F;效果表的原始论文。</li>
+<li>Garrett et al., “Integrated Task and Motion Planning”, Annual Review of Control, Robotics, and Autonomous Systems, 2021 — TAMP 的系统综述。</li>
+<li>Kaelbling &amp; Lozano-Pérez, “Integrated Task and Motion Planning in Belief Space”, International Journal of Robotics Research, 2013 — 信念空间中的 TAMP。</li>
+<li>Ghallab, Nau, Traverso, <em>Automated Planning: Theory and Practice</em>, Morgan Kaufmann, 2004 — 规划的标准教材。</li>
+</ul>
+<p><strong>神经符号与可解释</strong></p>
+<ul>
+<li>Ahn et al., “Do As I Can, Not As I Say: Grounding Language in Robotic Affordances (SayCan)”, CoRL, 2022 — LLM 计划 + 可行性过滤的代表性工作。</li>
+<li>Liang et al., “Code as Policies: Language Model Programs for Embodied Control”, ICRA, 2023 — 用 LLM 生成符号程序。</li>
+<li>Manhaeve et al., “DeepProbLog: Neural Probabilistic Logic Programming”, NeurIPS, 2018 — 逻辑约束嵌入网络的紧耦合方案。</li>
+<li>Garnelo &amp; Shanahan, “Reconciling Deep Learning with Symbolic Artificial Intelligence”, Current Opinion in Behavioral Sciences, 2019 — 神经符号的定位综述。</li>
+<li>Marcus, “The Next Decade in AI: Four Steps Towards Robust Artificial Intelligence”, arXiv:2002.06177, 2020 — 符号与学习结合的必要性论证。</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>pyperplan（轻量 PDDL 规划器）— <a target="_blank" rel="noopener" href="https://github.com/aibasel/pyperplan">https://github.com/aibasel/pyperplan</a></li>
+<li>Fast Downward — <a target="_blank" rel="noopener" href="https://www.fast-downward.org/">https://www.fast-downward.org</a></li>
+<li>pybullet-planning（含 TAMP 示例）— <a target="_blank" rel="noopener" href="https://github.com/caelan/pybullet-planning">https://github.com/caelan/pybullet-planning</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.04-%E8%BD%A8%E8%BF%B9%E7%94%9F%E6%88%90%E4%B8%8E%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92/02.04.08-%E4%BB%BB%E5%8A%A1%E4%B8%8E%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92%EF%BC%88TAMP%EF%BC%89%E4%B8%8E-PDDL/" title="02.04.08 任务与运动规划（TAMP）与 PDDL">任务与运动规划（TAMP）与 PDDL</a></li>
+<li><a href="/BlogNotes/2026/12/16/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03.04-%E8%A7%86%E8%A7%89-%E8%AF%AD%E8%A8%80-%E5%8A%A8%E4%BD%9C%E6%A8%A1%E5%9E%8B%EF%BC%88VLA%EF%BC%89/03.04.05-%E5%85%B7%E8%BA%AB%E6%8E%A8%E7%90%86%E4%B8%8E%E6%80%9D%E7%BB%B4%E9%93%BE%E5%9C%A8%E6%93%8D%E4%BD%9C%E4%B8%AD%E7%9A%84%E4%BD%9C%E7%94%A8/" title="03.04.05 具身推理与思维链在操作中的作用">具身推理与思维链在操作中的作用</a></li>
+<li><a href="/BlogNotes/2026/12/16/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03.09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/03.09.01-%E6%B3%9B%E5%8C%96%E4%B8%8E%E7%BB%84%E5%90%88%E6%80%A7/" title="03.09.01 泛化与组合性">泛化与组合性</a></li>
+<li><a href="/BlogNotes/2026/12/16/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03.09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/03.09.07-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E7%9A%84%E5%AE%89%E5%85%A8%E4%B8%8E%E5%AF%B9%E9%BD%90/" title="03.09.07 具身智能的安全与对齐">具身智能的安全与对齐</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03.09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/03.09.05-%E7%A5%9E%E7%BB%8F%E7%AC%A6%E5%8F%B7%E4%B8%8E%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03.09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/03.09.05-%E7%A5%9E%E7%BB%8F%E7%AC%A6%E5%8F%B7%E4%B8%8E%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/">
+                                    <span class="chip bg-color">具身智能</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                                    <span class="chip bg-color">强化学习</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0/">
+                                    <span class="chip bg-color">模仿学习</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/VLA/">
+                                    <span class="chip bg-color">VLA</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/">
+                                    <span class="chip bg-color">前沿与开放问题</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03.09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/03.09.06-%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%8E%E4%BA%BA%E6%9C%BA%E5%8D%8F%E4%BD%9C/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/21.jpg" class="responsive-img" alt="03.09.06 多智能体与人机协作">
+                        
+                        <span class="card-title">03.09.06 多智能体与人机协作</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/" class="post-category">
+                                    03 具身智能与学习算法
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03-09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/" class="post-category">
+                                    03.09 前沿与开放问题
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/">
+                        <span class="chip bg-color">具身智能</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">强化学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">模仿学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/VLA/">
+                        <span class="chip bg-color">VLA</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/">
+                        <span class="chip bg-color">前沿与开放问题</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03.09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/03.09.04-%E9%95%BF%E6%97%B6%E7%A8%8B%E8%87%AA%E4%B8%BB%E4%B8%8E%E8%AE%B0%E5%BF%86/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/15.jpg" class="responsive-img" alt="03.09.04 长时程自主与记忆">
+                        
+                        <span class="card-title">03.09.04 长时程自主与记忆</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/" class="post-category">
+                                    03 具身智能与学习算法
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/03-%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95/03-09-%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/" class="post-category">
+                                    03.09 前沿与开放问题
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/">
+                        <span class="chip bg-color">具身智能</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">强化学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">模仿学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/VLA/">
+                        <span class="chip bg-color">VLA</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%89%8D%E6%B2%BF%E4%B8%8E%E5%BC%80%E6%94%BE%E9%97%AE%E9%A2%98/">
+                        <span class="chip bg-color">前沿与开放问题</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,1381 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.01.05 磁盘、内存、进程与网络排障, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.01.05 磁盘、内存、进程与网络排障 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.01.05 磁盘、内存、进程与网络排障</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">01.01 环境与操作系统</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                                <span class="chip bg-color">环境与操作系统</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                01.01 环境与操作系统
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.01 环境与操作系统</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>机器人节点挂掉时，90% 的现场证据在三个”文件系统接口”里：<code>/proc</code>（内存、进程、IO）、<code>/sys/fs/cgroup</code>（容器&#x2F;服务限额）、<code>/proc/net</code> 与 <code>ss</code>（套接字）。本文把排障从”背命令”变成”读账本”：先推导 Linux 的 RSS&#x2F;PSS&#x2F;USS 与 <code>MemAvailable</code> 的口径差异，说明为什么 <code>free</code> 显示”内存满了”却没问题、为什么容器里 <code>ps</code> 看不到真凶；再用一个纯标准库 Python 解析器，读 <code>meminfo</code>、<code>smaps_rollup</code> 与 <code>cgroup v2</code> 的 <code>memory.stat</code>，算出一个进程的”真实花费”，并识别 cgroup OOM kill 事件。最后给出磁盘（<code>df</code>&#x2F;<code>du</code>&#x2F;已删除但仍被占用的文件）与网络（<code>ss</code> 状态、DDS 多播端口）的核对清单。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>账本文件</th>
+<th>关键字段</th>
+<th>误读的典型后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>整机内存</td>
+<td><code>/proc/meminfo</code></td>
+<td><code>MemAvailable</code>、<code>Cached</code>、<code>SReclaimable</code></td>
+<td>把 <code>free</code> 列当”可用”，误判 OOM 风险</td>
+</tr>
+<tr>
+<td>单进程内存</td>
+<td><code>/proc/PID/smaps_rollup</code></td>
+<td><code>Rss</code>、<code>Pss</code>、<code>Private_Clean/Dirty</code></td>
+<td>把共享库算成每个进程独有，虚报总量</td>
+</tr>
+<tr>
+<td>cgroup 限额</td>
+<td><code>/sys/fs/cgroup/memory.max</code>、<code>memory.current</code>、<code>memory.events</code></td>
+<td><code>oom_kill</code> 计数</td>
+<td>看不到谁杀的进程（内核 OOM killer 不在 <code>dmesg</code> 里）</td>
+</tr>
+<tr>
+<td>磁盘</td>
+<td><code>df -h</code>、<code>df -i</code></td>
+<td><code>Use%</code>、inode 数</td>
+<td>inode 耗尽时报 “No space left” 但还有空间</td>
+</tr>
+<tr>
+<td>已删除文件</td>
+<td><code>lsof +L1</code></td>
+<td>fd 仍指向 deleted 文件</td>
+<td><code>du</code> 看不到、<code>df</code> 却满</td>
+</tr>
+<tr>
+<td>套接字</td>
+<td><code>/proc/net/tcp</code>、<code>ss -tanp</code></td>
+<td><code>State</code>、<code>Recv-Q</code></td>
+<td><code>CLOSE_WAIT</code> 堆积被当成”网络慢”</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人系统在故障时有三个特点：<strong>无人值守</strong>（夜里跑仿真，早上才发现挂了）、<strong>多进程耦合</strong>（一个节点 OOM 被 kill，上游节点阻塞等待）、<strong>资源被共享</strong>（GPU 显存、共享内存 <code>/dev/shm</code>、CPU 核、DDS 端口）。典型事故链：</p>
+<ol>
+<li><strong>OOM 夜里杀进程</strong>。训练脚本每 epoch 保存一个大 checkpoint 到 <code>/dev/shm</code>，然后 DataLoader 的 worker 把 <code>/dev/shm</code> 占满；<code>/dev/shm</code> 默认只有内存的一半，于是某个 ROS 2 节点的共享内存传输被挤爆。早上看到的是”<code>ros2 topic hz</code> 超时”，但根因在内存。</li>
+<li><strong>容器里的内存账看不懂</strong>。<code>docker stats</code> 显示 2 GiB，进程 <code>ps</code> 的 RSS 加起来却是 8 GiB——因为共享库被每个进程重复计入。容器实际计费看的是 cgroup 的 <code>memory.current</code>（基于 page cache 与匿名页），不是 <code>ps</code>。</li>
+<li><strong>磁盘满了但 <code>du</code> 找不到</strong>。一个正在写的日志文件被 <code>rm</code> 了，写进程仍持有 fd，空间不释放；<code>df</code> 显示 100%，<code>du</code> 加起来只有 20%。用 <code>lsof +L1</code> 才能看到 <code>(deleted)</code>。</li>
+<li><strong><code>Address already in use</code> 或 DDS 发现失败</strong>。<code>ss</code> 显示端口在 <code>TIME_WAIT</code>；或者 DDS 的共享内存传输试图在 <code>/dev/shm</code> 建文件失败；或者防火墙拦了多播 7400 段。</li>
+</ol>
+<p>这些都不是”命令背得不够多”，而是<strong>读不懂每个数字的口径</strong>。本文的组织方式是：每个资源先给出口径（它到底在数什么），再给排障顺序。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-内存口径：RSS、PSS、USS-与-MAP-SHARED"><a href="#2-1-内存口径：RSS、PSS、USS-与-MAP-SHARED" class="headerlink" title="2.1 内存口径：RSS、PSS、USS 与 MAP_SHARED"></a>2.1 内存口径：RSS、PSS、USS 与 MAP_SHARED</h4><p>一个进程的地址空间被映射为若干虚拟内存区域（VMA），每个 VMA 有驻留集 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（实际在物理内存里的页数）。按”是否与其他映射共享”把 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 分成私有部分 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（<code>Private_*</code>）与共享部分 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>（由 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 个进程共同映射）。经典定义（见 <code>/proc/[pid]/smaps</code> 文档）：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">RSS</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3717em;vertical-align:-1.3217em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord text mtight"><span class="mord mtight">VMA</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3217em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">PSS</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.7277em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">USS</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3277em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>即 <strong>PSS 把共享页按映射者数量均摊</strong>，RSS 是每个进程各自全额计入——所以对 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 个都加载了 <code>libtorch.so</code>（比如说 500 MiB）的进程：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.0652em;vertical-align:-1.4138em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">RSS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0652em;vertical-align:-1.4138em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">USS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">PSS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.6em;vertical-align:-0.55em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">USS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p><strong>所有进程 PSS 之和才等于实际物理占用</strong>（忽略内核页），这是 <code>smem</code> 工具的理论基础。同理，<code>/proc/meminfo</code> 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">e</span><span class="mord mathnormal">m</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">ai</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">ab</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span></span></span></span></span> 不是 <code>MemFree</code>，而是”不改动交换的前提下，还能新分配多少”的估算，Linux 的实现是</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">MemAvailable</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1041em;vertical-align:-1.4097em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-1.5903em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">可回收</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span class="svg-align" style="top:-2.2687em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">MemFree</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Cached</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">SReclaimable</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">reserved</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7313em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4097em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord cjk_fallback">一半左右的</span><span class="mord"> SUnreclaim</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">.</span></span></span></span></span></div>
+<p>（内核 <code>si_meminfo</code> 的实际系数随版本有微调，定性理解即可：page cache 与可回收 slab 都是”随时可让出”的。）因此”<code>free</code> 一列几乎没了但 <code>Available</code> 还很大”是健康状态，<strong>排障永远看 <code>MemAvailable</code></strong>。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>计入单位</th>
+<th>能否空出</th>
+<th>看它的场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MemFree</code></td>
+<td>页</td>
+<td>已是空闲</td>
+<td>极简系统</td>
+</tr>
+<tr>
+<td><code>MemAvailable</code></td>
+<td>页</td>
+<td>估算的可回收+空闲</td>
+<td>判断是否即将 OOM</td>
+</tr>
+<tr>
+<td><code>Cached</code> &#x3D; <code>Buffers</code> + 文件 cache</td>
+<td>页</td>
+<td>可回收（脏页刷盘后）</td>
+<td>读写大文件后的正常占用</td>
+</tr>
+<tr>
+<td><code>SReclaimable</code></td>
+<td>内核对象（dentry&#x2F;inode）</td>
+<td>可回收</td>
+<td>遍历大量小文件后</td>
+</tr>
+<tr>
+<td><code>SUnreclaim</code></td>
+<td>内核分配（如 driver、slab）</td>
+<td>不可回收</td>
+<td>内存泄漏在内核侧（驱动&#x2F;网络栈）</td>
+</tr>
+<tr>
+<td>RSS &#x2F; PSS &#x2F; USS</td>
+<td>进程页</td>
+<td>见公式</td>
+<td>归因到具体进程</td>
+</tr>
+</tbody></table>
+<h4 id="2-2-cgroup-v2-的内存账本"><a href="#2-2-cgroup-v2-的内存账本" class="headerlink" title="2.2 cgroup v2 的内存账本"></a>2.2 cgroup v2 的内存账本</h4><p>容器（Docker、systemd slice、user session）在 cgroup v2 下把内存限制写成文件：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>语义</th>
+<th>换算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>memory.max</code></td>
+<td>硬上限（字节），<code>max</code> 表示无限制</td>
+<td>与 <code>memory.current</code> 比较</td>
+</tr>
+<tr>
+<td><code>memory.high</code></td>
+<td>软上限，超过后内核<strong>节流回收</strong>而非杀进程</td>
+<td>只造成性能下降，不 OOM</td>
+</tr>
+<tr>
+<td><code>memory.current</code></td>
+<td>当前计费字节（含匿名页 + page cache，不含内核内部）</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">memory.max</span></span></span></span></span></span> 时进入回收</td>
+</tr>
+<tr>
+<td><code>memory.events</code></td>
+<td><code>low</code>&#x2F;<code>high</code>&#x2F;<code>max</code>&#x2F;<code>oom</code>&#x2F;<code>oom_kill</code> 计数</td>
+<td><code>oom_kill</code> 每 +1 就是一次 OOM kill</td>
+</tr>
+<tr>
+<td><code>memory.stat</code></td>
+<td>明细：<code>anon</code>、<code>file</code>、<code>shmem</code>、<code>sock</code>、<code>slab</code> 等</td>
+<td><code>shmem</code> 对应 tmpfs 与共享内存</td>
+</tr>
+</tbody></table>
+<p>一次 OOM kill 的触发条件是”回收后 <code>memory.current</code> 仍 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&gt;</span></span></span></span></span> <code>memory.max</code>“。<code>memory.events</code> 中的</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7785em;vertical-align:-0.0951em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">oom_kill</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">oom_kill</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">oom_kill</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<p>是”被 cgroup OOM 杀过”的铁证。注意 <strong>cgroup OOM 与全局 OOM killer 是两套机制</strong>：前者读 cgroup 限额、选 cgroup 内内存最大的进程（<code>memory.oom.group</code> 可整组杀）；后者读 <code>/proc/meminfo</code> 的可用内存。容器里看不到后者在 <code>dmesg</code> 里的记录——要读 <code>dmesg</code> 或宿主机 <code>journalctl -k</code>。</p>
+<h4 id="2-3-磁盘与-inode"><a href="#2-3-磁盘与-inode" class="headerlink" title="2.3 磁盘与 inode"></a>2.3 磁盘与 inode</h4><p>ext4 的容量约束是两条独立不等式：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4882em;vertical-align:-1.4382em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4382em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">size</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">BlockCount</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">BlockSize</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">#</span><span class="mord text"><span class="mord">files</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">#</span><span class="mord text"><span class="mord">inodes</span></span><span class="mord">.</span></span></span></span></span></div>
+<p><code>df -i</code> 看 inode 用尽（常见于 DataLoader 产生海量小文件、或 conda 环境里有几万个 <code>.pyc</code>）。<code>df</code> 的 <code>Use%</code> 是基于”已分配块 &#x2F; 总块数”，而<strong>已删除但被打开的文件</strong>仍占块、仍算已分配，<code>du</code> 却遍历不到——它不在任何目录项里。因此：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">df </span><span class="mord cjk_fallback">已用</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">du </span><span class="mord cjk_fallback">之和</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3521em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">fd </span><span class="mord cjk_fallback mtight">指向已删</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">size</span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>差额大就用 <code>lsof +L1</code>（或 <code>lsof | grep deleted</code>）找到持有 fd 的进程并重启它。另一个常见来源是<strong>稀疏文件</strong>与<strong>硬链接</strong>：<code>du</code> 默认按块计、且硬链接只算一次，<code>df</code> 按分配块——两者口径不同。</p>
+<h4 id="2-4-进程状态与-IO-等待"><a href="#2-4-进程状态与-IO-等待" class="headerlink" title="2.4 进程状态与 IO 等待"></a>2.4 进程状态与 IO 等待</h4><p><code>ps</code> 的 <code>STAT</code> 列一位字母表状态：<code>R</code> 运行、<code>S</code> 可中断睡眠、<code>D</code> 不可中断睡眠（等 IO，<strong>kill -9 也杀不掉</strong>）、<code>T</code> 停止、<code>Z</code> 僵尸。一个有很多 <code>D</code> 状态的系统通常意味着磁盘或 NFS 阻塞。<code>vmstat 1</code> 的 <code>wa</code>（%CPU time waiting for IO）高、<code>bi/bo</code> 大，说明 IO 是瓶颈；<code>si/so</code> 非零说明在换页，内存已经紧张到要 swap。</p>
+<p>CPU 的繁忙程度另有口径：<code>%CPU</code> 以”单核 100%”计，<code>ps</code> 中一个 16 线程满载的进程显示 <code>1600%</code>；容器的 CPU 配额的”核数”是 <code>cpu.max</code> 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">quota</span></span><span class="mord">/</span><span class="mord text"><span class="mord">period</span></span></span></span></span></span>。因此”进程占了 800% 但容器限 4 核”属于正常（打满），不是异常。</p>
+<h4 id="2-5-套接字状态"><a href="#2-5-套接字状态" class="headerlink" title="2.5 套接字状态"></a>2.5 套接字状态</h4><p><code>/proc/net/tcp</code> 的状态机（十六进制编码）：<code>01</code> ESTABLISHED、<code>02</code> SYN_SENT、<code>03</code> SYN_RECV、<code>04</code> FIN_WAIT1、<code>05</code> FIN_WAIT2、<code>06</code> TIME_WAIT、<code>07</code> CLOSE、<code>08</code> CLOSE_WAIT、<code>09</code> LAST_ACK、<code>0B</code> CLOSING。</p>
+<ul>
+<li><code>TIME_WAIT</code> 堆积在<strong>主动关闭</strong>的一方，占总数的常态；<code>net.ipv4.tcp_tw_reuse=1</code> 可以让客户端的主动连接复用。</li>
+<li><code>CLOSE_WAIT</code> 堆积在<strong>被动收到 FIN 但自己没调 close</strong> 的一方——这是<strong>应用 bug</strong>（通常是对端已关、本端连接对象泄漏）。数量只增不减就要查代码。</li>
+<li><code>ESTABLISHED</code> 但 <code>Recv-Q</code> 持续很大、应用不读，说明消费速度跟不上；ROS 2 的 <code>ros2 topic bw</code> 能看出发布&#x2F;订阅速率差。</li>
+</ul>
+<p>ROS 2 的 DDS（Fast DDS &#x2F; Cyclone）默认在 7400 端口段（每域 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7400</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">domain</span></span></span></span></span></span> 的偏移加上 RTPS 多播），多机部署要放行 UDP 7400-7500 与组播地址；同一台机器多组仿真要用 <code>ROS_DOMAIN_ID</code> 隔离。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>查询</th>
+<th>判读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>谁占了 8080</td>
+<td><code>ss -ltnp | grep :8080</code>、<code>lsof -i :8080</code></td>
+<td>PID 与进程名；<code>127.0.0.1:8080</code> 只对本地</td>
+</tr>
+<tr>
+<td>端口在 TIME_WAIT</td>
+<td><code>ss -tan state time-wait | wc -l</code></td>
+<td>多但正常；太多了考虑 tw_reuse</td>
+</tr>
+<tr>
+<td>连接泄漏</td>
+<td><code>ss -tan state close-wait</code></td>
+<td>只增不减 → 应用没 close</td>
+</tr>
+<tr>
+<td>接收队列积压</td>
+<td><code>ss -tn</code> 的 <code>Recv-Q</code> 列</td>
+<td>应用消费慢或死锁</td>
+</tr>
+<tr>
+<td>DDS 发现失败</td>
+<td><code>sudo tcpdump -ni any udp port 7400</code></td>
+<td>无包或被防火墙丢</td>
+</tr>
+<tr>
+<td>共享内存传输</td>
+<td><code>ls /dev/shm</code>、<code>df -h /dev/shm</code></td>
+<td>是否满（Fast DDS 用 <code>/dev/shm/fastrtps_*</code>）</td>
+</tr>
+</tbody></table>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-从-smaps-到”整机实际占用”的聚合"><a href="#3-1-从-smaps-到”整机实际占用”的聚合" class="headerlink" title="3.1 从 smaps 到”整机实际占用”的聚合"></a>3.1 从 smaps 到”整机实际占用”的聚合</h4><p>对整机上所有进程 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></span> 的 <code>smaps_rollup</code> 求和：记 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 为 <code>Shared_Clean + Shared_Dirty</code>、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 为 <code>Private_Clean + Private_Dirty</code>、<code>Pss_Anon</code> 与 <code>Pss_File</code> 可直接读，则既要计算</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">PSS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">total</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4638em;vertical-align:-1.4138em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">Pss</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>又要检测”口径不一致”：如果 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1858em;vertical-align:-0.4358em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">RSS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≫</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">MemTotal</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">MemFree</span></span></span></span></span></span>，差额就是共享页被重复计数的部分。反推平均共享倍数：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8312em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2618em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5758em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Shared </span><span class="mord cjk_fallback">物理页数</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.8258em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">RSS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>这在”猜是不是某个库被 32 个 worker 各加载了一遍”时有用：若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8312em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span></span></span></span></span> 且共享部分是 <code>libtorch</code> 的大块，考虑在框架层用 <code>fork</code> 共享（<code>DataLoader</code> 的 <code>num_workers</code> 在 Linux 上默认是 fork，CUDA 上下文除外）。</p>
+<h4 id="3-2-cgroup-内存事件的差分算法"><a href="#3-2-cgroup-内存事件的差分算法" class="headerlink" title="3.2 cgroup 内存事件的差分算法"></a>3.2 cgroup 内存事件的差分算法</h4><p>给定两次采样的 <code>memory.events</code> 与此间发生的故障时间点，判断”是否被 cgroup OOM kill”：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">def classify(before, after, limit_hit_seen):</span><br><span class="line">    d_oom_kill = after[&quot;oom_kill&quot;] - before[&quot;oom_kill&quot;]</span><br><span class="line">    if d_oom_kill &gt; 0: return &quot;cgroup OOM kill&quot;</span><br><span class="line">    if after[&quot;max&quot;] &gt; before[&quot;max&quot;]: return &quot;throttled by memory.high/max (reclaim)&quot;</span><br><span class="line">    if limit_hit_seen and after[&quot;oom&quot;] == before[&quot;oom&quot;]: return &quot;unknown&quot;</span><br><span class="line">    return &quot;not a cgroup memory event&quot;</span><br></pre></td></tr></table></figure>
+
+<p><code>memory.events</code> 的字段是<strong>自 cgroup 创建以来的累计计数</strong>，比较必须用差分；重启容器后计数清零，所以”在容器里读 <code>oom_kill</code> 为 1”可能只是很久以前的事，要配合时间戳与日志。</p>
+<h4 id="3-3-示意图：一次”夜间仿真节点消失”的排障路径"><a href="#3-3-示意图：一次”夜间仿真节点消失”的排障路径" class="headerlink" title="3.3 示意图：一次”夜间仿真节点消失”的排障路径"></a>3.3 示意图：一次”夜间仿真节点消失”的排障路径</h4><svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="f1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="240" y="12" width="200" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="270" y="33" font-size="12" fill="#1e3a8a">现象：节点凌晨消失</text>
+  <rect x="40" y="72" width="180" height="40" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="52" y="90" font-size="12" fill="#92400e">1. dmesg / journal -k</text>
+  <text x="52" y="104" font-size="11" fill="#92400e">"Out of memory: Killed"</text>
+  <rect x="250" y="72" width="180" height="40" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="262" y="90" font-size="12" fill="#92400e">2. memory.events</text>
+  <text x="262" y="104" font-size="11" fill="#92400e">oom_kill 增量 &gt; 0 ?</text>
+  <rect x="460" y="72" width="190" height="40" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="472" y="90" font-size="12" fill="#92400e">3. free -m / MemAvailable</text>
+  <text x="472" y="104" font-size="11" fill="#92400e">MemFree 低但 Available 高→正常</text>
+  <rect x="40" y="134" width="180" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="52" y="152" font-size="12" fill="#065f46">全局 OOM：看 slab/shmem</text>
+  <text x="52" y="166" font-size="11" fill="#475467">把 tmpfs 与 /dev/shm 算进来</text>
+  <rect x="250" y="134" width="180" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="262" y="152" font-size="12" fill="#065f46">cgroup OOM：memory.current</text>
+  <text x="262" y="166" font-size="11" fill="#475467">vs memory.max；memory.stat</text>
+  <rect x="460" y="134" width="190" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="472" y="152" font-size="12" fill="#065f46">归因：smaps_rollup PSS</text>
+  <text x="472" y="166" font-size="11" fill="#475467">按进程排序找最大者</text>
+  <rect x="40" y="196" width="180" height="44" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="52" y="214" font-size="12" fill="#4c1d95">df -h 与 du -sh 对不上</text>
+  <text x="52" y="228" font-size="11" fill="#475467">lsof +L1 → deleted fd</text>
+  <rect x="250" y="196" width="180" height="44" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="262" y="214" font-size="12" fill="#4c1d95">df -i 用尽</text>
+  <text x="262" y="228" font-size="11" fill="#475467">小文件/缓存目录</text>
+  <rect x="460" y="196" width="190" height="44" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="472" y="214" font-size="12" fill="#4c1d95">ss -tan state close-wait</text>
+  <text x="472" y="228" font-size="11" fill="#475467">只增不减 → 应用泄漏</text>
+  <text x="40" y="276" font-size="12" fill="#475467">顺序原则：先确定是哪个资源（mem / disk / inode / socket / fd），再定位到 cgroup 或进程，</text>
+  <text x="40" y="296" font-size="12" fill="#475467">最后才看应用日志；不要一上来 grep traceback。</text>
+  <line x1="340" y1="46" x2="130" y2="72" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="340" y1="46" x2="340" y2="72" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="340" y1="46" x2="555" y2="72" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="130" y1="112" x2="130" y2="134" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="340" y1="112" x2="340" y2="134" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="555" y1="112" x2="555" y2="134" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="130" y1="174" x2="130" y2="196" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="340" y1="174" x2="340" y2="196" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+  <line x1="555" y1="174" x2="555" y2="196" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1)"/>
+</svg>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的脚本只用标准库：它把 <code>/proc/meminfo</code> 风格的文本、若干进程的 <code>smaps_rollup</code> 文本、以及 cgroup v2 的三个文件（<code>memory.max</code>&#x2F;<code>memory.current</code>&#x2F;<code>memory.events</code>）作为<strong>内嵌样例</strong>读取，输出：MemAvailable 的算法复算、每个进程的 RSS&#x2F;PSS&#x2F;USS、PSS 总和与”RSS 虚高倍数” <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8312em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></span>、以及 cgroup 是否发生过 OOM kill。真实使用时把样例文本换成 <code>open(path).read()</code> 即可。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Audit /proc-style memory ledgers and cgroup v2 OOM events.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> math</span><br><span class="line"></span><br><span class="line">MEMINFO = <span class="string">&quot;&quot;&quot;\</span></span><br><span class="line"><span class="string">MemTotal:       32715348 kB</span></span><br><span class="line"><span class="string">MemFree:         1048576 kB</span></span><br><span class="line"><span class="string">MemAvailable:   18874368 kB</span></span><br><span class="line"><span class="string">Cached:         12582912 kB</span></span><br><span class="line"><span class="string">SReclaimable:    1572864 kB</span></span><br><span class="line"><span class="string">SUnreclaim:       786432 kB</span></span><br><span class="line"><span class="string">Shmem:           2097152 kB</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">SMAPS = &#123;</span><br><span class="line">    <span class="number">401</span>: <span class="string">&quot;Rss: 1048576 kB\nPss: 548576 kB\n&quot;</span></span><br><span class="line">         <span class="string">&quot;Private_Clean: 131072 kB\nPrivate_Dirty: 4096 kB\n&quot;</span></span><br><span class="line">         <span class="string">&quot;Shared_Clean: 786432 kB\nShared_Dirty: 126464 kB\n&quot;</span>,</span><br><span class="line">    <span class="number">402</span>: <span class="string">&quot;Rss: 950000 kB\nPss: 500000 kB\n&quot;</span></span><br><span class="line">         <span class="string">&quot;Private_Clean: 110000 kB\nPrivate_Dirty: 4000 kB\n&quot;</span></span><br><span class="line">         <span class="string">&quot;Shared_Clean: 700000 kB\nShared_Dirty: 136000 kB\n&quot;</span>,</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">parse_kv</span>(<span class="params">text: <span class="built_in">str</span></span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">int</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Parse &#x27;Key: value kB&#x27; or &#x27;key value&#x27; lines into int values.&quot;&quot;&quot;</span></span><br><span class="line">    out = &#123;&#125;</span><br><span class="line">    <span class="keyword">for</span> line <span class="keyword">in</span> text.strip().splitlines():</span><br><span class="line">        key, sep, rest = line.partition(<span class="string">&quot;:&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> sep:</span><br><span class="line">            key, _, rest = line.partition(<span class="string">&quot; &quot;</span>)</span><br><span class="line">        tok = rest.split()</span><br><span class="line">        out[key.strip()] = <span class="built_in">int</span>(tok[<span class="number">0</span>]) <span class="keyword">if</span> tok <span class="keyword">else</span> <span class="number">0</span></span><br><span class="line">    <span class="keyword">return</span> out</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">mem_available_estimate</span>(<span class="params">mi: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">int</span>]</span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Approximate the kernel&#x27;s MemAvailable (KiB) from meminfo fields.&quot;&quot;&quot;</span></span><br><span class="line">    reclaimable = (mi[<span class="string">&quot;Cached&quot;</span>] - mi[<span class="string">&quot;Shmem&quot;</span>]) + mi[<span class="string">&quot;SReclaimable&quot;</span>]</span><br><span class="line">    <span class="keyword">return</span> (mi[<span class="string">&quot;MemFree&quot;</span>] + reclaimable - mi[<span class="string">&quot;MemTotal&quot;</span>] // <span class="number">64</span></span><br><span class="line">            + mi[<span class="string">&quot;SUnreclaim&quot;</span>] // <span class="number">2</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">proc_accounting</span>(<span class="params">sm: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">int</span>]</span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">float</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return RSS, PSS, USS and shared KiB for one smaps_rollup.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        <span class="string">&quot;rss&quot;</span>: <span class="built_in">float</span>(sm[<span class="string">&quot;Rss&quot;</span>]),</span><br><span class="line">        <span class="string">&quot;pss&quot;</span>: <span class="built_in">float</span>(sm[<span class="string">&quot;Pss&quot;</span>]),</span><br><span class="line">        <span class="string">&quot;uss&quot;</span>: <span class="built_in">float</span>(sm[<span class="string">&quot;Private_Clean&quot;</span>] + sm[<span class="string">&quot;Private_Dirty&quot;</span>]),</span><br><span class="line">        <span class="string">&quot;shared&quot;</span>: <span class="built_in">float</span>(sm[<span class="string">&quot;Shared_Clean&quot;</span>] + sm[<span class="string">&quot;Shared_Dirty&quot;</span>]),</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">classify_cgroup</span>(<span class="params">before: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">int</span>],</span></span><br><span class="line"><span class="params">                    after: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">int</span>]</span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Classify what happened between two memory.events snapshots.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> after[<span class="string">&quot;oom_kill&quot;</span>] &gt; before[<span class="string">&quot;oom_kill&quot;</span>]:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;cgroup OOM kill&quot;</span></span><br><span class="line">    <span class="keyword">if</span> after[<span class="string">&quot;max&quot;</span>] &gt; before[<span class="string">&quot;max&quot;</span>]:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;hit memory.max -&gt; reclaim/throttle&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;no cgroup memory pressure&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    mi = parse_kv(MEMINFO)</span><br><span class="line">    est = mem_available_estimate(mi)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;MemTotal=<span class="subst">&#123;mi[<span class="string">&#x27;MemTotal&#x27;</span>]&#125;</span> kB  MemFree=<span class="subst">&#123;mi[<span class="string">&#x27;MemFree&#x27;</span>]&#125;</span> kB&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;MemAvailable(reported)=<span class="subst">&#123;mi[<span class="string">&#x27;MemAvailable&#x27;</span>]&#125;</span> kB  &quot;</span></span><br><span class="line">          <span class="string">f&quot;estimate=<span class="subst">&#123;est&#125;</span> kB  delta=<span class="subst">&#123;est - mi[<span class="string">&#x27;MemAvailable&#x27;</span>]&#125;</span> kB&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;free%=<span class="subst">&#123;<span class="number">100</span> * mi[<span class="string">&#x27;MemFree&#x27;</span>] / mi[<span class="string">&#x27;MemTotal&#x27;</span>]:<span class="number">.1</span>f&#125;</span>  &quot;</span></span><br><span class="line">          <span class="string">f&quot;available%=<span class="subst">&#123;<span class="number">100</span> * mi[<span class="string">&#x27;MemAvailable&#x27;</span>] / mi[<span class="string">&#x27;MemTotal&#x27;</span>]:<span class="number">.1</span>f&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    rows = []</span><br><span class="line">    <span class="keyword">for</span> pid, text <span class="keyword">in</span> SMAPS.items():</span><br><span class="line">        acc = proc_accounting(parse_kv(text))</span><br><span class="line">        rows.append(acc)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;pid=<span class="subst">&#123;pid&#125;</span> rss=<span class="subst">&#123;acc[<span class="string">&#x27;rss&#x27;</span>]:<span class="number">.0</span>f&#125;</span> pss=<span class="subst">&#123;acc[<span class="string">&#x27;pss&#x27;</span>]:<span class="number">.0</span>f&#125;</span> &quot;</span></span><br><span class="line">              <span class="string">f&quot;uss=<span class="subst">&#123;acc[<span class="string">&#x27;uss&#x27;</span>]:<span class="number">.0</span>f&#125;</span> shared=<span class="subst">&#123;acc[<span class="string">&#x27;shared&#x27;</span>]:<span class="number">.0</span>f&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="keyword">assert</span> acc[<span class="string">&quot;uss&quot;</span>] &lt;= acc[<span class="string">&quot;pss&quot;</span>] &lt;= acc[<span class="string">&quot;rss&quot;</span>]</span><br><span class="line">    total_rss = <span class="built_in">sum</span>(r[<span class="string">&quot;rss&quot;</span>] <span class="keyword">for</span> r <span class="keyword">in</span> rows)</span><br><span class="line">    total_pss = <span class="built_in">sum</span>(r[<span class="string">&quot;pss&quot;</span>] <span class="keyword">for</span> r <span class="keyword">in</span> rows)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;sum(RSS)=<span class="subst">&#123;total_rss:<span class="number">.0</span>f&#125;</span> kB  sum(PSS)=<span class="subst">&#123;total_pss:<span class="number">.0</span>f&#125;</span> kB  &quot;</span></span><br><span class="line">          <span class="string">f&quot;ratio=<span class="subst">&#123;total_rss / total_pss:<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line">    excess = <span class="built_in">sum</span>(r[<span class="string">&quot;rss&quot;</span>] - r[<span class="string">&quot;uss&quot;</span>] <span class="keyword">for</span> r <span class="keyword">in</span> rows)</span><br><span class="line">    blk = <span class="built_in">max</span>(r[<span class="string">&quot;shared&quot;</span>] <span class="keyword">for</span> r <span class="keyword">in</span> rows)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;double-counted excess=<span class="subst">&#123;excess:<span class="number">.0</span>f&#125;</span> kB  &quot;</span></span><br><span class="line">          <span class="string">f&quot;k = <span class="subst">&#123;excess / blk:<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    ev0 = parse_kv(<span class="string">&quot;low 0\nhigh 3\nmax 12\noom 0\noom_kill 0\n&quot;</span>)</span><br><span class="line">    ev1 = parse_kv(<span class="string">&quot;low 0\nhigh 9\nmax 27\noom 1\noom_kill 1\n&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;cgroup:&quot;</span>, classify_cgroup(ev0, ev1))</span><br><span class="line">    limit, cur = <span class="number">4</span> * <span class="number">1024</span> ** <span class="number">3</span>, <span class="built_in">int</span>(<span class="number">4.2</span> * <span class="number">1024</span> ** <span class="number">3</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;memory.current/max = <span class="subst">&#123;cur / limit:<span class="number">.2</span>f&#125;</span> &quot;</span></span><br><span class="line">          <span class="string">f&quot;over=<span class="subst">&#123;cur - limit&#125;</span> B&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;free% rounded up =&quot;</span>,</span><br><span class="line">          math.ceil(<span class="number">100</span> * mi[<span class="string">&quot;MemFree&quot;</span>] / mi[<span class="string">&quot;MemTotal&quot;</span>]))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">MemTotal=32715348 kB  MemFree=1048576 kB</span><br><span class="line">MemAvailable(reported)=18874368 kB  estimate=12989239 kB  delta=-5885129 kB</span><br><span class="line">free%=3.2  available%=57.7</span><br><span class="line">pid=401 rss=1048576 pss=548576 uss=135168 shared=912896</span><br><span class="line">pid=402 rss=950000 pss=500000 uss=114000 shared=836000</span><br><span class="line">sum(RSS)=1998576 kB  sum(PSS)=1048576 kB  ratio=1.91</span><br><span class="line">double-counted excess=1749408 kB  k = 1.92</span><br><span class="line">cgroup: cgroup OOM kill</span><br><span class="line">memory.current/max = 1.05 over=214748364 B</span><br><span class="line">free% rounded up = 4</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>整机账面 <code>MemFree</code> 只有 3.2%，但 <code>MemAvailable</code> 是 57.7%——因为 <code>Cached</code>（扣除 <code>Shmem</code> 后约 10 GiB）与 <code>SReclaimable</code>（1.5 GiB）都是可回收的。这正是”<code>free</code> 提示内存快满了但其实健康”的量化：<strong>判断 OOM 风险看 <code>MemAvailable</code> 比例，不看 <code>MemFree</code></strong>。脚本的估算 12989239 kB 比内核报告的 18874368 kB 低了约 5.6 GiB：因为本公式把 <code>Shmem</code>（2 GiB，不可回收）从 <code>Cached</code> 里减掉了，而内核的 <code>MemAvailable</code> 实现还会把一部分可回收的 slab 与低水位附近的保留区分别计入，各版本系数也不同——手写公式只用于理解量级，真值以内核的 <code>MemAvailable</code> 为准。</li>
+<li>两个进程各自的 <code>Pss</code>（548576、500000 kB）都严格落在 <code>USS</code>（135168、114000）与 <code>RSS</code>（1048576、950000）之间，满足 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span>。<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1998576</span></span></span></span></span> kB 而 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1048576</span></span></span></span></span> kB，比值 1.91——这就是”<code>ps</code> 把共享库重复算”的直接证据。<code>k = 1.92</code> 是用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mord">/</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord text"><span class="mord">Shared</span></span><span class="mclose">)</span></span></span></span></span> 算出来的：两个进程各把同一块共享区全额计入 RSS，重复计的量接近一份共享区的大小（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span>），与”2 个进程共享同一份 <code>libtorch</code>“的假设一致。</li>
+<li>cgroup 两帧 <code>memory.events</code> 的差分：<code>oom_kill</code> 从 0 到 1，直接判定为 <strong>cgroup OOM kill</strong>；<code>max</code> 从 12 到 27 说明在杀之前已多次触顶回收。<code>memory.current/max = 1.05, over≈205 MiB</code> 给出”超了多少”的直观量。</li>
+<li>这四点合起来回答了开头的事故：<strong>不是节点自己崩，而是容器里共享内存把它顶过 <code>memory.max</code> 被内核杀了</strong>；排查下一步就是看 <code>memory.stat</code> 的 <code>shmem</code> 是否从 2 GiB 涨到 4 GiB（<code>/dev/shm</code> 与 tmpfs 通常就在 cgroup 里计费）。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>判断内存危险只看 <code>MemAvailable</code></strong>：Linux 会把尽量多的内存用作 page cache；<code>MemFree</code> 接近 0 是设计使然。持续监控 <code>MemAvailable / MemTotal &lt; 5%</code> 并配 <code>vmstat 1</code> 的 <code>si/so</code> 非零，才是真正的 OOM 前兆。</li>
+<li><strong><code>ps</code>&#x2F;<code>top</code> 的 RSS 会虚高，<code>smem</code>&#x2F;<code>smaps_rollup</code> 的 PSS 才接近真值</strong>；容器配额看 cgroup 的 <code>memory.current</code> 而不是 <code>top</code> 里进程之和（容器内的 <code>free</code> 反映的是宿主机的 <code>/proc/meminfo</code>，不是限额！）。</li>
+<li><strong>容器里的 <code>free</code> 与 <code>nproc</code> 会”说谎”</strong>：<code>/proc/meminfo</code> 与 <code>/proc/cpuinfo</code> 通常是宿主机的视图（除非开了 lxcfs），在容器里请用 cgroup 文件（<code>memory.max</code>、<code>cpu.max</code>）判断配额。</li>
+<li><strong><code>rm</code> 了文件但空间不释放</strong>：<code>lsof +L1</code> 找 <code>(deleted)</code> 的 fd；正确做法是 <code>: &gt; file.log</code>（截断）而非 <code>rm</code>，或给日志配 <code>logrotate</code> 的 <code>copytruncate</code>；<code>lsof +L1</code> 里出现大文件时重启写进程即可。</li>
+<li><strong><code>No space left on device</code> 先看 <code>df -i</code></strong>：inode 耗尽时 <code>df -h</code> 还有空间。小文件大户通常是 <code>~/.cache/pip</code>、<code>/tmp</code>、ROS 2 的 <code>/root/.ros/log</code>、以及 <code>__pycache__</code>；<code>find dir -type f | wc -l</code> 与 <code>du --inodes -s *</code> 能定位。</li>
+<li><strong><code>D</code> 状态进程不可杀</strong>：<code>ps -eo pid,stat,wchan:24,cmd | awk &#39;$2 ~ /^D/&#39;</code> 看它卡在哪个内核函数（<code>wchan</code>）；多数是 NFS&#x2F;磁盘&#x2F;驱动阻塞，重启文件系统或驱动而不是反复 <code>kill -9</code>。</li>
+<li><strong><code>CLOSE_WAIT</code> 只增不减是应用没关连接</strong>，不是内核参数问题；<code>TIME_WAIT</code> 多是正常的（主动关闭方）。改 <code>net.ipv4.tcp_tw_reuse=1</code> 只对客户端有效，<code>tcp_tw_recycle</code> 在 4.12 之后已删除。</li>
+<li><strong><code>/dev/shm</code> 与 tmpfs 是”内存里长出来的磁盘”</strong>：它们同时消耗内存与 cgroup 计费，而且 ROS 2 &#x2F; Fast DDS &#x2F; PyTorch 的多进程张量共享都往那里放；仿真脚本要监控 <code>df -h /dev/shm</code>，容器里 <code>--shm-size</code> 默认只有 64 MiB，跑多进程 DataLoader 前要显式加大。</li>
+<li><strong>监控与排障要抓”趋势”而不是”瞬间”</strong>：<code>vmstat 1</code>、<code>iostat -x 1</code>、<code>sar -r -n ALL 1</code> 的价值在于看到三分钟前的曲线；在出事前把 <code>memory.events</code>、<code>MemAvailable</code>、<code>/dev/shm</code> 已用写成每 10 秒一条的日志，事故后就少一次”没有证据”。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>排障的起点是口径：内存看 <code>MemAvailable</code> 与 cgroup 的 <code>memory.current/max</code>，归因用 <code>smaps_rollup</code> 的 PSS（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">PSS</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span> 才是物理真值），而不是把 RSS 相加；磁盘看块与 inode 两条不等式，差额去 <code>lsof +L1</code> 找已删除的 fd；进程 <code>D</code> 状态指向 IO 而不是 CPU；网络看 TCP 状态机，<code>CLOSE_WAIT</code> 堆积是应用 bug。把”资源 → 账本文件 → 差分&#x2F;比例判据”这条链条固化进监控脚本，比记住一百个命令行选项更能缩短故障定位时间。下一章进入版本控制与协作，从 Git 对象模型开始。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-01-05-专属"><a href="#01-01-05-专属" class="headerlink" title="01.01.05 专属"></a>01.01.05 专属</h3><p><strong>内核文档与手册</strong></p>
+<ul>
+<li>Linux kernel documentation, <em>proc(5)</em> man page — <a target="_blank" rel="noopener" href="https://man7.org/linux/man-pages/man5/proc.5.html">https://man7.org/linux/man-pages/man5/proc.5.html</a> （<code>/proc/[pid]/smaps</code>、<code>smaps_rollup</code>、<code>/proc/meminfo</code>、<code>/proc/net/tcp</code> 的字段定义）。</li>
+<li>Linux kernel documentation, <em>Control Group v2</em> — <a target="_blank" rel="noopener" href="https://docs.kernel.org/admin-guide/cgroup-v2.html">https://docs.kernel.org/admin-guide/cgroup-v2.html</a> （”Memory” 一节：<code>memory.max</code>、<code>memory.high</code>、<code>memory.current</code>、<code>memory.events</code>、<code>memory.stat</code>）。</li>
+<li>Linux kernel documentation, <em>Memory Management &#x2F; procfs 文档 — “Documentation&#x2F;filesystems&#x2F;proc.rst”</em> — <a target="_blank" rel="noopener" href="https://docs.kernel.org/filesystems/proc.html">https://docs.kernel.org/filesystems/proc.html</a></li>
+<li><code>ss(8)</code> 手册 — <a target="_blank" rel="noopener" href="https://man7.org/linux/man-pages/man8/ss.8.html">https://man7.org/linux/man-pages/man8/ss.8.html</a></li>
+<li><code>lsof(8)</code> 手册 — <a target="_blank" rel="noopener" href="https://man7.org/linux/man-pages/man8/lsof.8.html">https://man7.org/linux/man-pages/man8/lsof.8.html</a></li>
+</ul>
+<p><strong>教材与书</strong></p>
+<ul>
+<li>Brendan Gregg, <em>Systems Performance: Enterprise and the Cloud</em>, 2nd ed., Pearson, 2020 — Chapter 7 “Memory”、Chapter 9 “Disks”、Chapter 10 “Network”。</li>
+<li>W. Richard Stevens, <em>UNIX Network Programming, Volume 1: The Sockets Networking API</em>, 3rd ed., Addison-Wesley, 2003 — Chapter 2 “The Transport Layer: TCP, UDP, and SCTP”（TCP 状态机）。</li>
+<li>W. Richard Stevens &amp; Stephen A. Rago, <em>Advanced Programming in the UNIX Environment</em>, 3rd ed., Addison-Wesley, 2013 — Chapter 14 “Advanced I&#x2F;O”、Chapter 15 “Interprocess Communication”（mmap 与共享内存）。</li>
+</ul>
+<p><strong>工具</strong></p>
+<ul>
+<li>smem — <a target="_blank" rel="noopener" href="https://www.selenic.com/smem/">https://www.selenic.com/smem/</a> （基于 PSS 的内存统计）</li>
+<li>procps-ng（<code>free</code>、<code>vmstat</code>、<code>ps</code>）— <a target="_blank" rel="noopener" href="https://gitlab.com/procps-ng/procps">https://gitlab.com/procps-ng/procps</a></li>
+<li>sysstat（<code>iostat</code>、<code>sar</code>）— <a target="_blank" rel="noopener" href="https://github.com/sysstat/sysstat">https://github.com/sysstat/sysstat</a></li>
+<li>lsof — <a target="_blank" rel="noopener" href="https://github.com/lsof-org/lsof">https://github.com/lsof-org/lsof</a></li>
+<li>Fast DDS, <em>Built-in transports</em>（SHM 传输与 <code>/dev/shm</code> 文件）— <a target="_blank" rel="noopener" href="https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport.html">https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport.html</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.01-Linux-%E5%BF%85%E5%A4%87%E5%91%BD%E4%BB%A4%E4%B8%8E%E6%9D%83%E9%99%90%E6%A8%A1%E5%9E%8B/" title="01.01.01 Linux 必备命令与权限模型">Linux 必备命令与权限模型</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.02-WSL2-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E3%80%81GPU-%E4%B8%8E-CUDA-%E5%85%A8%E6%B5%81%E7%A8%8B%E9%85%8D%E7%BD%AE/" title="01.01.02 WSL2 图形界面、GPU 与 CUDA 全流程配置">WSL2 图形界面、GPU 与 CUDA 全流程配置</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.08-%E5%AE%9E%E6%97%B6%E6%80%A7%E4%B8%8E-DDS-%E8%B0%83%E4%BC%98/" title="01.06.08 实时性与 DDS 调优">实时性与 DDS 调优</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.08-%E5%AE%9E%E9%AA%8C%E7%AE%A1%E7%90%86%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0/01.08.03-Docker-%E4%B8%8E-devcontainer-%E5%9B%BA%E5%8C%96%E7%8E%AF%E5%A2%83/" title="01.08.03 Docker 与 devcontainer 固化环境">Docker 与 devcontainer 固化环境</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.05-%E7%A3%81%E7%9B%98%E3%80%81%E5%86%85%E5%AD%98%E3%80%81%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BD%91%E7%BB%9C%E6%8E%92%E9%9A%9C/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.05-%E7%A3%81%E7%9B%98%E3%80%81%E5%86%85%E5%AD%98%E3%80%81%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BD%91%E7%BB%9C%E6%8E%92%E9%9A%9C/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                                    <span class="chip bg-color">环境与操作系统</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.01-Git-%E5%86%85%E9%83%A8%E6%A8%A1%E5%9E%8B%EF%BC%9A%E5%AF%B9%E8%B1%A1%E3%80%81%E5%BC%95%E7%94%A8%E4%B8%8E-DAG/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/21.jpg" class="responsive-img" alt="01.02.01 Git 内部模型：对象、引用与 DAG">
+                        
+                        <span class="card-title">01.02.01 Git 内部模型：对象、引用与 DAG</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/" class="post-category">
+                                    01.02 版本控制与协作
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/">
+                        <span class="chip bg-color">版本控制与协作</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.04-tmux%E3%80%81zsh-%E4%B8%8E-fzf-%E9%AB%98%E6%95%88%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/0.jpg" class="responsive-img" alt="01.01.04 tmux、zsh 与 fzf 高效工作流">
+                        
+                        <span class="card-title">01.01.04 tmux、zsh 与 fzf 高效工作流</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                    01.01 环境与操作系统
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                        <span class="chip bg-color">环境与操作系统</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

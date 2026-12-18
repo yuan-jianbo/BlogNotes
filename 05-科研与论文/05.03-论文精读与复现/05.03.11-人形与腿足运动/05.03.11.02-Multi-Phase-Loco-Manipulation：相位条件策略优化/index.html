@@ -1,0 +1,1462 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="05.03.11.02 Multi-Phase Loco-Manipulation：相位条件策略优化, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>05.03.11.02 Multi-Phase Loco-Manipulation：相位条件策略优化 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">05.03.11.02 Multi-Phase Loco-Manipulation：相位条件策略优化</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/">05 科研与论文</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">05.03 论文精读与复现</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                                <span class="chip bg-color">强化学习</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                <span class="chip bg-color">科研</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                <span class="chip bg-color">论文</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">论文精读与复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/">
+                                <span class="chip bg-color">人形机器人</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E4%BA%BA%E5%BD%A2%E4%B8%8E%E8%85%BF%E8%B6%B3%E8%BF%90%E5%8A%A8/">
+                                <span class="chip bg-color">人形与腿足运动</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/PPO/">
+                                <span class="chip bg-color">PPO</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%A7%BB%E5%8A%A8%E6%93%8D%E4%BD%9C/">
+                                <span class="chip bg-color">移动操作</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                05 科研与论文
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                05.03 论文精读与复现
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>05 科研与论文</strong> › <strong>05.03 论文精读与复现</strong> › <strong>人形与腿足运动</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>长时程的移动操作（loco-manipulation）任务——走过去、蹲下、夹住、抬起、扛着走、放下、站起来——天然由若干性质迥异的行为阶段组成。Manni et al.（2026）的回答是一句话：<strong>不换策略、不用人体动作数据，只把”当前处于任务哪个阶段”这件事塞进 PPO 的 critic、奖励与重置方式里，就能用一个统一的策略把整条长时程任务学出来。</strong> 核心洞见是：任务本身的阶段结构（由局部成功条件触发的状态机）本身就是一种免费的先验，可以用来塑造探索与价值估计，而不必靠示范或外部分段策略来编排。</p>
+<p>四块拼图与它们各自解决的问题：</p>
+<table>
+<thead>
+<tr>
+<th>拼图</th>
+<th>内容</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>统一控制接口</td>
+<td>解耦层级：低层全身策略 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span> 跟踪 5 维命令，高层策略 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></span> 输出增量命令；G1 上新训低层，Spot 沿用 ReLiC 低层</td>
+<td>同一套高层算法跨人形&#x2F;四足复用，支撑无示教训练</td>
+</tr>
+<tr>
+<td>相位状态机</td>
+<td>用局部成功条件把任务切成 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个互斥相位；回退条件刻意放松（迟滞）</td>
+<td>把长时程任务变成有结构的”行为窗口”，并防止边界抖动</td>
+</tr>
+<tr>
+<td>相位条件 PPO</td>
+<td>相位门控奖励 + 转移&#x2F;回退激励；critic 的 base 头 + 相位残差头（L2 正则）；actor 上加辅助相位预测头（交叉熵）</td>
+<td>价值估计能表达”同一状态在不同阶段价值不同”；强制共享表示编码阶段边界</td>
+</tr>
+<tr>
+<td>多相位重置课程</td>
+<td>回合可直接重置到后续相位（甚至指定关键帧），随训练推进逐步退化回首相位</td>
+<td>绕开长时程探索陷阱（例如从未见过”抬起后行走”的奖励）</td>
+</tr>
+</tbody></table>
+<p>关键数字：在 2 个平台上验证了 5 个任务（Spot 4 相位轮胎翻滚；G1 的上箱 3 相位、推两箱 5 相位、举箱 5 相位、举-扛-放 7 相位）；去掉辅助相位预测头后成功率从 <strong>89% ± 2% 降到 44% ± 9%</strong>（Spot）与 <strong>92% ± 2% 降到 14% ± 6%</strong>（G1）；仅用首相位重置训练在 G1 推两箱任务上<strong>完全崩溃</strong>；G1 低层策略只控 15 个腿与腰关节，观测 104 维，3 层 MLP [512, 256, 128]；sim-to-real 的关键工程量：执行器延迟随机化至 <strong>5 个物理步（200 Hz 下 25 ms）</strong>、摩擦课程 <strong>3.0 退火到 1.5–2.0</strong>、位置偏差钳位 <strong>7 N·m</strong> 的隐式力矩上限（稳定夹持可达 <strong>5 分钟</strong>）。</p>
+<h2 id="原文"><a href="#原文" class="headerlink" title="原文"></a>原文</h2><p>原文 PDF 与本文件放在同一个文件夹里：</p>
+<ul>
+<li><code>05.03.11.02-Multi-Phase-Loco-Manipulation：相位条件策略优化.pdf</code></li>
+<li>arXiv：2610.36270v1 [cs.RO]（2026-10-26）</li>
+<li>标题：<em>Learning Multi-Phase Robot Loco-Manipulation via Phase-Conditioned Policy Optimization</em></li>
+<li>作者：S. Manni（ETH RSL）, A. Wollschläger, D. Bellicoso, A. Gawel, M. Hutter, S. Le Cleac’h, J. Brüdigam（RAI Zurich；Hutter 双挂 ETH RSL 与 RAI）</li>
+<li>原文未给出会议&#x2F;期刊录用信息（arXiv 预印本）</li>
+</ul>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景与现有方法的缺口"><a href="#1-问题背景与现有方法的缺口" class="headerlink" title="1. 问题背景与现有方法的缺口"></a>1. 问题背景与现有方法的缺口</h3><h4 id="1-1-任务定义"><a href="#1-1-任务定义" class="headerlink" title="1.1 任务定义"></a>1.1 任务定义</h4><p>移动操作要机器人在”移动”与”操作”两种物理模式之间反复切换：直立行走、低蹲、起身、双臂夹持。论文关心的不是桌面上的短程 pick-and-place，而是<strong>在同一个回合里包含多种物理模式、跨越很长时域</strong>的任务，例如”从地面抓起 5 kg 的箱子、举到胸前、走到目标、放下、再站起来”。这种任务有三个让人头疼的性质：</p>
+<ol>
+<li><strong>探索空间巨大</strong>：连续高维电机控制，端到端 RL 的探索在长时程下几乎不可行；</li>
+<li><strong>奖励调参容易塌到局部极小</strong>：标准奖励下，策略很容易学会”踢箱子”或”拖箱子”而不是”抬起来扛着走”；</li>
+<li><strong>阶段间的物理特性突变</strong>：从蹲姿到直立、从接触到脱离接触，动力学会发生 regime 切换，单个值函数很难同时表达这么多局部差异。</li>
+</ol>
+<h4 id="1-2-现有路线与硬伤"><a href="#1-2-现有路线与硬伤" class="headerlink" title="1.2 现有路线与硬伤"></a>1.2 现有路线与硬伤</h4><p>论文在 Related Work 中划了四条线，每条都有明确的短板：</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>代表</th>
+<th>硬伤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>人体动作数据 + 动作跟踪</td>
+<td>SONIC（超过 1 亿帧）、ExBody2、TWIST 等</td>
+<td>数据整理与算力开销大；绑定人形平台，难以跨硬件；本质是”模仿”而非”从交互中学”</td>
+</tr>
+<tr>
+<td>无示教全身 RL</td>
+<td>ULC、Falcon 等</td>
+<td>多为统一的全身策略，已有工作多聚焦桌面到桌面的物体搬运，回避了”从地面捡起需要低蹲与起身”这类模式切换</td>
+</tr>
+<tr>
+<td>有限状态机串接子策略</td>
+<td>人形搬箱的 sim-to-real 工作</td>
+<td>高动态切换时子策略的起止状态难以定义，转移脆弱，需要精确可观测性；要外部编排器</td>
+</tr>
+<tr>
+<td>奖励机 &#x2F; 技能链 &#x2F; 蒸馏</td>
+<td>各种 options、skill chaining 工作</td>
+<td>要么训练多个子策略再编排，要么训练期蒸馏，都有额外开销</td>
+</tr>
+</tbody></table>
+<h4 id="1-3-论文的切入角度"><a href="#1-3-论文的切入角度" class="headerlink" title="1.3 论文的切入角度"></a>1.3 论文的切入角度</h4><p>论文与”技能链”共享同一个观察——长时程任务可以切分——但<strong>不切分策略</strong>：只让环境状态机告诉训练过程”现在处于哪个阶段”（privileged 信息，只在训练时可用），然后：</p>
+<ul>
+<li>让 critic 知道阶段（价值估计有条件）；</li>
+<li>让奖励随阶段开关（每个阶段优化不同的项）；</li>
+<li>让回合可以从任意阶段开始（探索捷径）；</li>
+<li>用辅助分类头逼 actor 的共享表征自己”内化”阶段（因为测试时 actor 看不到相位）。</li>
+</ul>
+<p>这是一个非常”轻”的改动：不需要新网络、不需要示教、不改变 PPO 的基本骨架。论文自称是对 PPO 的 variant。这种克制是它的优点，也是后面批判时的切入点（第 7 节）。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-POMDP-与目标"><a href="#2-1-POMDP-与目标" class="headerlink" title="2.1 POMDP 与目标"></a>2.1 POMDP 与目标</h4><p>论文把长时程移动操作写成带观测的部分可观测马尔可夫决策过程</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathcal" style="margin-right:0.075em;">S</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.075em;">S</span></span></span></span></span> 状态空间，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span></span></span></span></span> 观测空间，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal">A</span></span></span></span></span> 动作空间，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathcal" style="margin-right:0.075em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Δ</span><span class="mopen">(</span><span class="mord mathcal" style="margin-right:0.075em;">S</span><span class="mclose">)</span></span></span></span></span> 随机转移概率密度，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathcal" style="margin-right:0.075em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span></span> 奖励，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 折扣。每步从观测 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span></span></span></span></span>（由底层状态 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.075em;">S</span></span></span></span></span> 导出）采样动作 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>，目标为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0171em;vertical-align:-1.2671em;"></span><span class="mord"><span class="mord mathbb">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1132em;">τ</span><span class="mrel mtight">∼</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">π</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">[</span></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">]</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span><span class="katex-tag"><span class="katex-strut" style="height:3.0171em;vertical-align:-1.2671em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">1</span></span><span class="mord">)</span></span></span></span></span></span></div>
+<p>层级分解：低层全身控制器 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span> 与高层任务规划策略 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></span>。高层不直接输出关节目标，而是输出对低层命令的增量。</p>
+<h4 id="2-2-命令向量与增量动作"><a href="#2-2-命令向量与增量动作" class="headerlink" title="2.2 命令向量与增量动作"></a>2.2 命令向量与增量动作</h4><p>低层 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span> 负责调节 15 个腿与腰的自由度，跟踪 5 维命令向量</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1852em;vertical-align:-0.2861em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">base</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">pitch</span></span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>即平面速度、骨盆高度与躯干俯仰。高层动作 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 被参数化为对命令的<strong>残差增量</strong>而非绝对设定点：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord text"><span class="mord">clip</span></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5945em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord text"><span class="mord">scale</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mpunct">,</span></span><span class="katex-tag"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">2</span></span><span class="mord">)</span></span></span></span></span></span></div>
+<p>其中 scale 调节步长，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span></span> 是物理极限盒。作者明确说这个增量形式”按构造强制了命令平滑性”，从而消掉了对高昂动作变化率惩罚的需要。</p>
+<h4 id="2-3-相位状态机"><a href="#2-3-相位状态机" class="headerlink" title="2.3 相位状态机"></a>2.3 相位状态机</h4><p>这是全文的核心对象。设相位变量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">}</span></span></span></span></span>，由<strong>局部成功条件</strong>（例如”箱底离地高度超过阈值””机器人到箱子的距离小于阈值”）决定：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0144em;">K</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mpunct">,</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mpunct">,</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">若</span><span class="mord"> </span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0315em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2025em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2918em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">满足（局部成功）</span></span><span class="mpunct">,</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">若</span><span class="mord"> </span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-2.4169em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0315em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2025em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4249em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">满足（放宽后的回退条件）</span></span><span class="mpunct">,</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">其他</span></span><span class="mord">.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>有几个刻意的设计：</p>
+<ul>
+<li><strong>不是时间表</strong>：每个相位是一组共享同一属性的状态（”所有离箱子比阈值更远的状态”），而<strong>不是固定时长的阶段</strong>；原文强调每个状态恰好属于一个相位。</li>
+<li><strong>回退条件被故意放宽</strong>（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.549em;vertical-align:-0.024em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span></span> 迟滞）：允许策略在边界附近停留更久而不会立刻回落到前一个相位。代价是”同一状态可能对应不同相位”（破坏了严格互斥），但作者认为这有利于探索。</li>
+<li><strong>训练期特权</strong>：相位及其条件可以用仿真中才有的状态（如接触量）来定义。<strong>测试时相位完全不用</strong>——actor 既不观测它，也不受它约束，序列自己走完。</li>
+<li>相位定义依赖局部成功条件，因而隐式地<strong>强制了正确行为顺序</strong>（例如箱必须先越过高度阈值才能开始走）。</li>
+</ul>
+<h4 id="2-4-相位门控奖励与转移激励"><a href="#2-4-相位门控奖励与转移激励" class="headerlink" title="2.4 相位门控奖励与转移激励"></a>2.4 相位门控奖励与转移激励</h4><p>奖励由若干项 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span> 组成，第 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 相位的权重由门控矩阵 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span></span></span></span></span></span></span></span></span></span> 决定：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.2421em;vertical-align:-1.4138em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>另加稀疏正向的<strong>前向转移奖励</strong>与重的<strong>回退惩罚</strong>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">trans</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0713em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0713em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">]</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>目的是”防止 agent 仅仅为了刷奖励而在相位边界来回振荡”。例：approach 阶段奖励降到箱子的距离；一旦进入 crouch 阶段，approach 项被门控关掉，改为奖励最小化基座高度同时保持稳定。</p>
+<h4 id="2-5-相位条件残差价值网络"><a href="#2-5-相位条件残差价值网络" class="headerlink" title="2.5 相位条件残差价值网络"></a>2.5 相位条件残差价值网络</h4><p>critic 先过共享 trunk，再分成一个全局 base 头与一组相位特定的残差头，按当前相位的 one-hot 编码 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 选择激活头：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">base</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">reg</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.1304em;vertical-align:-1.3021em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-2.453em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">res</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>动机原文引了”长时程问题中价值函数难以表达”的工作：全局头捕获整体任务进展，相位头聚焦来自相位特定奖励项的局部细节；L2 惩罚把主要学习负担压在 base 头上。</p>
+<h4 id="2-6-辅助相位预测头"><a href="#2-6-辅助相位预测头" class="headerlink" title="2.6 辅助相位预测头"></a>2.6 辅助相位预测头</h4><p>actor 的动作头与相位分类头共享 trunk。分类头输出 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">p</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord text"><span class="mord">softmax</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">ϕ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ϕ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">trunk</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span></span>，对真实环境相位标签 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 做交叉熵：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">p</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mord">.</span></span></span></span></span></div>
+<p>由于 actor 观测不到相位，这项监督不能直接改善”知道相位”，而是<strong>把共享潜在表示推向编码任务结构</strong>——论文明确说这是”辅助任务用于 RL 表示学习”的一般原则。</p>
+<h4 id="2-7-多相位重置（课程）"><a href="#2-7-多相位重置（课程）" class="headerlink" title="2.7 多相位重置（课程）"></a>2.7 多相位重置（课程）</h4><p>训练初期，回合从随机的相位开始（甚至从手工整理的关键帧开始，例如”箱子已经悬在空中”），随着训练推进逐步把初始相位收回第一个相位。原文类比 DeepMimic：顺序学习复杂动作会形成严重探索陷阱（例如没有学会落地之前就因高惩罚学不会起跳）。</p>
+<h3 id="3-方法与算法"><a href="#3-方法与算法" class="headerlink" title="3. 方法与算法"></a>3. 方法与算法</h3><h4 id="3-1-统一控制接口：低层全身策略-L"><a href="#3-1-统一控制接口：低层全身策略-L" class="headerlink" title="3.1 统一控制接口：低层全身策略 L"></a>3.1 统一控制接口：低层全身策略 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span></h4><ul>
+<li><strong>G1</strong>：新训一个与 ReLiC 同构的低层策略（去掉可控腿），观测 104 维（原文 Table I）：骨盆 IMU 与躯干 IMU 的角速度与投影重力各 6 维（合 12）、命令 3 维（平面线&#x2F;角速度目标）、基座高度与俯仰目标 2 维、手臂目标关节构型 14 维、关节位置与速度 58 维、上一时刻网络动作 15 维。<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">14</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">58</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">104</span></span></span></span></span>。策略是 3 层 MLP，形状 [512, 256, 128]。</li>
+<li><strong>Spot</strong>：直接沿用 ReLiC 的控制器（四足，不含手臂）。</li>
+<li><strong>两条训练稳定化技巧</strong>（Fig. 2）：<ol>
+<li><strong>IK 引导初始化</strong>：用逆运动学生成的关键帧，让机器人在不同基座高度与躯干俯仰下出生于合法姿态，跨过低蹲的探索陷阱；</li>
+<li><strong>可行性约束命令空间</strong>：骨盆高度与俯仰命令被限制在”站立时合法 IK 关键帧的凸包”内；对动态环境（蹲着走），可行包络随目标速度增大而收缩。</li>
+</ol>
+</li>
+<li>高层到低层的接口：式 (2) 的增量命令，clip 到物理极限。</li>
+</ul>
+<h4 id="3-2-相位条件-PPO-的四个组件"><a href="#3-2-相位条件-PPO-的四个组件" class="headerlink" title="3.2 相位条件 PPO 的四个组件"></a>3.2 相位条件 PPO 的四个组件</h4><ol>
+<li><strong>环境状态机</strong>：按局部条件更新 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span>，带迟滞；每个相位是一个”窗口”。</li>
+<li><strong>相位门控奖励 + 转移激励</strong>：见 2.4。</li>
+<li><strong>相位条件残差价值网络</strong>：见 2.5。作者解释残差结构的直觉：普通 MLP 面对相差极大的相位奖励时会有<strong>冲突梯度</strong>；完全解耦的多头无法保证相位边界处的<strong>有界不连续</strong>；残差头是”平衡中间态”。</li>
+<li><strong>多相位初始化</strong>：按相位随机重置；对箱-扛-放这种高度复杂机动，用一组整理好的关键帧（例如”箱子悬在半空”），帮助可靠地学出力闭合夹持与保持；课程逐步缩小中途重置的比例，最终所有初始化回到第一相位。</li>
+<li><strong>辅助相位预测头</strong>：见 2.6。</li>
+</ol>
+<h4 id="3-3-算法伪代码"><a href="#3-3-算法伪代码" class="headerlink" title="3.3 算法伪代码"></a>3.3 算法伪代码</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">输入: 环境 M, 相位数 N, 相位状态机 K(·), 门控矩阵 W, 奖励项 f_1..f_F</span><br><span class="line">      critic 参数 θ_c = (θ_trunk, θ_base, θ_res[1..N]), actor 参数 θ_a = (θ_shared, θ_act, θ_phase)</span><br><span class="line">      PPO 超参 (clip, γ, λ_GAE, λ_reg), 课程计划 α(epoch) ∈ [0,1]  (中途重置概率)</span><br><span class="line"></span><br><span class="line">for epoch = 1..E:</span><br><span class="line">  for episode in batch:</span><br><span class="line">    # 1. 多相位重置</span><br><span class="line">    k0 ← 按课程采样初始相位: 以概率 α 从 &#123;1..N&#125; 均匀采样(或关键帧), 否则 k0 = 1</span><br><span class="line">    重置环境到 k0 对应的分布; k ← k0</span><br><span class="line">    for t = 0..T-1:</span><br><span class="line">      # 2. 观测(不含相位)</span><br><span class="line">      c_t ← clip(c_&#123;t-1&#125; + π_a(a|o_t)·scale, c_min, c_max)</span><br><span class="line">      o_t, r, done ← env.step(c_t)</span><br><span class="line">      # 3. 状态机更新(迟滞)</span><br><span class="line">      k_new ← K(k, s_t)</span><br><span class="line">      # 4. 相位门控奖励 + 转移激励</span><br><span class="line">      r_t ← Σ_j W[k_new, j] f_j(s_t, a_t) + β+ 1[k_new=k+1] − β− 1[k_new=k−1]</span><br><span class="line">      k ← k_new</span><br><span class="line">    把 (o_t, a_t, log π_a, r_t, k_t) 存入 rollout buffer</span><br><span class="line"></span><br><span class="line">  # 5. PPO 更新: 优势用 V(s_t, e_&#123;k_t&#125;) 估计</span><br><span class="line">  for mini-batch:</span><br><span class="line">    V_t ← V_base(s_t; θ_trunk, θ_base) + V_&#123;k_t&#125;(s_t; θ_trunk, θ_res)</span><br><span class="line">    更新 critic: 目标 = GAE 回报; 损失 L_V + λ_reg Σ_k ||W_res_k||²</span><br><span class="line">    更新 actor:   L_PPO + c_CE · L_CE   (σ 为相位预测头输出)</span><br><span class="line">    共享 trunk 同时接收两路梯度</span><br><span class="line"></span><br><span class="line">部署: 冻结 π_a, 不输入相位, 不做回退门控, 直接贪心执行</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-4-Sim-to-real-工程（G1-举箱与举-扛-放）"><a href="#3-4-Sim-to-real-工程（G1-举箱与举-扛-放）" class="headerlink" title="3.4 Sim-to-real 工程（G1 举箱与举-扛-放）"></a>3.4 Sim-to-real 工程（G1 举箱与举-扛-放）</h4><p>论文写了四个在实践中必须做的修补，它们对复现极为重要：</p>
+<ol>
+<li><strong>执行器延迟随机化</strong>：初版硬件部署出现手臂振荡、夹持不稳、箱子掉落；训练时加入最高 5 个物理步（200 Hz 下 25 ms）的随机延迟后，策略补偿了未建模高频动力学，轨迹更平滑、夹持更稳。</li>
+<li><strong>摩擦课程</strong>：MuJoCo 软接触导致金属-箱接触上的持续微滑移，而 MuJoCo Warp 没有直接修复这个接触伪影的机制。训练初把滑动摩擦设成不现实的高值（最高 3.0）促进早期收敛，再退火到同样偏高的终值（1.5–2.0）。</li>
+<li><strong>力矩上限（隐式）</strong>：仿真不可压缩性 + 微滑移让策略对硬件施加过大夹持力，导致肩部电机过热。作者没有加奖励惩罚（认为不可靠且阻碍探索），而是在仿真与硬件两端都做了**”指令关节位置与当前关节位置最大允许偏差”的钳位**，等效于隐式力矩上限，最高偏移限制在 <strong>7 N·m</strong>（由位置增益 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 换算），换来<strong>长达 5 分钟</strong>的稳定夹持。</li>
+<li><strong>部署链</strong>：mjlab 仿真（GPU 加速）；人形策略用 exploy 导出 ONNX，经 ROS2 部署；Spot 用另一套控制框架；两套都靠外部动捕跟踪机器人与物体状态；随机化物体的质量、尺寸与摩擦。</li>
+</ol>
+<h4 id="3-5-为什么是这套设计"><a href="#3-5-为什么是这套设计" class="headerlink" title="3.5 为什么是这套设计"></a>3.5 为什么是这套设计</h4><ul>
+<li><strong>为什么不训练多个子策略再用 FSM 串</strong>：作者指出动态移动操作中”子策略的稳定起始&#x2F;终止状态”本身就难定义（连续动量、变化接触），而且需要外部编排；统一策略可以原生处理过渡。</li>
+<li><strong>为什么相位只在训练时可用</strong>：若测试时也提供相位，机器人就需要一个外部状态机来实时判断任务阶段（需要接触量等特权信息，现实中不可得）。让 actor 内化相位，部署时系统是自包含的。</li>
+<li><strong>为什么 critic 用残差而非完全解耦</strong>：见 3.2 第 3 点；消融显示量化差异”相对微妙”，说明这是一个安全性&#x2F;定性收益为主的选择（见 4.3）。</li>
+</ul>
+<h3 id="4-实验设计与结果解读"><a href="#4-实验设计与结果解读" class="headerlink" title="4. 实验设计与结果解读"></a>4. 实验设计与结果解读</h3><h4 id="4-1-平台与任务"><a href="#4-1-平台与任务" class="headerlink" title="4.1 平台与任务"></a>4.1 平台与任务</h4><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>平台</th>
+<th>相位数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span></th>
+<th>行为相位（原文 Table II）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>spot tire rolling</td>
+<td>Spot</td>
+<td>4</td>
+<td>APPROACH, UPRIGHT, ROLL, TILT-DOWN</td>
+</tr>
+<tr>
+<td>g1 push box</td>
+<td>G1</td>
+<td>3</td>
+<td>APPROACH, PUSH, RISE</td>
+</tr>
+<tr>
+<td>g1 push two boxes</td>
+<td>G1</td>
+<td>5</td>
+<td>APPROACH-1, PUSH-1, APPROACH-2, PUSH-2, RISE</td>
+</tr>
+<tr>
+<td>g1 lift box</td>
+<td>G1</td>
+<td>5</td>
+<td>APPROACH, CROUCH, CLAMP, LIFT, HOLD</td>
+</tr>
+<tr>
+<td>g1 lift carry box</td>
+<td>G1</td>
+<td>7</td>
+<td>APPROACH, CROUCH, CLAMP, LIFT, CARRY, OFFLOAD, RISE</td>
+</tr>
+</tbody></table>
+<p>Spot 任务把轮胎从地面翻起、滚到目标、再倾倒在地；G1 的举-扛-放任务尤其难，因为需要<strong>在直立与蹲姿之间反复切换高度</strong>，而且接触沿整条前臂分布而非仅在末端执行器——“严重欠约束、接触丰富”，对算法和硬件都是极限测试。</p>
+<h4 id="4-2-无动捕执行"><a href="#4-2-无动捕执行" class="headerlink" title="4.2 无动捕执行"></a>4.2 无动捕执行</h4><p>因为低层只需要本体感知、高层只依赖<strong>机器人局部坐标系下的物体状态</strong>，整套框架并不被外部动捕系统绑死。作者用机载状态估计 + ArUco 标记检测，在没有动捕的情况下成功执行了 <code>g1 push box</code> 与 <code>g1 lift box</code>（Fig. 4）。论文指出：训练时只加了标准观测噪声，并未显式建模标记丢失&#x2F;缺失，策略对这类 dropout 表现出零样本鲁棒性。</p>
+<h4 id="4-3-消融实验（原-Fig-5a-5b，3-个随机种子，均值-±-方差）"><a href="#4-3-消融实验（原-Fig-5a-5b，3-个随机种子，均值-±-方差）" class="headerlink" title="4.3 消融实验（原 Fig. 5a&#x2F;5b，3 个随机种子，均值 ± 方差）"></a>4.3 消融实验（原 Fig. 5a&#x2F;5b，3 个随机种子，均值 ± 方差）</h4><p>基线：<code>MLP</code>（普通 critic 头）、<code>Multihead</code>（完全解耦的相位头）、<code>No phase prediction</code>（去掉辅助相位预测的交叉熵）、<code>Initial phase reset</code>（只用第一相位初始化）。评测任务：spot tire rolling 与 g1 push two boxes。</p>
+<p><strong>辅助相位预测</strong>（论文给出数字的唯一一处定量消融）：</p>
+<table>
+<thead>
+<tr>
+<th>变体</th>
+<th>Spot 成功率</th>
+<th>G1 成功率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ours（完整）</td>
+<td><strong>89% ± 2%</strong></td>
+<td><strong>92% ± 2%</strong></td>
+</tr>
+<tr>
+<td>去掉相位预测监督</td>
+<td>44% ± 9%</td>
+<td>14% ± 6%</td>
+</tr>
+</tbody></table>
+<p>下降幅度极大。作者解释：辅助头在”转动潜在表示、使其干净地编码离散行为边界”中起关键作用。Fig. 5c 在 1000 个成功回合上做了相位预测准确率分析：除相位转移点附近有小的偏差，预测相位与真实相位基本吻合；下图的物体-目标距离作为任务进展的代理。</p>
+<p><strong>多相位初始化</strong>：与只用首相位初始化的基线比较。较简单的 Spot 任务仍能学成功但方差很大；更复杂的 G1 推两箱任务<strong>完全崩溃</strong>——策略掌握推第一个箱子后，遇到完全不同的奖励与动力学，因为训练没有多相位重置，从未被暴露于任务后段。结论：多相位初始化对加速收敛与在长时域上维持稳定学习是关键的。</p>
+<p><strong>价值网络拓扑</strong>：残差 vs 普通 MLP vs 完全解耦多头。残差结构训练中成功率更高、方差更低；但”标准基准上的量化差异相对微妙”。论文的论据是定性的：残差允许网络捕获相位特定的局部价值变化，同时仍内化整个任务。</p>
+<p><strong>读法</strong>：消融里只有”辅助相位预测”给出了硬数字，其余两个是曲线对比。复现时应把这三项分开报告，不要因为对”相位条件 critic”的叙事兴趣而高估它——论文自己也承认它的边际贡献在标准基准上不大，主要在复杂搬运任务上体现为”定性更好的策略”。</p>
+<h4 id="4-4-失败模式与局限（原文明说）"><a href="#4-4-失败模式与局限（原文明说）" class="headerlink" title="4.4 失败模式与局限（原文明说）"></a>4.4 失败模式与局限（原文明说）</h4><ul>
+<li>相位数增加、时域变长时，离散相位会”压迫策略容量、复杂化价值估计”，全局价值分量可能盖过细粒度局部价值变化——这是残差结构的结构性风险；</li>
+<li>方法<strong>本质上需要人工把任务切分为显式相位</strong>，并引入额外奖励精调开销；像搬运任务中改变箱子形状就需要手动更新重置关键帧，妨碍扩展；</li>
+<li>仿真器接触动力学建模的固有限制会放大 sim-to-real 的难度；</li>
+<li>未来方向：把相位引导机制迁移到 off-policy 方法（更高样本效率）、多机器人协同、以及从离线数据（例如 SMPC 采集的）自动发现相位结构用于离线到在线 RL。</li>
+</ul>
+<h3 id="5-最小可运行实现"><a href="#5-最小可运行实现" class="headerlink" title="5. 最小可运行实现"></a>5. 最小可运行实现</h3><p>下面用 numpy 复现这篇文章最核心、也最容易迁移的三件东西：<strong>(i) 带迟滞的相位状态机，(ii) 相位门控奖励 + 转移激励，(iii) 相位条件残差 critic 与辅助相位分类头</strong>。环境是一个三维状态（箱到目标距离 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>、基座高度 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span>）的玩具推箱任务，相位序列 APPROACH → PUSH → RISE。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">rng = np.random.default_rng(<span class="number">0</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- (i) 相位状态机（原文 Sec. III-C, Environment State-Machine） ----------</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">PhaseMachine</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;fwd/back 的长度为 N-1：fwd[i] 是离开相位 i 的局部成功阈值，</span></span><br><span class="line"><span class="string">    back[i] 是退回相位 i 的阈值（故意放宽 -&gt; 迟滞）。m 是逐相位的局部成功度量。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, fwd, back</span>):</span><br><span class="line">        <span class="variable language_">self</span>.fwd = np.asarray(fwd, <span class="built_in">float</span>)</span><br><span class="line">        <span class="variable language_">self</span>.back = np.asarray(back, <span class="built_in">float</span>)</span><br><span class="line">        <span class="variable language_">self</span>.k = <span class="number">0</span></span><br><span class="line"><span class="meta">    @property</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">n</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">len</span>(<span class="variable language_">self</span>.fwd) + <span class="number">1</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">update</span>(<span class="params">self, m</span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="variable language_">self</span>.k &lt; <span class="variable language_">self</span>.n - <span class="number">1</span> <span class="keyword">and</span> m[<span class="variable language_">self</span>.k] &gt; <span class="variable language_">self</span>.fwd[<span class="variable language_">self</span>.k]:</span><br><span class="line">            <span class="variable language_">self</span>.k += <span class="number">1</span>                                   <span class="comment"># 前向：满足局部成功条件</span></span><br><span class="line">        <span class="keyword">elif</span> <span class="variable language_">self</span>.k &gt; <span class="number">0</span> <span class="keyword">and</span> m[<span class="variable language_">self</span>.k - <span class="number">1</span>] &lt; <span class="variable language_">self</span>.back[<span class="variable language_">self</span>.k - <span class="number">1</span>]:</span><br><span class="line">            <span class="variable language_">self</span>.k -= <span class="number">1</span>                                   <span class="comment"># 回退：阈值故意放宽</span></span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.k</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 玩具环境：APPROACH(0) -&gt; PUSH(1) -&gt; RISE(2) ----------</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">ToyPush</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;d: 箱到目标距离 (0..1)；h: 基座高度 (0..1)。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, noise=<span class="number">0.0</span></span>):</span><br><span class="line">        <span class="variable language_">self</span>.d, <span class="variable language_">self</span>.h, <span class="variable language_">self</span>.noise = <span class="number">1.0</span>, <span class="number">0.2</span>, noise</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">step</span>(<span class="params">self, k, rng</span>):</span><br><span class="line">        d0 = <span class="variable language_">self</span>.d</span><br><span class="line">        <span class="keyword">if</span> k == <span class="number">0</span>:   <span class="variable language_">self</span>.d -= <span class="number">0.020</span>        <span class="comment"># APPROACH：接近</span></span><br><span class="line">        <span class="keyword">elif</span> k == <span class="number">1</span>: <span class="variable language_">self</span>.d -= <span class="number">0.030</span>        <span class="comment"># PUSH：推</span></span><br><span class="line">        <span class="keyword">else</span>:        <span class="variable language_">self</span>.h += <span class="number">0.050</span>        <span class="comment"># RISE：起身</span></span><br><span class="line">        <span class="keyword">if</span> <span class="variable language_">self</span>.noise &gt; <span class="number">0</span>:</span><br><span class="line">            <span class="variable language_">self</span>.d += rng.normal(<span class="number">0</span>, <span class="variable language_">self</span>.noise)</span><br><span class="line">            <span class="variable language_">self</span>.h += rng.normal(<span class="number">0</span>, <span class="variable language_">self</span>.noise * <span class="number">0.5</span>)</span><br><span class="line">        <span class="variable language_">self</span>.d = <span class="built_in">float</span>(np.clip(<span class="variable language_">self</span>.d, <span class="number">0.0</span>, <span class="number">1.0</span>))</span><br><span class="line">        <span class="variable language_">self</span>.h = <span class="built_in">float</span>(np.clip(<span class="variable language_">self</span>.h, <span class="number">0.0</span>, <span class="number">1.0</span>))</span><br><span class="line">        <span class="comment"># 三个奖励项: 接近量、推力增量、高度</span></span><br><span class="line">        <span class="keyword">return</span> np.array([<span class="number">1.0</span> - <span class="variable language_">self</span>.d, <span class="built_in">max</span>(d0 - <span class="variable language_">self</span>.d, <span class="number">0.0</span>), <span class="variable language_">self</span>.h])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 相位门控矩阵 W ∈ R^&#123;N×F&#125;：每个相位只打开自己那一项（原文 Sec. III-C, Phase-Gated Rewards）</span></span><br><span class="line">W = np.array([[<span class="number">1.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>],</span><br><span class="line">              [<span class="number">0.0</span>, <span class="number">1.0</span>, <span class="number">0.0</span>],</span><br><span class="line">              [<span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">1.0</span>]])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3 个相位 -&gt; 2 道门: 离开 APPROACH 需 d&lt;0.45；离开 PUSH 需 d&lt;0.05；回退阈值放宽</span></span><br><span class="line">mach = PhaseMachine(fwd=[<span class="number">0.55</span>, <span class="number">0.95</span>], back=[<span class="number">0.40</span>, <span class="number">0.85</span>])</span><br><span class="line">env = ToyPush(noise=<span class="number">0.05</span>)</span><br><span class="line"></span><br><span class="line">phi, feat, k_lab, rew = [], [], [], []</span><br><span class="line">beta_pos, beta_neg = <span class="number">0.5</span>, <span class="number">0.5</span></span><br><span class="line"><span class="keyword">for</span> t <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">150</span>):</span><br><span class="line">    k_prev = mach.k</span><br><span class="line">    f = env.step(k_prev, rng)</span><br><span class="line">    m = np.array([<span class="number">1.0</span> - env.d, <span class="number">1.0</span> - env.d, env.h])</span><br><span class="line">    k = mach.update(m)</span><br><span class="line">    r = <span class="built_in">float</span>(W[k] @ f)</span><br><span class="line">    r += beta_pos * (k &gt; k_prev) - beta_neg * (k &lt; k_prev)      <span class="comment"># 转移激励 / 回退惩罚</span></span><br><span class="line">    phi.append([<span class="number">1.0</span>, <span class="number">1.0</span> - env.d, env.h])                       <span class="comment"># critic 特征</span></span><br><span class="line">    feat.append(f); k_lab.append(k); rew.append(r)</span><br><span class="line"></span><br><span class="line">k_lab = np.array(k_lab); rew = np.array(rew); feat = np.array(feat); phi = np.array(phi)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;相位访问计数:&quot;</span>, np.bincount(k_lab, minlength=<span class="number">3</span>).tolist())</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;前向转移次数:&quot;</span>, <span class="built_in">int</span>(np.<span class="built_in">sum</span>(np.diff(k_lab) &gt; <span class="number">0</span>)), <span class="string">&quot; 回退次数:&quot;</span>, <span class="built_in">int</span>(np.<span class="built_in">sum</span>(np.diff(k_lab) &lt; <span class="number">0</span>)))</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- (ii) 辅助相位预测头：线性 softmax + 交叉熵（原文 Sec. III-C） ----------</span></span><br><span class="line">Wphi = np.zeros((<span class="number">3</span>, feat.shape[<span class="number">1</span>]))</span><br><span class="line">Y = np.eye(<span class="number">3</span>)[k_lab]</span><br><span class="line"><span class="keyword">for</span> it <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">3000</span>):</span><br><span class="line">    logits = feat @ Wphi.T</span><br><span class="line">    logits -= logits.<span class="built_in">max</span>(<span class="number">1</span>, keepdims=<span class="literal">True</span>)</span><br><span class="line">    P = np.exp(logits); P /= P.<span class="built_in">sum</span>(<span class="number">1</span>, keepdims=<span class="literal">True</span>)</span><br><span class="line">    Wphi += <span class="number">0.5</span> * (Y - P).T @ feat / <span class="built_in">len</span>(k_lab)        <span class="comment"># L_CE 的梯度</span></span><br><span class="line">acc = np.mean((feat @ Wphi.T).argmax(<span class="number">1</span>) == k_lab)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;辅助相位预测准确率: <span class="subst">&#123;acc*<span class="number">100</span>:<span class="number">.1</span>f&#125;</span>%&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- (iii) 相位条件残差 critic：V = V_base + V_k（原文 Sec. III-C） ----------</span></span><br><span class="line">G, rets = <span class="number">0.0</span>, np.zeros(<span class="built_in">len</span>(rew))</span><br><span class="line"><span class="keyword">for</span> t <span class="keyword">in</span> <span class="built_in">reversed</span>(<span class="built_in">range</span>(<span class="built_in">len</span>(rew))):</span><br><span class="line">    G = <span class="number">0.95</span> * G + rew[t]; rets[t] = G</span><br><span class="line">w_base = np.linalg.lstsq(phi, rets, rcond=<span class="literal">None</span>)[<span class="number">0</span>]              <span class="comment"># base 头（线性）</span></span><br><span class="line">resid = rets - phi @ w_base</span><br><span class="line">Wres = np.zeros((<span class="number">3</span>, phi.shape[<span class="number">1</span>]))</span><br><span class="line"><span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">3</span>):</span><br><span class="line">    idx = k_lab == k</span><br><span class="line">    <span class="keyword">if</span> idx.<span class="built_in">sum</span>() &gt; <span class="number">1</span>:</span><br><span class="line">        Xk, rk = phi[idx], resid[idx]</span><br><span class="line">        Wres[k] = np.linalg.solve(Xk.T @ Xk + <span class="number">0.1</span> * np.eye(<span class="number">3</span>), Xk.T @ rk)   <span class="comment"># 残差头（岭回归）</span></span><br><span class="line">lam = <span class="number">0.01</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;base 权重:&quot;</span>, np.<span class="built_in">round</span>(w_base, <span class="number">3</span>))</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;各相位残差头权重范数:&quot;</span>, np.<span class="built_in">round</span>(np.linalg.norm(Wres, axis=<span class="number">1</span>), <span class="number">3</span>))</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;L_reg = λ Σ_k ||W_k||^2 =&quot;</span>, <span class="built_in">round</span>(lam * <span class="built_in">float</span>(np.<span class="built_in">sum</span>(Wres**<span class="number">2</span>)), <span class="number">4</span>))</span><br><span class="line">V = phi @ w_base + np.<span class="built_in">sum</span>(phi * Wres[k_lab], axis=<span class="number">1</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;残差 critic 单样本 V 的 MAE:&quot;</span>, <span class="built_in">round</span>(<span class="built_in">float</span>(np.mean(np.<span class="built_in">abs</span>(V - rets))), <span class="number">4</span>))</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 为什么需要多相位重置（说明性计算，非论文数据） ----------</span></span><br><span class="line">p, gates = <span class="number">0.10</span>, <span class="number">3</span>                 <span class="comment"># 每步推进概率 p，需连续跨过 3 道门</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;仅首相位重置、随机探索到达末相位的概率 ≈&quot;</span>, p ** gates)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;均匀从 3 个相位重置时，到达末相位的概率 ≥&quot;</span>, <span class="built_in">round</span>(<span class="number">1.0</span> / <span class="number">3.0</span>, <span class="number">3</span>))</span><br></pre></td></tr></table></figure>
+
+<p>跑通后应看到（noise&#x3D;0.05 时的参考输出）：相位访问计数约 <code>[15, 39, 96]</code>，前向转移 6 次、回退 4 次；辅助相位预测准确率约 74%；<code>base 权重 ≈ [3.64, 5.39, 5.26]</code>，三个残差头权重范数 ≈ <code>[3.29, 4.36, 6.34]</code>，<code>L_reg ≈ 0.70</code>，残差 critic 的 MAE ≈ 2.66。几点解读：</p>
+<ol>
+<li><strong>迟滞确实起作用</strong>：带 0.05 噪声的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 在阈值附近抖动时，回退只有 4 次；把 <code>back</code> 设成等于 <code>fwd</code>（去掉迟滞）后，前向&#x2F;回退次数会从 6&#x2F;4 涨到 14&#x2F;12——同一段噪声下边界翻转次数翻倍。这就是”放宽回退条件让策略在边界附近逗留”的效果。</li>
+<li><strong>相位门控把奖励拆成了三套</strong>：<code>W</code> 的对角结构意味着”接近”的奖励在 PUSH&#x2F;RISE 阶段被关掉——这正是原文”门控掉 approach 项，改为最小化基座高度”的简化版。</li>
+<li><strong>残差 critic 的每一相只学”局部修正”</strong>：base 头拟合全局回报趋势（随 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 增大），三个残差头的权重范数与 base 同量级或更小；岭系数 0.1 相当于一个小 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>，把局部价值变化交给残差头吸收，而主干不被相位标签撕裂。</li>
+<li>最后的探索计算说明了多相位重置的意义：在纯随机探索下连续跨过 3 道门的概率是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> 量级（0.001），而随机重置至少给末相位 1&#x2F;3 的直接曝光。</li>
+</ol>
+<h3 id="6-实践要点与复现坑"><a href="#6-实践要点与复现坑" class="headerlink" title="6. 实践要点与复现坑"></a>6. 实践要点与复现坑</h3><ol>
+<li><strong>相位是状态函数不是时间表。</strong> 用时间窗口切相位看起来更简单，但同一时刻不同回合所处阶段不同，时间表会让训练信号错位。用局部成功条件（距离、高度、接触）定义相位，并在仿真中利用特权状态（接触量等）来写条件——这不需要出现在观测里。</li>
+<li><strong>回退阈值一定要放宽。</strong> 这是迟滞的全部意义：放宽回退条件允许策略在边界附近”逗留”，代价是同一状态可能有两个标签。对辅助相位预测头来说，这会引入一点标签噪声，但论文的 Fig. 5c 显示预测仍然贴合真实相位；如果不放宽，边界抖动会让 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 的标签变得不稳定。</li>
+<li><strong>转移奖励要不对称。</strong> 前向稀疏正向、回退重罚。只给前向奖励而不罚回退，策略会学会在边界反复横跳刷分。</li>
+<li><strong>辅助相位预测头是”正则化器”而非”输入”。</strong> 别把相位拼进观测：一旦拼进去，测试时就必须有外部状态机。正确做法是方向相反——训练期用相位标签监督一个共享 trunk 上的辅助分类头，部署时丢掉这个头。</li>
+<li><strong>多相位重置的课程比例是超参。</strong> 对高难度机动（搬箱、夹持保持）需要人工整理关键帧，而且<strong>换箱子形状就需要重做关键帧</strong>（论文自认的扩展瓶颈）。做新任务时先从”随机相位重置”开始，只有出现完全崩溃才上关键帧。</li>
+<li><strong>sim-to-real 三件套按顺序查</strong>：先看有没有高频振荡（加执行器延迟随机化至 5 个物理步），再看有没有微滑移（摩擦课程 3.0 → 1.5–2.0），最后看有没有电机过热（位置偏差钳位换取 7 N·m 量级的隐式力矩上限）。第三个尤其反直觉：别用奖励去压夹持力，直接用硬件约束。</li>
+<li><strong>命令是增量式的。</strong> 不要训练绝对设定点；<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">clip</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5945em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">scale</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span> 让平滑性”免费”，也避免设定点跳到不可行区。命令空间要限制在可行 IK 关键帧凸包内，动态环境还要按速度收缩。</li>
+<li><strong>评测口径</strong>：消融是 3 个种子、均值 ± 方差；成功率曲线要按训练步数画而不是只看终值，因为”辅助相位预测”的贡献有一半是收敛速度。论文里只有相位预测消融给出了明确数字，引用时不要张冠李戴到”残差 critic 带来 +X%”。</li>
+</ol>
+<h3 id="7-批判性评估与开放问题"><a href="#7-批判性评估与开放问题" class="headerlink" title="7. 批判性评估与开放问题"></a>7. 批判性评估与开放问题</h3><p><strong>优点。</strong></p>
+<ul>
+<li><strong>改动极小、收益明确</strong>：在 PPO 的奖励、critic、重置三处各做一点结构注入，不需要示教数据、新网络或外部编排器。这种”只利用任务自身结构”的思路对硬件平台无关，Spot 与 G1 共用同一套高层方法。</li>
+<li><strong>相位只驻留训练期</strong>，部署时是纯自包含策略，这一点在工程上比”始终有状态机监控”的方案友好得多。</li>
+<li><strong>工程细节诚实</strong>：延迟随机化、摩擦课程、力矩钳位都写了具体数值与动机，复现门槛低。</li>
+<li>无动捕执行（机载估计 + ArUco）证明了高层只依赖局部系物体状态这个设计的实际价值。</li>
+</ul>
+<p><strong>局限（原文明说的 + 作者的判断）。</strong></p>
+<ul>
+<li><strong>人工分段不可扩展</strong>：每个任务要人写相位与局部成功条件，还要调相位相关奖励；搬箱任务换箱子形状要重做关键帧。论文把”从离线数据自动发现相位”列为未来工作，说明当前方案离”可自动化的长时程 RL”还有距离。</li>
+<li><strong>相位数一多，表示能力吃紧</strong>：全局价值分量可能盖过相位级细节，残差结构只是缓解而非解决。</li>
+<li><strong>消融证据不均</strong>：只有相位预测拿出硬数字；残差 critic 的量化优势”相对微妙”，在更复杂任务上只有定性证据。这削弱了”四个组件都必要”的叙事。</li>
+<li><strong>与示范驱动的强基线缺对比</strong>：论文主要在自家框架内做消融，没有与 ULC、SONIC 这类无示教&#x2F;示教方法在相同任务上对比成功率。其定位是”另一个可用方案”而非”全面最优”。</li>
+<li><strong>仿真器接触模型是硬约束</strong>：微滑移、不可压缩性都要靠课程与钳位绕，换仿真器&#x2F;换硬件就要重做 sim-to-real 调参。</li>
+<li><strong>相位的定义依赖特权信息</strong>：在仿真里用接触量定义相位没问题，但把方法搬到真实系统做在线训练时，这些条件从哪来是个未回答问题。</li>
+</ul>
+<p><strong>开放问题。</strong></p>
+<ol>
+<li>相位能否<strong>自动发现</strong>？例如从 SMPC 采集的离线数据里做分割&#x2F;聚类，再用于离线到在线 RL——这是原文点名的方向。</li>
+<li>相位引导机制如何与 <strong>off-policy</strong> 方法结合以提升样本效率？</li>
+<li>残差 critic 的”有界不连续”性质能否形式化（例如给出相位切换处的价值误差上界）？</li>
+<li>多机器人协同下，相位由谁的状态定义、如何共享？</li>
+<li>当任务没有清晰的局部成功条件（连续操控、非结构化环境中的灵巧操作）时，”相位”这个先验是否还成立？</li>
+</ol>
+<p><strong>与相邻工作的定位。</strong> 与 BeyondMimic 这类动作跟踪路线相比，本文完全不依赖人体动作参考，代价是动作的自然度与风格无从保证；与 ULC 等无示教全身 RL 相比，本文不追求统一的全身体感知策略，而是直接站在 ReLiC 的解耦层级之上只解决”高层长时程学习”；与技能链&#x2F;FSM 串接相比，它保留了分段的好处（奖励门控、探索捷径）却去掉了分段策略的编排与转移脆弱性，这是它最值得借鉴的设计取舍。</p>
+<h3 id="8-小结"><a href="#8-小结" class="headerlink" title="8. 小结"></a>8. 小结</h3><p>Multi-Phase Loco-Manipulation 用一个很窄但很干净的切入点处理了长时程移动操作：把任务自身的阶段结构作为训练期的特权信号，注入 PPO 的奖励（相位门控 + 转移激励）、价值估计（base + 相位残差）与重置分布（多相位初始化课程），再用辅助相位预测头迫使 actor 内化阶段边界。它证明了在 Spot 与 G1 两种平台上，<strong>不依赖示教、不拆分子策略</strong>也能学出包含蹲-夹-抬-走-放复杂序列的统一策略，并在硬件上靠延迟随机化、摩擦课程与力矩钳位跨过了 sim-to-real 的门槛。留下的问题同样清楚：相位需要人工定义、相位数增多时表示吃紧、消融证据还不够均衡——它给出了一个可复用的配方，但离”自动化的长时程策略学习”还差自动相位发现与更好的价值表示。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="05-章通用"><a href="#05-章通用" class="headerlink" title="05 章通用"></a>05 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Jennifer Widom, <em>Tips for Writing Technical Papers</em>, Stanford.</li>
+<li>Michael Ernst, <em>How to Write a Technical Paper</em>.</li>
+<li>Simon Peyton Jones, <em>How to Write a Great Research Paper</em>, Microsoft Research.</li>
+<li>Justin Zobel, <em>Writing for Computer Science</em>, 3rd ed., Springer, 2014.</li>
+<li>Kate L. Turabian, <em>A Manual for Writers of Research Papers, Theses, and Dissertations</em>.</li>
+</ul>
+<p><strong>论文</strong></p>
+<ul>
+<li>Pineau et al., “Improving Reproducibility in Machine Learning Research”, NeurIPS, 2019.</li>
+<li>Raff, “A Step Toward Quantifying Independently Reproducible Machine Learning Research”, NeurIPS, 2019.</li>
+<li>Srinivasan Keshav, “How to Read a Paper”, ACM SIGCOMM Computer Communication Review, 2007.</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>Papers with Code — <a target="_blank" rel="noopener" href="https://paperswithcode.com/">https://paperswithcode.com</a></li>
+<li>Overleaf — <a target="_blank" rel="noopener" href="https://www.overleaf.com/">https://www.overleaf.com</a></li>
+<li>Zotero — <a target="_blank" rel="noopener" href="https://www.zotero.org/">https://www.zotero.org</a></li>
+<li>LeRobot — <a target="_blank" rel="noopener" href="https://github.com/huggingface/lerobot">https://github.com/huggingface/lerobot</a></li>
+</ul>
+<h3 id="05-03-11-02-专属"><a href="#05-03-11-02-专属" class="headerlink" title="05.03.11.02 专属"></a>05.03.11.02 专属</h3><p><strong>原文</strong></p>
+<ul>
+<li>S. Manni, A. Wollschläger, D. Bellicoso, A. Gawel, M. Hutter, S. Le Cleac’h, J. Brüdigam, “Learning Multi-Phase Robot Loco-Manipulation via Phase-Conditioned Policy Optimization,” arXiv:2610.36270v1 [cs.RO], 2026.</li>
+</ul>
+<p><strong>关键对照文献（原文真实引用）</strong></p>
+<ul>
+<li>J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov, “Proximal Policy Optimization Algorithms,” arXiv:1707.06347, 2017. — 被扩展的 PPO 原论文。</li>
+<li>X. Zhu, Y. Chen, L. Sun, F. Niroui, S. L. Cleac’h, J. Wang, K. Fang, “Versatile Loco-Manipulation through Flexible Interlimb Coordination,” CoRL, 2025 (ReLiC). — 解耦层级架构与 Spot 低层控制器来源。</li>
+<li>X. B. Peng, P. Abbeel, S. Levine, M. van de Panne, “DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills,” ACM TOG, 2018. — 多相位初始化的思想来源。</li>
+<li>W. Sun, L. Feng, B. Cao, Y. Liu, Y. Jin, Z. Xie, “ULC: A Unified and Fine-Grained Controller for Humanoid Loco-Manipulation,” arXiv:2507.06905, 2025. — 无示教统一全身策略的对照路线。</li>
+<li>Z. Luo et al., “SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control,” Science Robotics, 2026. — 动作跟踪路线规模化代表。</li>
+<li>J. Dao, H. Duan, A. Fern, “Sim-to-Real Learning for Humanoid Box Loco-Manipulation,” ICRA, 2024. — FSM 串接子策略的对照。</li>
+<li>R. T. Icarte, T. Klassen, R. Valenzano, S. McIlraith, “Using Reward Machines for High-Level Task Specification and Decomposition in Reinforcement Learning,” ICML, 2018. — 相位特定奖励的相关思想。</li>
+<li>M. Jaderberg et al., “Reinforcement Learning with Unsupervised Auxiliary Tasks,” arXiv:1611.05397, 2016. — 辅助任务用于表示学习。</li>
+<li>K. Zakka, Q. Liao, B. Yi, L. L. Lay, K. Sreenath, P. Abbeel, “mjlab: A Lightweight Framework for GPU-Accelerated Robot Learning,” arXiv:2601.22074, 2026. — 仿真平台。</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>exploy（ONNX 策略导出与部署工具）— <a target="_blank" rel="noopener" href="https://github.com/rai-opensource/exploy">https://github.com/rai-opensource/exploy</a></li>
+<li>Actuator 配置与 RL 训练细节：原文未给出开源仓库地址（mjlab 与 exploy 为原文引用的公开链接）</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="../05.03.11.01-BeyondMimic%EF%BC%9A%E4%BB%8E%E5%8A%A8%E4%BD%9C%E8%B7%9F%E8%B8%AA%E5%88%B0%E9%80%9A%E7%94%A8%E4%BA%BA%E5%BD%A2%E6%8E%A7%E5%88%B6/">05.03.11.01 BeyondMimic：从动作跟踪到通用人形控制</a></li>
+<li><a href="../../05.03.12-%E6%8E%A7%E5%88%B6%E3%80%81%E7%A1%AC%E4%BB%B6%E4%B8%8E%E5%8A%A8%E5%8A%9B%E5%AD%A6/05.03.12.01-%E6%B0%94%E5%8A%A8%E4%BA%BA%E5%B7%A5%E8%82%8C%E8%82%89%E7%9A%84%E5%85%88%E8%BF%9B%E9%9D%9E%E7%BA%BF%E6%80%A7-PID-%E5%AF%B9%E6%8A%97%E6%8E%A7%E5%88%B6/">05.03.12.01 气动人工肌肉的先进非线性 PID 对抗控制</a></li>
+<li><a href="../../05.03.12-%E6%8E%A7%E5%88%B6%E3%80%81%E7%A1%AC%E4%BB%B6%E4%B8%8E%E5%8A%A8%E5%8A%9B%E5%AD%A6/05.03.12.02-%E5%9F%BA%E4%BA%8E%E5%B7%AE%E5%8A%A8%E7%BB%B3-%E6%BB%91%E5%9D%97%E6%9C%BA%E6%9E%84%E7%9A%84%E5%B0%81%E9%97%AD%E5%BC%8F%E7%BB%B3%E9%A9%B1%E5%A4%A7%E8%B4%9F%E8%BD%BD%E6%9C%BA%E6%A2%B0%E8%87%82/">05.03.12.02 基于差动绳-滑块机构的封闭式绳驱大负载机械臂</a></li>
+<li><a href="../../05.03.06-%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0%E4%B8%8E%E7%AD%96%E7%95%A5%E5%AD%A6%E4%B9%A0/05.03.06.01-ACT-ALOHA%EF%BC%9A%E4%BD%8E%E6%88%90%E6%9C%AC%E5%8F%8C%E8%87%82%E7%A1%AC%E4%BB%B6%E4%B8%8E%E5%8A%A8%E4%BD%9C%E5%88%86%E5%9D%97-Transformer/">05.03.06.01 ACT-ALOHA：低成本双臂硬件与动作分块 Transformer</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.11-%E4%BA%BA%E5%BD%A2%E4%B8%8E%E8%85%BF%E8%B6%B3%E8%BF%90%E5%8A%A8/05.03.11.02-Multi-Phase-Loco-Manipulation%EF%BC%9A%E7%9B%B8%E4%BD%8D%E6%9D%A1%E4%BB%B6%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.11-%E4%BA%BA%E5%BD%A2%E4%B8%8E%E8%85%BF%E8%B6%B3%E8%BF%90%E5%8A%A8/05.03.11.02-Multi-Phase-Loco-Manipulation%EF%BC%9A%E7%9B%B8%E4%BD%8D%E6%9D%A1%E4%BB%B6%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                                    <span class="chip bg-color">强化学习</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                    <span class="chip bg-color">科研</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                    <span class="chip bg-color">论文</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">论文精读与复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/">
+                                    <span class="chip bg-color">人形机器人</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E4%BA%BA%E5%BD%A2%E4%B8%8E%E8%85%BF%E8%B6%B3%E8%BF%90%E5%8A%A8/">
+                                    <span class="chip bg-color">人形与腿足运动</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/PPO/">
+                                    <span class="chip bg-color">PPO</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E7%A7%BB%E5%8A%A8%E6%93%8D%E4%BD%9C/">
+                                    <span class="chip bg-color">移动操作</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.12-%E6%8E%A7%E5%88%B6%E3%80%81%E7%A1%AC%E4%BB%B6%E4%B8%8E%E5%8A%A8%E5%8A%9B%E5%AD%A6/05.03.12.01-%E6%B0%94%E5%8A%A8%E4%BA%BA%E5%B7%A5%E8%82%8C%E8%82%89%E7%9A%84%E5%85%88%E8%BF%9B%E9%9D%9E%E7%BA%BF%E6%80%A7-PID-%E5%AF%B9%E6%8A%97%E6%8E%A7%E5%88%B6/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/13.jpg" class="responsive-img" alt="05.03.12.01 气动人工肌肉的先进非线性 PID 对抗控制">
+                        
+                        <span class="card-title">05.03.12.01 气动人工肌肉的先进非线性 PID 对抗控制</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6%E3%80%81%E7%A1%AC%E4%BB%B6%E4%B8%8E%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                        <span class="chip bg-color">控制、硬件与动力学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%B0%94%E5%8A%A8%E4%BA%BA%E5%B7%A5%E8%82%8C%E8%82%89/">
+                        <span class="chip bg-color">气动人工肌肉</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%8E%A7%E5%88%B6/">
+                        <span class="chip bg-color">非线性控制</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/PID/">
+                        <span class="chip bg-color">PID</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%AF%B9%E6%8A%97%E9%A9%B1%E5%8A%A8/">
+                        <span class="chip bg-color">对抗驱动</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.10-%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/05.03.10.09-Narcissus%EF%BC%9A%E4%BB%BB%E6%84%8F%E8%A7%86%E9%A2%91%E3%80%81%E4%BB%BB%E6%84%8F%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84-Real-to-Sim-%E4%B8%8E-Sim-to-Real-%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%9B%E5%8C%96/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/4.jpg" class="responsive-img" alt="05.03.10.09 Narcissus：任意视频、任意机器人的 Real-to-Sim 与 Sim-to-Real 智能体进化">
+                        
+                        <span class="card-title">05.03.10.09 Narcissus：任意视频、任意机器人的 Real-to-Sim 与 Sim-to-Real 智能体进化</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F/">
+                        <span class="chip bg-color">数字孪生</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%9C%9F%E6%9C%BA/">
+                        <span class="chip bg-color">仿真到真机</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">递归自我改进与强化学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Real2Sim2Real/">
+                        <span class="chip bg-color">Real2Sim2Real</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%9B%E5%8C%96/">
+                        <span class="chip bg-color">智能体进化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>
