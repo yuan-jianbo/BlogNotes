@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 864" width="728" height="864" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="728" height="864" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="162.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="36.7" font-size="14.0" fill="#1e3a8a">读 SpeedOfLight：</text>
+  <rect x="16.0" y="55.0" width="274.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="75.7" font-size="14.0" fill="#1e3a8a">Memory % ≫ SM %（差 &gt; 20 个点）</text>
+  <rect x="42.0" y="94.0" width="618.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="114.7" font-size="14.0" fill="#134e4a">MemoryWorkloadAnalysis：L1/L2 hit%、sectors per request（理想 4 for 128B）</text>
+  <path d="M24.0 110.5 L40.0 110.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="133.0" width="618.0" height="33.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="153.7" font-size="14.0" fill="#78350f">命中率低 / sectors 虚高 → 访存不合并、随机访问；改布局/排序/用 shared 缓存</text>
+  <path d="M50.0 149.5 L66.0 149.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="172.0" width="458.0" height="33.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="192.7" font-size="14.0" fill="#78350f">shared bank conflicts 高 → padding（stride+1），见 2.5</text>
+  <path d="M50.0 188.5 L66.0 188.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="211.0" width="298.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="231.7" font-size="14.0" fill="#134e4a">DRAM Throughput 是否接近 BW 峰值：</text>
+  <path d="M24.0 227.5 L40.0 227.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="250.0" width="514.0" height="33.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="270.7" font-size="14.0" fill="#78350f">接近 → 真正 memory-bound：减字节（压精度/融合），已到算法极限</text>
+  <path d="M50.0 266.5 L66.0 266.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="289.0" width="498.0" height="52.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="309.7" font-size="14.0" fill="#78350f">远低于 → 延迟隐藏不足：看 WarpStateStats 的 Long Scoreboard</text>
+  <text x="81.0" y="328.7" font-size="14.0" fill="#78350f">→ 加 occupancy、unroll、预取（cp.async / TMA）</text>
+  <path d="M50.0 305.5 L66.0 305.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="16.0" y="347.0" width="146.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="367.7" font-size="14.0" fill="#1e3a8a">SM % ≫ Memory %</text>
+  <rect x="42.0" y="386.0" width="546.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="406.7" font-size="14.0" fill="#134e4a">ComputeWorkloadAnalysis：哪个 pipe 满（FMA / ALU / LSU / Tensor）</text>
+  <path d="M24.0 402.5 L40.0 402.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="425.0" width="514.0" height="33.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="445.7" font-size="14.0" fill="#78350f">某 pipe 接近 100% → 用低精度（FP16/BF16/Tensor Core）或换算法</text>
+  <path d="M50.0 441.5 L66.0 441.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="464.0" width="530.0" height="33.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="484.7" font-size="14.0" fill="#78350f">所有 pipe 都低 → SchedulerStats：IPC 低是因为没有 eligible warp</text>
+  <path d="M50.0 480.5 L66.0 480.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="94.0" y="503.0" width="402.0" height="33.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="107.0" y="523.7" font-size="14.0" fill="#4c1d95">Eligible=0 且 Long Scoreboard 高 → 延迟（同上）</text>
+  <path d="M76.0 519.5 L92.0 519.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="94.0" y="542.0" width="346.0" height="33.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="107.0" y="562.7" font-size="14.0" fill="#4c1d95">Eligible=0 且 Barrier 高 → 同步/负载不均</text>
+  <path d="M76.0 558.5 L92.0 558.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="94.0" y="581.0" width="458.0" height="33.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="107.0" y="601.7" font-size="14.0" fill="#4c1d95">Eligible&gt;0 但 Issued 少 → 指令混合差（依赖链长、分支）</text>
+  <path d="M76.0 597.5 L92.0 597.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="620.0" width="578.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="640.7" font-size="14.0" fill="#134e4a">Instruction mix：整数/地址计算占比是否过高 → 指针算术、展开、提出循环</text>
+  <path d="M24.0 636.5 L40.0 636.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="16.0" y="659.0" width="218.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="679.7" font-size="14.0" fill="#1e3a8a">两者都不高（都不足 60%）</text>
+  <rect x="42.0" y="698.0" width="498.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="718.7" font-size="14.0" fill="#134e4a">LaunchStats：waves = total_blocks / (blocks_per_SM × SM 数)</text>
+  <path d="M24.0 714.5 L40.0 714.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="737.0" width="546.0" height="33.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="757.7" font-size="14.0" fill="#78350f">waves &lt; 1 或分数小（如 1.1）→ tail effect / GPU 填不满：重切 grid</text>
+  <path d="M50.0 753.5 L66.0 753.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="68.0" y="776.0" width="578.0" height="33.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="81.0" y="796.7" font-size="14.0" fill="#78350f">waves 很大但都不高 → kernel 太短，launch/teardown 占比高：融合 kernel</text>
+  <path d="M50.0 792.5 L66.0 792.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="815.0" width="514.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="835.7" font-size="14.0" fill="#134e4a">看 GPU 频率与 replay 设置（--clock-control、--cache-control）</text>
+  <path d="M24.0 831.5 L40.0 831.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 644" width="650" height="644" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="650" height="644" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="618.0" height="52.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="36.7" font-size="14.0" fill="#1e3a8a">给定: GPU 容量 M_GPU, 模型 (P, L, h, a), 序列长度 s, 目标全局 batch B_glob</text>
+  <text x="29.0" y="55.7" font-size="14.0" fill="#1e3a8a"></text>
+  <rect x="16.0" y="74.0" width="482.0" height="147.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="94.7" font-size="14.0" fill="#1e3a8a">► 算 M_static:</text>
+  <text x="29.0" y="113.7" font-size="14.0" fill="#1e3a8a">fp32 Adam ............ 16 P        (纯 fp32 训练)</text>
+  <text x="29.0" y="132.7" font-size="14.0" fill="#1e3a8a">bf16 混合 + Adam ..... 16 P        (precision 不减静态!)</text>
+  <text x="29.0" y="151.7" font-size="14.0" fill="#1e3a8a">bf16 混合 + SGD-m .... 12 P</text>
+  <text x="29.0" y="170.7" font-size="14.0" fill="#1e3a8a">bf16 + 8bit Adam ..... 10 P        (block-wise int8 m, v)</text>
+  <text x="29.0" y="189.7" font-size="14.0" fill="#1e3a8a">LoRA 微调 ............ (2+2+4+4+4) P_train + 2 P_frozen</text>
+  <text x="29.0" y="208.7" font-size="14.0" fill="#1e3a8a"></text>
+  <rect x="16.0" y="227.0" width="490.0" height="109.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="247.7" font-size="14.0" fill="#1e3a8a">► 选激活策略:</text>
+  <text x="29.0" y="266.7" font-size="14.0" fill="#1e3a8a">无重计算     m_act = L s b h (34 + 5 a s / h)  (fp16 字节)</text>
+  <text x="29.0" y="285.7" font-size="14.0" fill="#1e3a8a">selective    m_act ≈ 34 L s b h         (只重算 attention)</text>
+  <text x="29.0" y="304.7" font-size="14.0" fill="#1e3a8a">full ckpt    m_act ≈ 2 L s b h  +  √L 个 block 的峰值</text>
+  <text x="29.0" y="323.7" font-size="14.0" fill="#1e3a8a"></text>
+  <rect x="16.0" y="342.0" width="586.0" height="52.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="362.7" font-size="14.0" fill="#1e3a8a">► b_max = floor((0.90 M_GPU - M_static - M_ctx) / (1.10 · m_act(b=1)))</text>
+  <text x="29.0" y="381.7" font-size="14.0" fill="#1e3a8a"></text>
+  <rect x="16.0" y="400.0" width="146.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="420.7" font-size="14.0" fill="#1e3a8a">► 若 b_max ≥ 1:</text>
+  <rect x="16.0" y="439.0" width="330.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="459.7" font-size="14.0" fill="#1e3a8a">A = ceil(B_glob / b_max)   →  梯度累积</text>
+  <rect x="16.0" y="478.0" width="394.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="498.7" font-size="14.0" fill="#1e3a8a">若 b_max·A 仍小于 B_glob, 或 A &gt; 64 致吞吐塌陷</text>
+  <rect x="16.0" y="517.0" width="354.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="537.7" font-size="14.0" fill="#1e3a8a">→  加 ZeRO-2/3 / FSDP 分片 或  激活重计算</text>
+  <rect x="16.0" y="556.0" width="138.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="576.7" font-size="14.0" fill="#1e3a8a">若 b_max == 0:</text>
+  <rect x="16.0" y="595.0" width="498.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="615.7" font-size="14.0" fill="#1e3a8a">→  必须减静态: 8-bit 优化器 / LoRA / FSDP 分片 / 换更小模型</text>
+</svg>

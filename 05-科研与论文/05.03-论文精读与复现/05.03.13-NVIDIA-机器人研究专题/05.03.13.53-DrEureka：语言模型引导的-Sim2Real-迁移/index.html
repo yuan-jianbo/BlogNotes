@@ -1,0 +1,1258 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="05.03.13.53 DrEureka：语言模型引导的 Sim2Real 迁移, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>05.03.13.53 DrEureka：语言模型引导的 Sim2Real 迁移 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">05.03.13.53 DrEureka：语言模型引导的 Sim2Real 迁移</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/">05 科研与论文</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">05.03 论文精读与复现</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                <span class="chip bg-color">科研</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                <span class="chip bg-color">论文</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">论文精读与复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">
+                                <span class="chip bg-color">大语言模型</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/">
+                                <span class="chip bg-color">NVIDIA 机器人研究专题</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Sim-to-Real/">
+                                <span class="chip bg-color">Sim-to-Real</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%A5%96%E5%8A%B1%E8%AE%BE%E8%AE%A1/">
+                                <span class="chip bg-color">奖励设计</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%9F%9F%E9%9A%8F%E6%9C%BA%E5%8C%96/">
+                                <span class="chip bg-color">域随机化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                05 科研与论文
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                05.03 论文精读与复现
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>05 科研与论文</strong> › <strong>05.03 论文精读与复现</strong> › <strong>NVIDIA 机器人研究专题</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>DrEureka（arXiv:2406.01967，UPenn + NVIDIA + UT Austin）要解决的问题是：<strong>sim-to-real 迁移里最耗人力的两件事——设计奖励函数、调域随机化（DR）配置——能不能交给大语言模型自动完成？</strong> 前作 Eureka 已用 LLM 自动写奖励，但它只在仿真里优化，产出的策略未必能迁到真机。</p>
+<p>DrEureka 的贡献是把 LLM 的作用从”写奖励”扩展到”设计整条 sim-to-real 管线”。它做三件事：<strong>(1) 带安全指令的奖励设计</strong>——让 LLM 在生成奖励时就考虑真机安全，避免事后加惩罚导致过度保守；<strong>(2) Reward-Aware Physics Prior（RAPP）</strong>——用初始策略在仿真里探测每个物理参数的可行范围，给 LLM 一个”物理合理”的边界；<strong>(3) LLM 零样本生成 DR 配置</strong>——在 RAPP 边界内让 LLM 选参数子集和范围。在 Unitree Go1 四足行走上，前向速度比人工设计 <strong>+34%</strong>、距离 <strong>+20%</strong>；在 LEAP 手立方体旋转上，旋转量提升近 <strong>300%</strong>；还实现了真机”踩球行走”（walking globe）。</p>
+<table>
+<thead>
+<tr>
+<th>拼图</th>
+<th>内容</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>带安全指令的奖励</td>
+<td>LLM 生成奖励时内置安全考量</td>
+<td>事后加安全项易过度保守</td>
+</tr>
+<tr>
+<td>RAPP 物理先验</td>
+<td>探测每个物理参数的可行上下界</td>
+<td>给 LLM 一个合理 DR 范围</td>
+</tr>
+<tr>
+<td>LLM 生成 DR 配置</td>
+<td>在 RAPP 边界内选子集与范围</td>
+<td>人工调 DR 耗时且靠经验</td>
+</tr>
+</tbody></table>
+<p>关键数字（均来自原文）：前向速度 Best <strong>1.83±0.07 m&#x2F;s</strong>（人工 1.32±0.44）、距离 <strong>5.00±0.00 m</strong>（人工 4.17±1.57）；立方体旋转 Best <strong>9.39±4.15 rad</strong>（人工 3.24±1.66）；采样 <strong>16 个 DR 配置</strong> 全部真机评测；DrEureka 全流程 <strong>3 小时</strong>（CEM 10 h &#x2F; BayRn 20 h）；两款机器人成本均 <strong>&lt;1 万美元</strong>。</p>
+<h2 id="原文"><a href="#原文" class="headerlink" title="原文"></a>原文</h2><ul>
+<li>标题：<em>DrEureka: Language Model Guided Sim-To-Real Transfer</em></li>
+<li>arXiv：2406.01967v1，2024-06-04，<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2406.01967">https://arxiv.org/abs/2406.01967</a></li>
+<li>作者：Yecheng Jason Ma、William Liang（共同贡献）… Yuke Zhu、Linxi “Jim” Fan（NVIDIA）、Osbert Bastani、Dinesh Jayaraman（UPenn &#x2F; NVIDIA &#x2F; UT Austin）</li>
+<li>项目主页：<a target="_blank" rel="noopener" href="https://eureka-research.github.io/dr-eureka">https://eureka-research.github.io/dr-eureka</a></li>
+<li>原文 PDF 放在本文件夹的 <code>references/</code> 子文件夹里：<code>DrEureka-Language-Model-Guided-Sim-To-Real-Transfer.pdf</code></li>
+</ul>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>sim-to-real 的成功，一半靠奖励函数、一半靠域随机化。奖励决定策略学什么，DR 决定策略对哪些物理差异鲁棒。但这两件事传统上都靠<strong>人类专家手工调</strong>：奖励要反复试，DR 的参数子集和范围更是经验活——范围太窄迁不过去，太宽策略会保守甚至学不出来。</p>
+<p>前作 <strong>Eureka</strong> 用 LLM（GPT-4）迭代生成奖励代码，在仿真里自动进化，效果很好。但 Eureka 只优化仿真回报，不考虑真机迁移——它产出的激进策略在真机上可能不安全或根本跑不动（论文里 Eureka 的 Go1 前向速度在真机上是 0）。DrEureka 的立意是：把”从任务描述到可部署真机策略”的整条链都让 LLM 参与，并专门引入<strong>物理先验</strong>让 LLM 的 DR 选择落在合理范围内。</p>
+<p>实验机器人是 Unitree Go1 四足（12 DoF，前向行走 2 m&#x2F;s、5 m 实验跑道）与 LEAP 手（16 DoF，20 s 内手内旋转立方体），两者都 &lt;1 万美元，仿真都在 NVIDIA Isaac Gym。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-形式化"><a href="#2-1-形式化" class="headerlink" title="2.1 形式化"></a>2.1 形式化</h4><p>仿真环境 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span></span>，任务描述 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0197em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">task</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。一个 sim-to-real 算法输出配置与奖励 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">φ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mclose">)</span></span></span></span></span>，训练出策略 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">φ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mclose">)</span></span></span></span></span>，在真实世界 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord text mtight" style="color:#cc0000;"><span class="mord mtight" style="color:#cc0000;">\*</span></span></span></span></span></span></span></span></span></span></span></span></span> 得到表现 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.4694em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.822em;"><span style="top:-2.822em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord text mtight" style="color:#cc0000;"><span class="mord mtight" style="color:#cc0000;">\*</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2306em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mclose">)</span></span></span></span></span>。目标是</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.7917em;vertical-align:-0.9417em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">φ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9417em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.4694em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.822em;"><span style="top:-2.822em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord text mtight" style="color:#cc0000;"><span class="mord mtight" style="color:#cc0000;">\*</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2306em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">φ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mclose">)</span><span class="mord"><span class="delimsizing size1">)</span></span></span></span></span></span></div>
+<p>LLM 把 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>（DR 配置）与 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span>（奖励）都作为代码字符串生成，再编译执行。</p>
+<h4 id="2-2-带安全指令的奖励与-RAPP"><a href="#2-2-带安全指令的奖励与-RAPP" class="headerlink" title="2.2 带安全指令的奖励与 RAPP"></a>2.2 带安全指令的奖励与 RAPP</h4><p>奖励生成时直接带入安全指令 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0197em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">safety</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">DrEureka</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">initial</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Eureka</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0197em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">task</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0197em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">safety</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<p>RAPP（Reward-Aware Physics Prior）对每个物理参数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 单独探测其可行范围：固定其余参数为默认，把 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 设为候选值 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span>，用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">initial</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 跑若干 rollout，若满足成功判据 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></span> 则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span> 可行；取所有可行值的最小与最大作为下界 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></span>、上界 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span>。然后 LLM 在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mclose">]</span></span></span></span></span> 内零样本生成 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 个 DR 配置。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>做法</th>
+<th>LLM 角色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>奖励设计</td>
+<td>Eureka + 安全指令迭代</td>
+<td>生成&#x2F;反思奖励代码</td>
+</tr>
+<tr>
+<td>物理先验</td>
+<td>RAPP 探测各参数上下界</td>
+<td>无（用初始策略探测）</td>
+</tr>
+<tr>
+<td>DR 生成</td>
+<td>在 RAPP 边界内选子集与范围</td>
+<td>零样本生成 DR 配置</td>
+</tr>
+</tbody></table>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">算法：DrEureka</span><br><span class="line">1. 奖励设计（Algorithm 1，Eureka 式迭代）：</span><br><span class="line">   - N 次迭代，每次采样 K 个奖励 R_1..R_K（带安全指令）</span><br><span class="line">   - 分别训策略、在仿真评估 s_k、用 reward reflection 提示更新</span><br><span class="line">   - 保留最佳 -&gt; R_DrEureka, π_initial</span><br><span class="line">2. RAPP 物理先验（Algorithm 2）：</span><br><span class="line">   for 每个物理参数 p in P:</span><br><span class="line">     for 候选值 r in R:</span><br><span class="line">       固定其余默认，set p=r，用 π_initial roll out</span><br><span class="line">       if 满足成功判据 F: 记 r 可行</span><br><span class="line">     l = min(可行), h = max(可行)   # 该参数的下/上界</span><br><span class="line">3. DR 配置生成：</span><br><span class="line">   - LLM 在 [l,h] 内零样本生成 m=16 个 DR 配置（选子集+范围）</span><br><span class="line">   - 分别训 π_final,i = A(M, T_i, R_DrEureka)</span><br><span class="line">   - 全部 16 个真机评测（训练中 DR 固定、不在线自适应）</span><br><span class="line">   - 报告 Best 与 Average</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面用 numpy 复现 RAPP 的核心：给定一个参数，用”初始策略成功率”探测其可行范围（成功判据），得到 LLM 后续采样 DR 的上下界，并在界内采样若干配置。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># 模拟：某物理参数 p（如摩擦）在不同取值下，初始策略的成功率</span></span><br><span class="line"><span class="comment"># 真实中由 roll out 得到；这里用一个钟形响应模拟&quot;中间可行、两端失败&quot;</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">success_rate</span>(<span class="params">p</span>):</span><br><span class="line">    <span class="keyword">return</span> np.exp(-((p - <span class="number">0.6</span>) ** <span class="number">2</span>) / (<span class="number">2</span> * <span class="number">0.25</span> ** <span class="number">2</span>))   <span class="comment"># 峰值在 0.6</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># RAPP：扫描候选值，成功率 &gt; 阈值者为可行，取 min/max 为上下界</span></span><br><span class="line">candidates = np.linspace(<span class="number">0.0</span>, <span class="number">1.5</span>, <span class="number">16</span>)</span><br><span class="line">thresh = <span class="number">0.5</span></span><br><span class="line">feasible = [p <span class="keyword">for</span> p <span class="keyword">in</span> candidates <span class="keyword">if</span> success_rate(p) &gt; thresh]</span><br><span class="line">l, h = <span class="built_in">min</span>(feasible), <span class="built_in">max</span>(feasible)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;候选值成功率（p -&gt; 成功率）:&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> candidates:</span><br><span class="line">    mark = <span class="string">&quot;OK&quot;</span> <span class="keyword">if</span> success_rate(p) &gt; thresh <span class="keyword">else</span> <span class="string">&quot;  &quot;</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;  p=<span class="subst">&#123;p:<span class="number">.2</span>f&#125;</span> -&gt; <span class="subst">&#123;success_rate(p):<span class="number">.3</span>f&#125;</span> <span class="subst">&#123;mark&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;\nRAPP 可行范围: [<span class="subst">&#123;l:<span class="number">.3</span>f&#125;</span>, <span class="subst">&#123;h:<span class="number">.3</span>f&#125;</span>]&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># LLM 在 RAPP 边界内生成 3 个 DR 配置（这里用确定性子区间模拟）</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n在 RAPP 边界内生成 3 个 DR 配置（lo, hi）:&quot;</span>)</span><br><span class="line">spans = [(<span class="number">0.0</span>, <span class="number">0.6</span>), (<span class="number">0.2</span>, <span class="number">0.8</span>), (<span class="number">0.3</span>, <span class="number">1.0</span>)]  <span class="comment"># 占可行区间的比例</span></span><br><span class="line"><span class="keyword">for</span> i, (a, b) <span class="keyword">in</span> <span class="built_in">enumerate</span>(spans):</span><br><span class="line">    lo = l + a * (h - l)</span><br><span class="line">    hi = l + b * (h - l)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;  config<span class="subst">&#123;i&#125;</span>: p ~ U(<span class="subst">&#123;lo:<span class="number">.3</span>f&#125;</span>, <span class="subst">&#123;hi:<span class="number">.3</span>f&#125;</span>)&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">候选值成功率（p -&gt; 成功率）:</span><br><span class="line">  p=0.00 -&gt; 0.056   </span><br><span class="line">  p=0.10 -&gt; 0.135   </span><br><span class="line">  p=0.20 -&gt; 0.278   </span><br><span class="line">  p=0.30 -&gt; 0.487   </span><br><span class="line">  p=0.40 -&gt; 0.726 OK</span><br><span class="line">  p=0.50 -&gt; 0.923 OK</span><br><span class="line">  p=0.60 -&gt; 1.000 OK</span><br><span class="line">  p=0.70 -&gt; 0.923 OK</span><br><span class="line">  p=0.80 -&gt; 0.726 OK</span><br><span class="line">  p=0.90 -&gt; 0.487   </span><br><span class="line">  p=1.00 -&gt; 0.278   </span><br><span class="line">  p=1.10 -&gt; 0.135   </span><br><span class="line">  p=1.20 -&gt; 0.056   </span><br><span class="line">  p=1.30 -&gt; 0.020   </span><br><span class="line">  p=1.40 -&gt; 0.006   </span><br><span class="line">  p=1.50 -&gt; 0.002   </span><br><span class="line"></span><br><span class="line">RAPP 可行范围: [0.400, 0.800]</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">在 RAPP 边界内生成 3 个 DR 配置（lo, hi）:</span><br><span class="line">  config0: p ~ U(0.400, 0.640)</span><br><span class="line">  config1: p ~ U(0.480, 0.720)</span><br><span class="line">  config2: p ~ U(0.520, 0.800)</span><br></pre></td></tr></table></figure>
+
+<p><strong>输出解读</strong>：RAPP 先用初始策略探出”哪些参数值还能成功”，把无约束的物理空间收窄到 [0.400, 0.800]；LLM 随后只在这个物理合理的区间里采样 DR 范围，既不会窄到迁不过去，也不会宽到把策略逼保守——这正是 DrEureka 比随机采样或盲目 DR 更稳的原因。</p>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>安全要写进奖励生成、别事后加</strong>：论文指出事后加安全惩罚会让策略过度保守；在生成时带安全指令更好。</li>
+<li><strong>RAPP 是 DR 质量的关键先验</strong>：消融里”无先验”或”无信息先验”时 16 个策略中 15 个抖动&#x2F;危险，被计为 0。</li>
+<li><strong>16 个配置全评、取最好也看平均</strong>：DrEureka 保留全部 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span></span></span></span></span> 个 DR 配置训练并真机评测，报告 Best 与 Average，而非只挑一个。</li>
+<li><strong>DR 训练中固定、不在线自适应</strong>：与 ADR 等在线课程不同，DrEureka 的 DR 配置训练全程不变。</li>
+<li><strong>LLM 会给出可解释的物理推理</strong>：如对恢复系数（restitution）取范围下半段，因为”任务不关注弹跳”。</li>
+<li><strong>效率优势明显</strong>：全流程 3 h，远低于 CEM（10 h）、BayRn（20 h）。</li>
+<li><strong>当前无视觉输入</strong>：策略靠本体感知 + 历史（GRU），立方体旋转甚至不观测方块位姿。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>DrEureka 把 LLM 从”写奖励”推进到”设计整条 sim-to-real 管线”：带安全指令生成奖励、用 RAPP 给出物理合理的 DR 边界、再让 LLM 在界内零样本生成 DR 配置。它在四足行走与灵巧手旋转上都超过人工设计，并实现了踩球行走这类高难度真机技能，且全流程仅 3 小时。遗留局限是无视觉输入、DR 参数静态、缺乏策略自动筛选机制。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="05-03-13-53-专属"><a href="#05-03-13-53-专属" class="headerlink" title="05.03.13.53 专属"></a>05.03.13.53 专属</h3><ul>
+<li>本文：Ma et al., “DrEureka: Language Model Guided Sim-To-Real Transfer”, arXiv:2406.01967。</li>
+<li>Ma et al., “Eureka: Human-Level Reward Design via Coding LLMs”, arXiv:2310.12931（前作）。</li>
+<li>Margolis et al., “Rapid Locomotion via Reinforcement Learning”（Go1 行走训练代码）。</li>
+<li>Shaw et al., “LEAP Hand”（低成本灵巧手，立方体旋转平台）。</li>
+<li>OpenAI et al., ADR &#x2F; Domain Randomization 相关工作（本文对照的 DR 方法）。</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="../05.03.13.01-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E5%85%A8%E6%99%AF%EF%BC%9A%E5%A4%9A%E6%8C%87%E6%89%8B%E3%80%81%E6%93%8D%E4%BD%9C%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/">05.03.13.01 NVIDIA 机器人研究全景：多指手、操作模型与具身智能</a></li>
+<li><a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.02-GR00T-N1%EF%BC%9A%E5%BC%80%E6%94%BE%E7%9A%84%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/" title="05.03.13.02 GR00T N1：开放的人形机器人基础模型">05.03.13.02 GR00T N1：开放的人形机器人基础模型</a></li>
+<li><a href="../05.03.13.49-%E5%9F%BA%E4%BA%8E%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%9C%9F%E6%9C%BA%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%9A%84%E8%A7%86%E8%A7%89%E4%BA%BA%E5%BD%A2%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C/">05.03.13.49 基于仿真到真机强化学习的视觉人形灵巧操作</a></li>
+<li><a href="../05.03.13.50-ASAP%EF%BC%9A%E5%AF%B9%E9%BD%90%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%9C%9F%E5%AE%9E%E7%89%A9%E7%90%86%E7%9A%84%E5%AD%A6%E4%B9%A0%E6%95%8F%E6%8D%B7%E4%BA%BA%E5%BD%A2%E5%85%A8%E8%BA%AB%E6%8A%80%E8%83%BD/">05.03.13.50 ASAP：对齐仿真与真实物理的学习敏捷人形全身技能</a></li>
+<li><a href="../05.03.13.52-RoboCasa%EF%BC%9A%E9%9D%A2%E5%90%91%E9%80%9A%E7%94%A8%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%A4%A7%E8%A7%84%E6%A8%A1%E6%97%A5%E5%B8%B8%E4%BB%BB%E5%8A%A1%E4%BB%BF%E7%9C%9F/">05.03.13.52 RoboCasa：面向通用机器人的大规模日常任务仿真</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.53-DrEureka%EF%BC%9A%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%BC%95%E5%AF%BC%E7%9A%84-Sim2Real-%E8%BF%81%E7%A7%BB/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.53-DrEureka%EF%BC%9A%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%BC%95%E5%AF%BC%E7%9A%84-Sim2Real-%E8%BF%81%E7%A7%BB/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                    <span class="chip bg-color">科研</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                    <span class="chip bg-color">论文</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">论文精读与复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">
+                                    <span class="chip bg-color">大语言模型</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/">
+                                    <span class="chip bg-color">NVIDIA 机器人研究专题</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Sim-to-Real/">
+                                    <span class="chip bg-color">Sim-to-Real</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%A5%96%E5%8A%B1%E8%AE%BE%E8%AE%A1/">
+                                    <span class="chip bg-color">奖励设计</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%9F%9F%E9%9A%8F%E6%9C%BA%E5%8C%96/">
+                                    <span class="chip bg-color">域随机化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.07-VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/05.03.07.01-Physical-Intelligence-%E7%B3%BB%E5%88%97%E5%B7%A5%E4%BD%9C%E8%A7%A3%E8%AF%BB/14-PolaRiS%EF%BC%9A2DGS%E9%87%8D%E5%BB%BA%E5%8A%A0%E4%BB%BF%E7%9C%9F%E5%8D%8F%E5%90%8C%E8%AF%84%E6%B5%8B/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/18.jpg" class="responsive-img" alt="PI-14 PolaRiS：2D 高斯泼溅重建加仿真协同微调，可扩展地评测真实机器人策略">
+                        
+                        <span class="card-title">PI-14 PolaRiS：2D 高斯泼溅重建加仿真协同微调，可扩展地评测真实机器人策略</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">VLA与长序列任务学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Physical-Intelligence/">
+                        <span class="chip bg-color">Physical Intelligence</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%AF%84%E6%B5%8B/">
+                        <span class="chip bg-color">机器人评测</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%9C%9F%E5%AE%9E%E5%88%B0%E4%BB%BF%E7%9C%9F/">
+                        <span class="chip bg-color">真实到仿真</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E9%AB%98%E6%96%AF%E6%B3%BC%E6%BA%85/">
+                        <span class="chip bg-color">高斯泼溅</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%88%86%E5%B8%83%E5%A4%96%E6%B3%9B%E5%8C%96/">
+                        <span class="chip bg-color">分布外泛化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.07-VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/05.03.07.01-Physical-Intelligence-%E7%B3%BB%E5%88%97%E5%B7%A5%E4%BD%9C%E8%A7%A3%E8%AF%BB/08-ECoT-Lite%EF%BC%9A%E6%8E%A8%E7%90%86%E9%A2%84%E8%AE%AD%E7%BB%83%E5%8A%A0drop-out%E6%8F%90%E9%80%9F%E7%BA%A63%E5%80%8D/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/9.jpg" class="responsive-img" alt="PI-08 ECoT-Lite：系统检验具身推理为何有效，推理预训练加 drop-out 提速约 3 倍">
+                        
+                        <span class="card-title">PI-08 ECoT-Lite：系统检验具身推理为何有效，推理预训练加 drop-out 提速约 3 倍</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/VLA/">
+                        <span class="chip bg-color">VLA</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%85%B7%E8%BA%AB%E6%8E%A8%E7%90%86/">
+                        <span class="chip bg-color">具身推理</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%80%9D%E7%BB%B4%E9%93%BE/">
+                        <span class="chip bg-color">思维链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">VLA与长序列任务学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Physical-Intelligence/">
+                        <span class="chip bg-color">Physical Intelligence</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%AD%E7%BB%83%E7%AD%96%E7%95%A5/">
+                        <span class="chip bg-color">训练策略</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

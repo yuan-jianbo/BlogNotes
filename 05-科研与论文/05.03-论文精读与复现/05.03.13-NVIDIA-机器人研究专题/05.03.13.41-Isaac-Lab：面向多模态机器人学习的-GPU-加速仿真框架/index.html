@@ -1,0 +1,1343 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="05.03.13.41 Isaac Lab：面向多模态机器人学习的 GPU 加速仿真框架, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>05.03.13.41 Isaac Lab：面向多模态机器人学习的 GPU 加速仿真框架 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">05.03.13.41 Isaac Lab：面向多模态机器人学习的 GPU 加速仿真框架</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/">05 科研与论文</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">05.03 论文精读与复现</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                <span class="chip bg-color">科研</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                <span class="chip bg-color">论文</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">论文精读与复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/">
+                                <span class="chip bg-color">NVIDIA 机器人研究专题</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Isaac-Lab/">
+                                <span class="chip bg-color">Isaac Lab</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/GPU-%E4%BB%BF%E7%9C%9F/">
+                                <span class="chip bg-color">GPU 仿真</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%89%A9%E7%90%86%E5%BC%95%E6%93%8E/">
+                                <span class="chip bg-color">物理引擎</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Newton/">
+                                <span class="chip bg-color">Newton</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                05 科研与论文
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                05.03 论文精读与复现
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>05 科研与论文</strong> › <strong>05.03 论文精读与复现</strong> › <strong>NVIDIA 机器人研究专题</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Isaac Lab（NVIDIA，arXiv:2511.04831）是 Isaac Gym 的”自然继承者”，把 GPU 原生并行物理的范式推进到<strong>多模态机器人学习</strong>时代：在 Isaac Sim（OpenUSD + PhysX）之上提供 GPU 并行物理、照片级 RTX 渲染、可组合的环境 &#x2F; 管理器架构（manager-based 与 direct 两种工作流）、执行器模型、多频传感器（TiledCamera、Warp RayCaster、视触觉、IMU）、遥操作与数据采集管线、域随机化，以及 RL &#x2F; IL 算法库与 MIMIC 数据生成。论文用一组吞吐基准支撑其设计主张——状态类任务 8 GPU + 16384 环境时 DextrAH 教师 &gt;900,000 FPS、Franka 开柜 &gt;160 万 FPS 且近线性扩展；感知类任务中 tiled rendering 与 Warp 光追把相机仿真从”48 台即 OOM”扩到数千环境；direct 工作流平均只比 manager-based 快 3.53%。文末给出与 Newton 物理引擎的集成路线（Warp 之上、MuJoCo Warp 为主后端、可微）。</p>
+<table>
+<thead>
+<tr>
+<th>拼图</th>
+<th>内容</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPU 并行物理</td>
+<td>PhysX 在 Isaac Sim 上仿真数千环境（FEM 软体、PBD 液体、SDF 接触、闭环运动链）</td>
+<td>大规模 RL 所需的状态采样吞吐</td>
+</tr>
+<tr>
+<td>统一资产格式</td>
+<td>OpenUSD 承载几何、物理、材质、传感器与渲染属性</td>
+<td>CAD &#x2F; URDF &#x2F; MJCF &#x2F; SDF 资产割裂</td>
+</tr>
+<tr>
+<td>两种工作流</td>
+<td>manager-based（Observation &#x2F; Action &#x2F; Reward &#x2F; Termination &#x2F; Command &#x2F; Curriculum &#x2F; Event &#x2F; Recording 管理器）与 direct（纯 Python 循环）</td>
+<td>模块复用的结构化 vs 极致低开销</td>
+</tr>
+<tr>
+<td>传感器仿真</td>
+<td>TiledCamera（RTX 批量渲染）、Warp RayCaster（LiDAR &#x2F; 高度扫描）、视触觉、IMU</td>
+<td>感知类学习对相机吞吐与内存的瓶颈</td>
+</tr>
+<tr>
+<td>域随机化 + 数据</td>
+<td>物理与渲染随机化、ADR、遥操作（键盘 &#x2F; spacemouse &#x2F; XR）、Isaac Lab Mimic 演示生成</td>
+<td>sim2real 的覆盖与示范数据稀缺</td>
+</tr>
+<tr>
+<td>算法与生态</td>
+<td>SKRL &#x2F; RSL-RL &#x2F; RL-Games &#x2F; SB3 &#x2F; Ray、RoboMimic、LeRobot 格式、DexPBT、SKRL PBT、多智能体 PettingZoo</td>
+<td>把社区最佳实践收进同一平台</td>
+</tr>
+</tbody></table>
+<p>关键数字（来自原文）：</p>
+<ul>
+<li>8 GPU（RTX Pro 6000）+ 16384 环境：DextrAH 教师任务 <strong>&gt;900,000 FPS</strong>，Franka cabinet <strong>&gt;1.6M FPS</strong>，分布式扩展”几乎完全线性”。</li>
+<li>感知类：DextrAH 光追版本中 RayCasterCamera 小分辨率更优，大分辨率 TiledCamera 更优；USD-Camera 并行 &gt;48 相机时 OOM。</li>
+<li>direct 工作流在单张 RTX Pro 6000 上平均快 <strong>3.53%</strong>，大环境数或渲染主导时可忽略。</li>
+<li>评测平台涵盖 L40（48 GB）、RTX Pro 6000（96 GB）、GeForce 5090（32 GB）三类 GPU 与 2–8 GPU 分布式。</li>
+</ul>
+<h2 id="原文"><a href="#原文" class="headerlink" title="原文"></a>原文</h2><ul>
+<li>arXiv：2511.04831v1，2025-11-06，<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2511.04831">https://arxiv.org/abs/2511.04831</a></li>
+<li>标题：Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning</li>
+<li>作者：NVIDIA（技术报告，贡献者列表见附录 A）</li>
+<li>机构：NVIDIA</li>
+<li>代码：<a target="_blank" rel="noopener" href="https://github.com/isaac-sim/IsaacLab">https://github.com/isaac-sim/IsaacLab</a></li>
+<li>原文 PDF 放在本文件夹的 <code>references/</code> 子文件夹里：<code>Isaac-Lab-A-GPU-Accelerated-Simulation-Framework-for-Multi-Modal-Robot-Learning.pdf</code></li>
+</ul>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>GPU 并行仿真（Isaac Gym 一脉）让万级环境的 RL 成为可能，但机器人学习正从”只看本体状态”走向<strong>多模态</strong>：视觉、深度、LiDAR、触觉、音频、多频控制都要进观测。这带来新的瓶颈——渲染比物理贵一到两个数量级；相机接口的内存与吞吐随环境数爆炸；传感器频率、执行器延迟、域随机化没有统一抽象；资产格式（USD &#x2F; URDF &#x2F; MJCF &#x2F; SDF）各自为政，连”闭环运动链”（如并联手指、人形脚）都难表达。</p>
+<p>Isaac Lab 的定位是把 Isaac Sim 的仿真能力（USD、PhysX、RTX）与 RL &#x2F; IL 的工程实践合到一处：一个可组合的环境框架 + 一套传感器与执行器 + 一条从数据采集、域随机化、演示生成到策略训练的管线。论文强调四点贡献：模块化可扩展框架、先进传感器仿真、无缝遥操作与数据采集、以及覆盖 RL &#x2F; IL &#x2F; sim2real 的环境套件。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><p><strong>吞吐指标</strong>。环境学习吞吐把仿真与学习时间都计入：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">FPS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">env</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2519em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">simulation time</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">learning time</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">#</span><span class="mspace"> </span><span class="mord text"><span class="mord">environment steps</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>传感器吞吐只看渲染：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">FPS</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sensor</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">simulation time</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">#</span><span class="mspace"> </span><span class="mord text"><span class="mord">rendering steps</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p><strong>扩展性</strong>。原文以”几乎完美线性”描述多 GPU 扩展；用 Amdahl 律刻画串行占比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span>（来自物理的 CPU 瓶颈、主循环等），<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 卡加速比与并行效率分别为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p><strong>多频控制</strong>（Algorithm 2）：策略步之间的 decimation 子步循环——处理动作（裁剪 &#x2F; 仿射）→ 每个子步施加动作到仿真缓冲（经执行器模型）→ 前仿真事件 → 推进仿真（不渲染）→ 到达渲染间隔才渲染 → 更新场景缓冲 → 后仿真事件（终止 &#x2F; 奖励 &#x2F; reset &#x2F; 课程 &#x2F; 观测更新）。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+<th>代价 &#x2F; 收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>manager-based 工作流</td>
+<td>观测、动作、奖励、终止、指令、课程、事件、记录各由独立管理器配置</td>
+<td>结构清晰、可复用组合；每步有管理器派发开销</td>
+</tr>
+<tr>
+<td>direct 工作流</td>
+<td>用户直接写环境步函数（Python）</td>
+<td>单卡平均快 3.53%，大环境数 &#x2F; 渲染主导时差距可忽略</td>
+</tr>
+<tr>
+<td>TiledCamera</td>
+<td>单次 RTX 调用批量渲染多个环境 &#x2F; 多相机</td>
+<td>内存低，可扩到数千环境；高分辨率更快</td>
+</tr>
+<tr>
+<td>RayCasterCamera（Warp）</td>
+<td>光线投射生成深度 &#x2F; 高度扫描 &#x2F; LiDAR</td>
+<td>小分辨率更快、内存略小；吞吐受 ray density、mesh 数、env 数影响</td>
+</tr>
+<tr>
+<td>USD-Camera</td>
+<td>逐相机标准 RTX 渲染</td>
+<td>保真度最高，&gt;48 相机即 OOM</td>
+</tr>
+</tbody></table>
+<h3 id="3-方法与算法"><a href="#3-方法与算法" class="headerlink" title="3. 方法与算法"></a>3. 方法与算法</h3><p><strong>环境步函数（原文 Algorithm 2 的复述）</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">procedure Step(action):</span><br><span class="line">  1  action &lt;- Process(action)        # 裁剪、仿射变换等</span><br><span class="line">  2  for k in 1..decimation:</span><br><span class="line">  3      Apply processed action to sim buffers via actuator model</span><br><span class="line">  4      Apply pre-simulation events</span><br><span class="line">  5      Advance simulation (no rendering)</span><br><span class="line">  6      if render interval reached and is_rendering: Render</span><br><span class="line">  7      Update scene buffers</span><br><span class="line">  8  Update episode counters</span><br><span class="line">  9  Compute terminations and timeouts</span><br><span class="line"> 10  Compute rewards</span><br><span class="line"> 11  reset_env_ids &lt;- environments to reset</span><br><span class="line"> 12  if reset_env_ids not empty:</span><br><span class="line"> 13      Update curriculum; apply reset events; reset counters &amp; buffers; update kinematic state</span><br><span class="line"> 14  Update commands and observations; return obs, rewards, terminations, timeouts, extras</span><br></pre></td></tr></table></figure>
+
+<p><strong>随机化规则（Algorithm 1 的约束）</strong>：USD 阶段的资产属性（mesh 属性、质量、可视化比例、碰撞体类型等）只能在仿真开始前随机化；多数物理参数可运行时随机化，但 PhysX 的设计限制使参数修改走 CPU API，只有状态可 GPU 直接访问。</p>
+<p><strong>传感与执行器</strong>：TiledCamera、RayCaster（LiDAR &#x2F; 高度扫描）、视触觉传感器（两阶段：compliant contact 建模 + 渲染视触觉 RGB &#x2F; 接触力场）、IMU；控制器包括 Differential IK（雅可比伪逆 &#x2F; 自适应 SVD &#x2F; 阻尼）、Pink QP-IK、关节阻抗、Operational Space Controller、cuRobo 运动规划；遥操作支持键盘、spacemouse、Apple Vision Pro + NVIDIA CloudXR &#x2F; GeForce NOW 的 XR。</p>
+<p><strong>学习与数据管线</strong>：RL 库 SKRL、RSL-RL、RL-Games、Stable-Baselines3、Ray；种群训练 DexPBT（8 workers × 1–2 GPU，OVX L40 上约 16 h 复现 DexPBT 的 6D reposing）；域随机化 + ADR；IL 兼容 RoboMimic HDF5 schema 与 LeRobot 格式；Isaac Lab Mimic 可从 1 条演示生成大量合成演示（loco-manipulation 用解耦 WBC 生成、pick-place 用分段 + 导航交替、SkillGen 用 GPU 运动规划生成 collision-aware 演示）；视觉 RL 支持 teacher-student 蒸馏（DextrAH-RGB 立体编码器：ResNet-18 去最后两层、每图 128 tokens、2 层 transformer cross-attention）与端到端 perception-in-the-loop（涌现主动感知）。</p>
+<h3 id="4-实验设计与结果解读"><a href="#4-实验设计与结果解读" class="headerlink" title="4. 实验设计与结果解读"></a>4. 实验设计与结果解读</h3><p><strong>评测平台</strong>：L40（48 GB；2× EPYC 7763 64 核）、RTX Pro 6000（96 GB；2× EPYC 9554 64 核）、GeForce 5090（32 GB；1× AMD 9800X3D 8 核，单核性能是 L40 服务器的两倍以上）；分布式测试在 RTX Pro 6000 上做 2–8 GPU。</p>
+<p><strong>状态类任务</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>配置</th>
+<th>吞吐</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DextrAH 教师（无序感知抓举）</td>
+<td>8 GPU × 16384 环境</td>
+<td><strong>&gt;900,000 FPS</strong></td>
+<td>分布式近线性扩展</td>
+</tr>
+<tr>
+<td>Franka cabinet（开抽屉）</td>
+<td>8 GPU × 16384 环境</td>
+<td><strong>&gt;1.6M FPS</strong></td>
+<td>同上</td>
+</tr>
+<tr>
+<td>GeForce 5090 工作站 vs 2 GPU RTX Pro 6000</td>
+<td>单卡 vs 双卡</td>
+<td>Franka 任务接近；DextrAH 只快约 25%</td>
+<td>受 CPU 单核瓶颈影响</td>
+</tr>
+</tbody></table>
+<p><strong>感知类任务</strong>：G1 与 Digit 的地形行走用 Warp RayCasterCamera 高度扫描（1.6 × 1.2 m，分辨率 0.1 m）；Digit 含闭环运动链，需要更高 solver iteration。DextrAH 视觉版比较 Tiled-Camera 与 RayCasterCamera（64×64）：单 GPU 下 RayCaster 更优；多 GPU、大环境数时 Tiled-Camera 最终超越。提及”大分辨率下 TiledCamera 更优、低分辨率下 RayCasterCamera 更优”。</p>
+<p><strong>传感器吞吐</strong>：USD-Camera 保真最高但 &gt;48 相机并行 OOM（RGB 与 depth 均是）；Tiled RGB 与 depth 吞吐相同；RayCaster 内存略小；Warp RayCaster 随资产数增加次线性下降、分辨率提高的影响随环境数增大更明显、mesh 复杂度 20k–200k 面对吞吐影响小；吞吐主要受 GPU、mesh 数、ray density、并行环境数影响——<strong>调 ray density 比简化 mesh 更有效</strong>。</p>
+<p><strong>工作流对比</strong>：ANYmal 崎岖地形 + 高度扫描 + actuator network 任务上，direct 平均快 3.53%（单张 RTX Pro 6000）；大环境数与渲染主导时差距可忽略，因此 manager-based 的结构化不必以吞吐为代价。</p>
+<p><strong>应用案例（§6）</strong>：locomotion（RAI Spot 开源管线、ES sim2real、5.2 m&#x2F;s 接近默认限速 3 倍；ANYmal、UMV）；全身控制（HOVER 重实现、DeepMimic 风格的 AnyMal + 手臂洗碗机、Boston Dynamics Atlas）；导航；工业操作；灵巧操作；医疗；通用基础模型（GR00T N1 &#x2F; N1.5、FLARE、sim-and-real 协同训练、在线 RL 后训练、residual RL、学习奖励）。</p>
+<h3 id="5-最小可运行实现"><a href="#5-最小可运行实现" class="headerlink" title="5. 最小可运行实现"></a>5. 最小可运行实现</h3><p>用原文的吞吐数字做一次”Amdahl 外推”：以 8 GPU 实测加速 7.5×（示意输入，原文只说 near-linear）拟合串行占比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span>，推算不同 GPU 数的加速与效率；再算 8 GPU &#x2F; 16384 环境下的每卡、每环境吞吐与 10 亿步墙钟时间；最后量化 manager-based 相对 direct 的 3.53% 开销。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Isaac Lab toy: Amdahl fit to the reported near-linear GPU scaling plus</span></span><br><span class="line"><span class="string">derived throughput numbers (FPS, per-GPU, per-env, wall-clock).&quot;&quot;&quot;</span></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">amdahl</span>(<span class="params">n: <span class="built_in">int</span>, f: <span class="built_in">float</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="keyword">return</span> <span class="number">1.0</span> / (f + (<span class="number">1.0</span> - f) / n)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">fit_serial_fraction</span>(<span class="params">speedup: <span class="built_in">float</span>, n: <span class="built_in">int</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="keyword">return</span> (n / speedup - <span class="number">1.0</span>) / (n - <span class="number">1.0</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    s8 = <span class="number">7.5</span>                                  <span class="comment"># illustrative 8-GPU speedup</span></span><br><span class="line">    f = fit_serial_fraction(s8, <span class="number">8</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;serial fraction f = <span class="subst">&#123;f:<span class="number">.4</span>f&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> n <span class="keyword">in</span> [<span class="number">1</span>, <span class="number">2</span>, <span class="number">4</span>, <span class="number">8</span>, <span class="number">16</span>, <span class="number">32</span>]:</span><br><span class="line">        s = amdahl(n, f)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;n=<span class="subst">&#123;n:2d&#125;</span>  speedup=<span class="subst">&#123;s:<span class="number">5.2</span>f&#125;</span>x  efficiency=<span class="subst">&#123;<span class="number">100</span> * s / n:<span class="number">5.1</span>f&#125;</span>%&quot;</span>)</span><br><span class="line"></span><br><span class="line">    gpus, envs, total = <span class="number">8</span>, <span class="number">16384</span>, <span class="number">1_000_000_000</span></span><br><span class="line">    <span class="keyword">for</span> name, fps <span class="keyword">in</span> [(<span class="string">&quot;DextrAH&quot;</span>, <span class="number">900_000</span>), (<span class="string">&quot;Franka cabinet&quot;</span>, <span class="number">1_600_000</span>)]:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name:15s&#125;</span> per-GPU=<span class="subst">&#123;fps / gpus:<span class="number">8.0</span>f&#125;</span> FPS  per-env=<span class="subst">&#123;fps / envs:<span class="number">5.1</span>f&#125;</span> &quot;</span></span><br><span class="line">              <span class="string">f&quot;steps/s  wall(1e9 steps)=<span class="subst">&#123;total / fps:<span class="number">6.0</span>f&#125;</span> s&quot;</span>)</span><br><span class="line"></span><br><span class="line">    overhead = <span class="number">0.0353</span>                          <span class="comment"># direct vs manager-based, single GPU</span></span><br><span class="line">    factor = <span class="number">1.0</span> / (<span class="number">1.0</span> - overhead) - <span class="number">1.0</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;manager-based extra = <span class="subst">&#123;<span class="number">100</span> * factor:<span class="number">.2</span>f&#125;</span>%  -&gt;&quot;</span>,</span><br><span class="line">          [<span class="built_in">round</span>(total / fps * factor) <span class="keyword">for</span> fps <span class="keyword">in</span> (<span class="number">900_000</span>, <span class="number">1_600_000</span>)], <span class="string">&quot;s on 1e9 steps&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">serial fraction f = 0.0095</span><br><span class="line">n= 1  speedup= 1.00x  efficiency=100.0%</span><br><span class="line">n= 2  speedup= 1.98x  efficiency= 99.1%</span><br><span class="line">n= 4  speedup= 3.89x  efficiency= 97.2%</span><br><span class="line">n= 8  speedup= 7.50x  efficiency= 93.8%</span><br><span class="line">n=16  speedup=14.00x  efficiency= 87.5%</span><br><span class="line">n=32  speedup=24.71x  efficiency= 77.2%</span><br><span class="line">DextrAH         per-GPU=  112500 FPS  per-env= 54.9 steps/s  wall(1e9 steps)=  1111 s</span><br><span class="line">Franka cabinet  per-GPU=  200000 FPS  per-env= 97.7 steps/s  wall(1e9 steps)=   625 s</span><br><span class="line">manager-based extra = 3.66%  -&gt; [41, 23] s on 1e9 steps</span><br></pre></td></tr></table></figure>
+
+<p>输出解读：只要串行占比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">1%</span></span></span></span></span>，8 GPU 就能拿到 7.5×、到 32 GPU 仍有 77% 并行效率——对应原文”almost perfectly linear”；16384 个环境里每个环境每秒只推进约 55–98 个控制步，说明并行规模才是吞吐的来源；manager-based 相比 direct 的 3.53% 开销折算成 10 亿步只多 23–41 s，远小于一个有感知任务的渲染成本，所以结构化的管理器工作流是合理默认。</p>
+<h3 id="6-实践要点与常见坑"><a href="#6-实践要点与常见坑" class="headerlink" title="6. 实践要点与常见坑"></a>6. 实践要点与常见坑</h3><ul>
+<li><strong>相机选型看分辨率与规模</strong>：USD-Camera 保真最高但 &gt;48 相机 OOM；低分辨率用 RayCasterCamera，高分辨率 &#x2F; 大规模用 TiledCamera；Tiled 的 RGB 与 depth 吞吐相同。</li>
+<li><strong>光追传感器调 ray density 比简化 mesh 更划算</strong>：mesh 复杂度 20k–200k 面影响小，ray density、mesh 数与环境数才是主因。</li>
+<li><strong>别忘了 CPU 单核</strong>：PhysX 部分路径与主训练循环受单核性能制约——GeForce 5090（9800X3D）在 Franka 任务上接近 2 卡 RTX Pro 6000 服务器，但在 DextrAH 上只快约 25%；headless 基准都用 GPU + 强单核。</li>
+<li><strong>随机化时机</strong>：mesh 属性、质量、可视比例、碰撞体类型只能在仿真开始前随机化；其它物理参数可运行时随机化，但参数修改走 CPU API，不能指望 GPU 上零成本改。</li>
+<li><strong>直接工作流不会显著更快</strong>：单卡平均 3.53%，大环境数或感知主导时为零——优先用 manager-based 换取复用与可维护性。</li>
+<li><strong>闭环运动链要更多 solver 迭代</strong>：Digit 的并联脚链比普通关节树需要更高迭代数，吞吐会掉。</li>
+<li><strong>遥操作与数据管线</strong>：XR 走 Apple Vision Pro + CloudXR &#x2F; GeForce NOW；Isaac Lab Mimic 能用 1 条演示生成大量合成演示（SkillGen 用 GPU 运动规划保证无碰撞）；IL 数据兼容 RoboMimic HDF5 与 LeRobot。</li>
+<li><strong>多智能体</strong>：PettingZoo Parallel API 风格，支持对抗 &#x2F; 协作 &#x2F; 混合任务。</li>
+</ul>
+<h3 id="7-局限与开放问题"><a href="#7-局限与开放问题" class="headerlink" title="7. 局限与开放问题"></a>7. 局限与开放问题</h3><ul>
+<li><strong>CPU 瓶颈</strong>：原文明确指出 PhysX 物理与训练循环的部分路径是 CPU 瓶颈，导致 GPU 跨代 &#x2F; 多卡扩展的收益在部分任务上被压缩；消除它被列作 Isaac Lab 与 Newton 后续版本的目标。</li>
+<li><strong>渲染内存</strong>：TiledCamera 内存占用仍待降低，USD-Camera 无法大规模并行；相机吞吐在”高保真 × 大规模”之间尚未兼得。</li>
+<li><strong>Newton 尚在路上</strong>：Newton 是 NVIDIA 与 Google DeepMind、Disney Research 联合开源的、基于 NVIDIA Warp 的可微物理引擎（MuJoCo Warp 为主要后端，Model &#x2F; State &#x2F; Solver 分离，Apache 2.0 &#x2F; BSD 许可，经 omni.newton 集成），但论文时点仍是”即将集成”，多物理（MuJoCo 刚体 + VBD 布料 + MPM 地形）与可微梯度训练的实测尚未给出。</li>
+<li><strong>标准化评测仍缺</strong>：原文把”统一的策略评测与基准平台”列为下一步，目前环境套件多而评测协议不统一。</li>
+</ul>
+<h3 id="8-小结"><a href="#8-小结" class="headerlink" title="8. 小结"></a>8. 小结</h3><p>Isaac Lab 把 GPU 并行物理、RTX 渲染、多频传感、域随机化与 RL &#x2F; IL 工具链收进一个基于 OpenUSD 的可组合框架：状态类任务在 8 GPU &#x2F; 16384 环境下达到 90 万–160 万 FPS 且近线性扩展，感知类任务用 TiledCamera 与 Warp RayCaster 把相机仿真规模从数十台扩到数千环境。manager-based 与 direct 两种工作流只差 3.53%，让结构化的管理器成为合理默认；而 CPU 瓶颈、渲染内存与即将到来的可微 Newton 引擎，是它通向”大规模多模态 + 梯度学习”的下一步。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="05-03-13-41-专属"><a href="#05-03-13-41-专属" class="headerlink" title="05.03.13.41 专属"></a>05.03.13.41 专属</h3><ul>
+<li>NVIDIA, “Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning,” arXiv:2511.04831, 2025. 代码：<a target="_blank" rel="noopener" href="https://github.com/isaac-sim/IsaacLab">https://github.com/isaac-sim/IsaacLab</a></li>
+<li>NVIDIA et al., “Isaac Gym: High Performance GPU-Based Physics Simulation for Robot Learning,” arXiv:2108.10470, 2021.（前身）</li>
+<li>NVIDIA et al., “Omniverse Isaac Sim,” 2024；”PhysX,” 2024.</li>
+<li>T. He et al., “HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots,” arXiv:2410.21229, 2024；A. Petrenko et al., “DexPBT: Scaling up Dexterous Manipulation for Hand-Arm Systems with Population Based Training,” 2023.</li>
+<li>T. Lum et al., “DextrAH: Using Human Teleoperation to Train Dexterous Manipulation Policies,” 2024；R. Singh et al., “DextrAH-RGB,” 2024.</li>
+<li>R. Luo et al., “Emergent Active Perception and Dexterity of Simulated Humanoids from Visual Reinforcement Learning,” 2025.</li>
+<li>NVIDIA, Google DeepMind, Disney Research, “Newton: An Open-Source GPU-Accelerated Physics Engine,” 2025；K. He et al., “ResNet,” CVPR, 2016.</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="../05.03.13.01-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E5%85%A8%E6%99%AF%EF%BC%9A%E5%A4%9A%E6%8C%87%E6%89%8B%E3%80%81%E6%93%8D%E4%BD%9C%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/">05.03.13.01 NVIDIA 机器人研究全景：多指手、操作模型与具身智能</a></li>
+<li><a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.02-GR00T-N1%EF%BC%9A%E5%BC%80%E6%94%BE%E7%9A%84%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/" title="05.03.13.02 GR00T N1：开放的人形机器人基础模型">05.03.13.02 GR00T N1：开放的人形机器人基础模型</a></li>
+<li><a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.39-%E6%89%93%E5%BC%80%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%83%8F%E7%B4%A0%E5%88%B0%E5%8A%A8%E4%BD%9C%E7%AD%96%E7%95%A5%E8%BF%81%E7%A7%BB%E7%9A%84-Sim2Real-%E4%B9%8B%E9%97%A8/" title="05.03.13.39 打开人形机器人像素到动作策略迁移的 Sim2Real 之门">05.03.13.39 打开人形机器人像素到动作策略迁移的 Sim2Real 之门</a></li>
+<li><a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.40-VIRAL%EF%BC%9A%E5%A4%A7%E8%A7%84%E6%A8%A1%E8%A7%86%E8%A7%89-Sim2Real-%E7%9A%84%E4%BA%BA%E5%BD%A2-Loco-Manipulation/" title="05.03.13.40 VIRAL：大规模视觉 Sim2Real 的人形 Loco-Manipulation">05.03.13.40 VIRAL：大规模视觉 Sim2Real 的人形 Loco-Manipulation</a></li>
+<li><a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.50-ASAP%EF%BC%9A%E5%AF%B9%E9%BD%90%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%9C%9F%E5%AE%9E%E7%89%A9%E7%90%86%E7%9A%84%E5%AD%A6%E4%B9%A0%E6%95%8F%E6%8D%B7%E4%BA%BA%E5%BD%A2%E5%85%A8%E8%BA%AB%E6%8A%80%E8%83%BD/" title="05.03.13.50 ASAP：对齐仿真与真实物理的学习敏捷人形全身技能">05.03.13.50 ASAP：对齐仿真与真实物理的学习敏捷人形全身技能</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.41-Isaac-Lab%EF%BC%9A%E9%9D%A2%E5%90%91%E5%A4%9A%E6%A8%A1%E6%80%81%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E4%B9%A0%E7%9A%84-GPU-%E5%8A%A0%E9%80%9F%E4%BB%BF%E7%9C%9F%E6%A1%86%E6%9E%B6/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.41-Isaac-Lab%EF%BC%9A%E9%9D%A2%E5%90%91%E5%A4%9A%E6%A8%A1%E6%80%81%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E4%B9%A0%E7%9A%84-GPU-%E5%8A%A0%E9%80%9F%E4%BB%BF%E7%9C%9F%E6%A1%86%E6%9E%B6/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                    <span class="chip bg-color">科研</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                    <span class="chip bg-color">论文</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">论文精读与复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/">
+                                    <span class="chip bg-color">NVIDIA 机器人研究专题</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Isaac-Lab/">
+                                    <span class="chip bg-color">Isaac Lab</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/GPU-%E4%BB%BF%E7%9C%9F/">
+                                    <span class="chip bg-color">GPU 仿真</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E7%89%A9%E7%90%86%E5%BC%95%E6%93%8E/">
+                                    <span class="chip bg-color">物理引擎</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Newton/">
+                                    <span class="chip bg-color">Newton</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.07-VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/05.03.07.01-Physical-Intelligence-%E7%B3%BB%E5%88%97%E5%B7%A5%E4%BD%9C%E8%A7%A3%E8%AF%BB/09-%E7%9F%A5%E8%AF%86%E9%9A%94%E7%A6%BB%EF%BC%9A%E6%A2%AF%E5%BA%A6%E9%9A%94%E7%A6%BB%E4%BF%9D%E6%8A%A4VLM%E4%B8%BB%E5%B9%B2/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/9.jpg" class="responsive-img" alt="PI-09 Knowledge Insulation：stop-gradient 隔离动作专家梯度，保护 VLM 主干并加速训练">
+                        
+                        <span class="card-title">PI-09 Knowledge Insulation：stop-gradient 隔离动作专家梯度，保护 VLM 主干并加速训练</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%B5%81%E5%8C%B9%E9%85%8D/">
+                        <span class="chip bg-color">流匹配</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">VLA与长序列任务学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Physical-Intelligence/">
+                        <span class="chip bg-color">Physical Intelligence</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%9F%A5%E8%AF%86%E9%9A%94%E7%A6%BB/">
+                        <span class="chip bg-color">知识隔离</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%8D%8F%E5%90%8C%E8%AE%AD%E7%BB%83/">
+                        <span class="chip bg-color">协同训练</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Knowledge-Insulation/">
+                        <span class="chip bg-color">Knowledge Insulation</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/stop-gradient/">
+                        <span class="chip bg-color">stop gradient</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.07-VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/05.03.07.01-Physical-Intelligence-%E7%B3%BB%E5%88%97%E5%B7%A5%E4%BD%9C%E8%A7%A3%E8%AF%BB/05-HiRobot%EF%BC%9A%E9%AB%98%E5%B1%82%E6%8B%86%E6%8C%87%E4%BB%A4%E4%BD%8E%E5%B1%82%CF%800%E6%89%A7%E8%A1%8C/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/10.jpg" class="responsive-img" alt="PI-05 Hi Robot：高层 VLM 拆解开放指令、低层 π0 执行的分层 VLA 与语音回应">
+                        
+                        <span class="card-title">PI-05 Hi Robot：高层 VLM 拆解开放指令、低层 π0 执行的分层 VLA 与语音回应</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">VLA与长序列任务学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Physical-Intelligence/">
+                        <span class="chip bg-color">Physical Intelligence</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Hi-Robot/">
+                        <span class="chip bg-color">Hi Robot</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%88%86%E5%B1%82VLA/">
+                        <span class="chip bg-color">分层VLA</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/VLM%E9%AB%98%E5%B1%82/">
+                        <span class="chip bg-color">VLM高层</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%8C%87%E4%BB%A4%E9%81%B5%E5%BE%AA/">
+                        <span class="chip bg-color">指令遵循</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%90%88%E6%88%90%E4%BA%A4%E4%BA%92%E6%95%B0%E6%8D%AE/">
+                        <span class="chip bg-color">合成交互数据</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

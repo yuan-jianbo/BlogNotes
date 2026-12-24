@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 280" width="890" height="280" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="890" height="280" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="858.0" height="111.0" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="29.0" y="37.7" font-size="14.0" fill="#1e3a8a">Stage I  Joint VAE (训练后冻结编码器与解码器)</text>
+  <text x="29.0" y="56.7" font-size="14.0" fill="#1e3a8a">x ──► Motion Encoder Em ──► z (N×512), g ~ N(μg, σg)   [per-frame + global token]</text>
+  <text x="29.0" y="75.7" font-size="14.0" fill="#1e3a8a">c ──► Condition Encoder Ec ──► z_c (N×512)              [分别处理 MANO / 2D / 3D]</text>
+  <text x="29.0" y="94.7" font-size="14.0" fill="#1e3a8a">解码器 D 自回归（段长 8 帧）：x̂_{i:i+n} = D(a_i, z_{i:i+n}, g),  anchor a_{i+n} = Linear(x̂_{i+n-1})</text>
+  <text x="29.0" y="113.7" font-size="14.0" fill="#1e3a8a">x̂^c = D(z_c)  （辅助重建）</text>
+  <line x1="445.0" y1="130.0" x2="445.0" y2="150.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="445.0,152.0 441.4,146.0 448.6,146.0" fill="#1d4ed8"/>
+  <rect x="28.0" y="153.0" width="834.0" height="111.0" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="41.0" y="174.7" font-size="14.0" fill="#134e4a">Stage II  Latent Diffusion</text>
+  <text x="41.0" y="193.7" font-size="14.0" fill="#134e4a">噪声 z_T ──► [16 层 Transformer 去噪器 G, adaLN(t)]</text>
+  <text x="41.0" y="212.7" font-size="14.0" fill="#134e4a">每步：cond = Concat(z_t, z_c^(2D), z_c^(3D)) ⊕ tokens(手感知器(c_vision)) ⊕ 文本/无条件</text>
+  <text x="41.0" y="231.7" font-size="14.0" fill="#134e4a">──► ẑ_0 ──► 更新 z_{t-1}</text>
+  <text x="41.0" y="250.7" font-size="14.0" fill="#134e4a">最终 z_0 ──► 冻结解码器 D ──► 4D 手部运动 x̂</text>
+</svg>

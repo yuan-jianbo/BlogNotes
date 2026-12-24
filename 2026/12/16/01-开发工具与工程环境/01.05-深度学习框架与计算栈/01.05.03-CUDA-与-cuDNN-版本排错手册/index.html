@@ -1,0 +1,1479 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.05.03 CUDA 与 cuDNN 版本排错手册, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.05.03 CUDA 与 cuDNN 版本排错手册 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.05.03 CUDA 与 cuDNN 版本排错手册</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/">01.05 深度学习框架与计算栈</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/">
+                                <span class="chip bg-color">深度学习框架与计算栈</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/CUDA/">
+                                <span class="chip bg-color">CUDA</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/cuDNN/">
+                                <span class="chip bg-color">cuDNN</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%8E%92%E9%94%99/">
+                                <span class="chip bg-color">排错</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/" class="post-category">
+                                01.05 深度学习框架与计算栈
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.05 深度学习框架与计算栈</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>“CUDA 版本不匹配”是一个被说滥了的说法，真正会出错的不是”CUDA 版本”这一个数，而是<strong>五个彼此独立的版本号</strong>：NVIDIA 驱动、驱动能承载的最高 CUDA runtime、<code>nvcc</code> 的 toolkit、PyTorch 轮子<strong>自带</strong>的 CUDA runtime（<code>torch.version.cuda</code>）、以及 cuDNN &#x2F; cuBLAS &#x2F; NCCL 这些动态库。<strong>核心洞见：<code>pip install torch</code> 的轮子把 CUDA runtime 和 cuDNN 都打进了 wheel（<code>nvidia-cuda-runtime-cu12</code> 等），它只依赖驱动；系统里的 CUDA toolkit 只在编译扩展（<code>nvcc</code>）时才用到——两者不要求相等，只要求”runtime ≤ 驱动上限”与”扩展 ABI 与 runtime 同主版本”。</strong> 排错因此可还原为三元约束判定：给定 (驱动 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>, 轮子 CUDA <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span>, cuDNN <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span>)，是否 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span> 且 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 支持 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span>。本文给出兼容表、按报错文本索引的决策树、错误归类对照，并用 99 行 numpy 代码枚举 147 个 (torch, cuDNN, 驱动) 组合：仅 51% 兼容；按驱动分布选 torch 2.3+cu121 &#x2F; 2.5+cu124 &#x2F; 2.7+cu126 &#x2F; 2.8+cu128 的”一次装对”概率分别为 0.70 &#x2F; 0.50 &#x2F; 0.30 &#x2F; 0.15。</p>
+<table>
+<thead>
+<tr>
+<th>报错文本（片段）</th>
+<th>属于哪一层</th>
+<th>第一动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CUDA driver version is insufficient for CUDA runtime version</code></td>
+<td>驱动 &lt; 轮子 runtime</td>
+<td>升级驱动，或换低的 cuXX 轮子</td>
+</tr>
+<tr>
+<td><code>libcudart.so.12: cannot open shared object file</code></td>
+<td>动态库搜索路径 &#x2F; 只装了 toolkit</td>
+<td><code>ldconfig -p</code>、装 <code>nvidia-cuda-runtime</code> 或修 <code>LD_LIBRARY_PATH</code></td>
+</tr>
+<tr>
+<td><code>undefined symbol: ...cudnn...</code> &#x2F; <code>cudnn version mismatch</code></td>
+<td>cuDNN 主版本混用</td>
+<td><code>pip list | grep nvidia-cudnn</code>，只留一份</td>
+</tr>
+<tr>
+<td><code>CUDA error: no kernel image is available ...</code></td>
+<td>架构（<code>sm_XX</code>）不在编译列表</td>
+<td>换轮子或设 <code>TORCH_CUDA_ARCH_LIST</code> 重编</td>
+</tr>
+<tr>
+<td><code>CUDA error: out of memory</code></td>
+<td>不是版本问题</td>
+<td>见 01.05.04</td>
+</tr>
+<tr>
+<td><code>NCCL error ... unhandled system error</code></td>
+<td>多卡互联 &#x2F; 网卡 &#x2F; 权限</td>
+<td><code>NCCL_DEBUG=INFO</code>、<code>NCCL_SOCKET_IFNAME</code></td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人 &#x2F; 具身智能项目的 CUDA 栈比一般深度学习项目更”长”：训练用 PyTorch，MuJoCo &#x2F; Isaac Sim &#x2F; Isaac Lab 带自己编译的 CUDA kernel，TensorRT 部署（01.05.05），还有自己用 <code>nvcc</code> 编译的扩展（01.04.04 的 pybind11 + <code>torch.utils.cpp_extension</code>）。一台开发机上同时存在 apt 的 <code>cuda-toolkit-12-1</code>、conda 的 <code>cudatoolkit</code>、pip 的 <code>nvidia-*-cu12</code>、某个 Isaac Sim 镜像里的 CUDA 12.4——这就是”在我机器上能跑”的温床。典型症状：</p>
+<ul>
+<li><strong>三行命令三个数</strong>：<code>nvidia-smi</code> 显示 CUDA 12.4，<code>nvcc --version</code> 是 11.8，<code>torch.version.cuda</code> 是 12.1。三者各司其职：<code>nvidia-smi</code> 右上角的 “CUDA Version” 是<strong>驱动能支持的最高 runtime</strong>，不是已安装的；<code>nvcc</code> 是 toolkit；<code>torch.version.cuda</code> 是轮子自带的 runtime——PyTorch 只关心第一个和第三个。</li>
+<li><strong>conda 装了 <code>pytorch-cuda=12.1</code> 又 <code>pip install torch</code>（默认 cu124）</strong>：两个 torch 在 <code>sys.path</code> 里谁先被找到谁说算——这是 01.03.01 的环境问题，但症状相同。</li>
+<li><strong>无 GPU 的 CI &#x2F; Docker 构建阶段</strong>：<code>import torch</code> 正常，<code>.cuda()</code> 才报 <code>Torch not compiled with CUDA enabled</code>。</li>
+<li><strong>驱动过旧</strong>：节点驱动 525（最高 CUDA 12.0），<code>pip install torch==2.5.1</code> 默认 cu124 轮子，第一次 <code>torch.randn(1, device=&quot;cuda&quot;)</code> 报 <code>CUDA driver version is insufficient for CUDA runtime version</code>。</li>
+<li><strong>cuDNN 混用</strong>：系统 <code>/usr/lib/x86_64-linux-gnu/libcudnn.so.8</code>（apt 的）与 pip 的 <code>nvidia-cudnn-cu12</code> 9.x 同时存在，哪份在前用哪份；PyTorch 2.x 官方轮子面向 cuDNN 9 编译，先加载到 8 就报 <code>undefined symbol: cudnnBackendCreateDescriptor</code> 一类错误。</li>
+<li><strong>架构不匹配</strong>：<code>sm_89</code>（RTX 4090 &#x2F; L40S）或 <code>sm_90</code>（H100）跑了只为 <code>sm_80</code>&#x2F;<code>sm_86</code> 编译的旧轮子：<code>CUDA error: no kernel image is available for execution on the device</code>。</li>
+<li><strong>WSL2</strong>：宿主机 Windows 驱动要够新，WSL 内<strong>不要再装驱动</strong>；<code>nvidia-smi</code> 正常但 <code>nvcc</code> 没有，要另装 toolkit。</li>
+</ul>
+<p>本文路线：第 2 节定义五个版本号与三条兼容约束并整理官方兼容表；第 3 节给出决策树、库冲突判定与 12 个高频报错的修法；第 4 节用 numpy 枚举组合；第 5 节 12 条工程实践。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-五个版本号，各管一段"><a href="#2-1-五个版本号，各管一段" class="headerlink" title="2.1 五个版本号，各管一段"></a>2.1 五个版本号，各管一段</h4><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>查看命令</th>
+<th>是什么</th>
+<th>由谁保证兼容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>驱动版本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span></td>
+<td><code>nvidia-smi</code> 左上 <code>Driver Version: 550.54.14</code></td>
+<td>内核模块 + 用户态库（libcuda.so）</td>
+<td>NVIDIA 驱动分支（R550 等）</td>
+</tr>
+<tr>
+<td>驱动支持的 CUDA 上限 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span></td>
+<td><code>nvidia-smi</code> 右上 <code>CUDA Version: 12.4</code></td>
+<td>驱动能运行的最高 <strong>runtime</strong> 版本</td>
+<td>驱动表（表 2.2）</td>
+</tr>
+<tr>
+<td>工具链 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span></td>
+<td><code>nvcc --version</code>、<code>/usr/local/cuda/version.json</code></td>
+<td>编译器 + 头文件 + 静态&#x2F;动态库</td>
+<td>只影响编译期（扩展、<code>cpp_extension</code>）</td>
+</tr>
+<tr>
+<td>轮子 runtime <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td><code>python -c &quot;import torch; print(torch.version.cuda)&quot;</code></td>
+<td>PyTorch wheel 自带的 <code>libcudart</code> 等</td>
+<td>决定运行时；必须 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>cuDNN <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span></td>
+<td><code>torch.backends.cudnn.version()</code> → <code>90100</code> 即 9.1.0</td>
+<td>卷积&#x2F;RNN 等原语库</td>
+<td>主版本必须与该轮子的编译目标一致（PyTorch 2.x 官方轮子 &#x3D; cuDNN 9）</td>
+</tr>
+</tbody></table>
+<p>另外两个只有编译扩展时才出现：<code>CUDA_HOME</code>（<code>nvcc</code> 的位置，<code>torch.utils.cpp_extension</code> 用它）与 <code>TORCH_CUDA_ARCH_LIST</code>（编译目标 <code>sm_XX</code> 列表）。<strong>判定规则可写成两条不等式 + 一条相等</strong>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.68em;vertical-align:-0.59em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.09em;"><span style="top:-3.68em;"><span class="pstrut" style="height:3.68em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span></span><span style="top:-3.09em;"><span class="pstrut" style="height:3.68em;"></span><span class="katex-stretchy fbox" style="height:1.68em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.59em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.09em;"><span style="top:-3.68em;"><span class="pstrut" style="height:3.68em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord">major</span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord">major</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span></span><span style="top:-3.09em;"><span class="pstrut" style="height:3.68em;"></span><span class="katex-stretchy fbox" style="height:1.68em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.59em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.09em;"><span style="top:-3.68em;"><span class="pstrut" style="height:3.68em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord">major</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord">expected</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span></span><span style="top:-3.09em;"><span class="pstrut" style="height:3.68em;"></span><span class="katex-stretchy fbox" style="height:1.68em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.59em;"><span></span></span></span></span></span></span></span></span></span></div>
+<p>第一条是运行时能启动的前提；第二条是扩展的 ABI 兼容（CUDA 11 与 12 的 C++ ABI 不兼容——这是 <code>cpp_extension</code> 报 <code>undefined symbol</code> 最常见的原因）；第三条是 cuDNN 9 与 8 的 API 不兼容（9 是”nvidia-only”的 pip 包 <code>nvidia-cudnn-cu12</code>，8 常由 apt &#x2F; conda 的 <code>libcudnn8</code> 提供）。</p>
+<h4 id="2-2-驱动—CUDA-兼容表（Linux，截至-2026-年的公开数据整理）"><a href="#2-2-驱动—CUDA-兼容表（Linux，截至-2026-年的公开数据整理）" class="headerlink" title="2.2 驱动—CUDA 兼容表（Linux，截至 2026 年的公开数据整理）"></a>2.2 驱动—CUDA 兼容表（Linux，截至 2026 年的公开数据整理）</h4><p>依据 NVIDIA 官方 <em>CUDA Toolkit Release Notes</em> 的 “Table 1 &#x2F; Table 2”。表中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是该 CUDA 版本**官方搭配（回归测试基准）**的最低驱动，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span> 本文取”驱动 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 时能运行的最高 CUDA runtime”这一保守口径。需要知道：CUDA 12 系另有一条 <strong>minor version compatibility</strong> 承诺——驱动 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">525.60.13</span></span></span></span></span> 可运行任意 12.x runtime（无需装新 toolkit）；引擎&#x2F;运维最稳妥的做法仍是按保守表配驱动，因为各算子库（cuBLAS、cuDNN、NCCL）对老驱动的兼容只在官方测试过的组合上保证。</p>
+<table>
+<thead>
+<tr>
+<th>CUDA runtime</th>
+<th><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（Linux）</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11.8</td>
+<td>≥ 520.61.05</td>
+<td>11.x 的最后分支</td>
+</tr>
+<tr>
+<td>12.0</td>
+<td>≥ 525.60.13</td>
+<td>12.x 的起点，525 是后续 12.x 的公共下界</td>
+</tr>
+<tr>
+<td>12.1</td>
+<td>≥ 530.30.02</td>
+<td></td>
+</tr>
+<tr>
+<td>12.2</td>
+<td>≥ 535.54.03</td>
+<td></td>
+</tr>
+<tr>
+<td>12.3</td>
+<td>≥ 545.23.06</td>
+<td></td>
+</tr>
+<tr>
+<td>12.4</td>
+<td>≥ 550.54.14</td>
+<td>PyTorch 2.5 &#x2F; 2.6 默认轮子</td>
+</tr>
+<tr>
+<td>12.5</td>
+<td>≥ 555.42.02</td>
+<td></td>
+</tr>
+<tr>
+<td>12.6</td>
+<td>≥ 560.28.03</td>
+<td>PyTorch 2.7 默认轮子（另有 cu128 变体）</td>
+</tr>
+<tr>
+<td>12.8</td>
+<td>≥ 570.26</td>
+<td>PyTorch 2.8 默认轮子</td>
+</tr>
+<tr>
+<td>12.9</td>
+<td>≥ 575.51.03</td>
+<td></td>
+</tr>
+<tr>
+<td>13.0</td>
+<td>≥ 580.65.06</td>
+<td>新主版本，12.x 驱动不向前兼容</td>
+</tr>
+</tbody></table>
+<p>（Windows 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 略不同，以官方 release notes 为准；本文模型用上表数值。）两点注意：其一，<code>nvidia-smi</code> 的 “CUDA Version” 就是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span>，随驱动只增不减——升级驱动后不装新 toolkit 也能跑新 runtime；其二，<strong>CUDA 13 是新的主版本</strong>，驱动 580 以下不能运行 13.x runtime，12.x 的兼容承诺不跨主版本。</p>
+<h4 id="2-3-PyTorch-轮子默认绑定的-CUDA"><a href="#2-3-PyTorch-轮子默认绑定的-CUDA" class="headerlink" title="2.3 PyTorch 轮子默认绑定的 CUDA"></a>2.3 PyTorch 轮子默认绑定的 CUDA</h4><p>PyTorch 的官方 Docker Hub &#x2F; PyPI 默认轮子随发布而变化。按官方 release notes 与安装页的公开记录整理：</p>
+<table>
+<thead>
+<tr>
+<th>torch</th>
+<th>默认&#x2F;常见 cuXX</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2.3.x</td>
+<td>cu121</td>
+<td>另有 cu118</td>
+</tr>
+<tr>
+<td>2.4.x</td>
+<td>cu121</td>
+<td>另有 cu118 &#x2F; cu124</td>
+</tr>
+<tr>
+<td>2.5.x</td>
+<td>cu124</td>
+<td>另有 cu118 &#x2F; cu121</td>
+</tr>
+<tr>
+<td>2.6.x</td>
+<td>cu124</td>
+<td>另有 cu118 &#x2F; cu126</td>
+</tr>
+<tr>
+<td>2.7.x</td>
+<td>cu126</td>
+<td>另有 cu128、cu118</td>
+</tr>
+<tr>
+<td>2.8.x</td>
+<td>cu128</td>
+<td>另有 cu126、cu129 &#x2F; ROCm</td>
+</tr>
+<tr>
+<td>2.9.x</td>
+<td>cu128</td>
+<td>另有 cu130</td>
+</tr>
+</tbody></table>
+<p>安装时必须显式指定 index：<code>pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124</code>；conda 是 <code>conda install pytorch torchvision pytorch-cuda=12.4 -c pytorch -c nvidia</code>。<strong>不要把不指 index 的 <code>pip install torch</code> 当”通用安装”</strong>：它取 PyPI 上的默认 cuXX，而你机器上的驱动可能是 525。</p>
+<p>从表 2.2 与 2.3 可直接读出”这台机器能装的最新默认 torch”：若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">550</span></span></span></span></span>（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12.4</span></span></span></span></span>），2.3–2.6 的默认轮子都能跑，2.7 的 cu126 超了（12.6 &gt; 12.4），只能用 2.6 或更低；若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">570</span></span></span></span></span>（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12.8</span></span></span></span></span>），2.8 默认轮子可直接跑。</p>
+<h4 id="2-4-cuDNN-的兼容关系"><a href="#2-4-cuDNN-的兼容关系" class="headerlink" title="2.4 cuDNN 的兼容关系"></a>2.4 cuDNN 的兼容关系</h4><ul>
+<li><strong>cuDNN 8.9.x</strong>：支持 CUDA 11.8 与 12.x（8.9.7 是 8.x 收官版；apt 包 <code>libcudnn8</code>）。</li>
+<li><strong>cuDNN 9.x</strong>（9.1 &#x2F; 9.4 &#x2F; 9.5 … 为小版本）：只面向 CUDA 12.x；pip 包 <code>nvidia-cudnn-cu12</code> 随 PyTorch 轮子自动装上，版本见 <code>torch.backends.cudnn.version()</code> 的 5 位整数（<code>90100</code> &#x3D; 9.1.0）。9.x 小版本之间 ABI 兼容（同主版本可互换）。</li>
+<li><strong>PyTorch 2.x 官方 cu12x 轮子</strong>编译目标为 cuDNN 9；若先被找到的是 cuDNN 8 就报符号错误。诊断：<code>python -c &quot;import torch; print(torch.backends.cudnn.version())&quot;</code>；<code>ldconfig -p | grep cudnn</code>。</li>
+</ul>
+<h4 id="2-5-架构（sm-XX）与-PTX"><a href="#2-5-架构（sm-XX）与-PTX" class="headerlink" title="2.5 架构（sm_XX）与 PTX"></a>2.5 架构（<code>sm_XX</code>）与 PTX</h4><p>每个 CUDA kernel 必须为某个<strong>计算能力</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">sm</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 编译成 SASS（<code>gpu_arch</code>），或者编译成 PTX（中间表示）由驱动在加载时 JIT。轮子的构建目标集合 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span> 由 <code>torch.cuda.get_arch_list()</code> 列出。运行时设备 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">dev</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 可用当且仅当</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">dev</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord cjk_fallback">或</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord">∃</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">PTX</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">dev</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">（</span><span class="mord">PTX JIT</span><span class="mord cjk_fallback">）</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>常见计算能力：<code>sm_75</code>（T4、RTX 20 系）、<code>sm_80</code>（A100）、<code>sm_86</code>（RTX 30 系、A40）、<code>sm_87</code>（Jetson AGX Orin）、<code>sm_89</code>（RTX 40 系、L40S）、<code>sm_90</code>（H100）、<code>sm_100</code>&#x2F;<code>sm_120</code>（Blackwell &#x2F; RTX 50 系，CUDA 12.8+ 才进轮子）。判据：<code>torch.cuda.get_device_capability()</code> 返回 <code>(8, 9)</code> 即 <code>sm_89</code>。Jetson（ARM）只有 JetPack 的轮子可用，PyPI 的 x86 轮子完全不适用——这是 Isaac Lab 在 Orin 上部署最常见的坑。</p>
+<h4 id="2-6-动态库搜索：谁被-dlopen-到了"><a href="#2-6-动态库搜索：谁被-dlopen-到了" class="headerlink" title="2.6 动态库搜索：谁被 dlopen 到了"></a>2.6 动态库搜索：谁被 <code>dlopen</code> 到了</h4><p>Linux 上运行时按 <code>DT_RPATH</code> → <code>LD_LIBRARY_PATH</code> → <code>/etc/ld.so.cache</code>（<code>ldconfig</code>）→ <code>/lib</code>、<code>/usr/lib</code> 的顺序找 <code>libcudart.so.12</code>、<code>libcudnn.so.9</code>。<code>import torch</code> 时 <code>torch/__init__.py</code> 会<strong>自动</strong>把 <code>torch/lib</code> 与 <code>nvidia/*/lib</code> 前置到 <code>LD_LIBRARY_PATH</code>，所以 pip 轮子自带的那份通常赢；会输的三种情况：(1) 先 import 了别的库（Isaac Sim 的 <code>omni.isaac</code>、<code>tensorrt</code>）提前 <code>dlopen</code> 了系统里另一份；(2) conda 的 <code>lib/</code> 里有 <code>cudatoolkit</code> 的 <code>libcudart</code> 且 <code>LD_LIBRARY_PATH</code> 含 <code>$CONDA_PREFIX/lib</code>；(3) <code>LD_PRELOAD</code> 手动指了某一份（部分集群的 MPI 启动脚本）。</p>
+<p>判据：<code>python -c &quot;import torch; print(torch.__file__); print(torch.version.cuda, torch.backends.cudnn.version())&quot;</code>，以及 <code>ldd</code> 看 <code>torch/lib/libtorch_cuda.so</code> 链到哪份 <code>libcudart</code>&#x2F;<code>libcudnn</code>。<strong>“导入成功但运行时出错”的根因几乎都在这一步</strong>：import 时只校验了部分符号，第一个卷积 &#x2F; 第一个 cuBLAS GEMM 才会真正 <code>dlopen</code> 到错的库。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-“谁的问题”的判定：三层约束与判定顺序"><a href="#3-1-“谁的问题”的判定：三层约束与判定顺序" class="headerlink" title="3.1 “谁的问题”的判定：三层约束与判定顺序"></a>3.1 “谁的问题”的判定：三层约束与判定顺序</h4><p>把 2.1 的三条约束按<strong>失败代价从低到高</strong>排序，就得到排错顺序：</p>
+<p><img src="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.03-CUDA-%E4%B8%8E-cuDNN-%E7%89%88%E6%9C%AC%E6%8E%92%E9%94%99%E6%89%8B%E5%86%8C/image/01.05.03-fig1.svg" alt="3.1 &quot;谁的问题&quot;的判定：三层约束与判定顺序"></p>
+<p><strong>图示解读</strong>：这张判定图把 CUDA 环境排错拆成“先问谁的问题、再按三行版本号分流”。第 0 步只看 <code>nvidia-smi</code> 有没有输出：没有输出就是驱动&#x2F;内核模块层面的问题（<code>Failed to initialize NVML</code> 对应驱动未装、版本不匹配或容器没挂 <code>--gpus</code>；Windows 要区分 WDDM 与 TCC，WSL2 要用宿主机驱动且不在 WSL 内装驱动）。有输出才进入第 1 步，读三个数：<code>nvidia-smi</code> 的 CUDA Version 是驱动支持的上限 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，<code>torch.version.cuda</code> 是轮子编译用的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，<code>cudnn.version()</code> 是 cuDNN 主版本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span>。之后每条分支对应一种典型症状：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 为 None 说明装的是 CPU wheel；<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 说明驱动太旧；<code>import</code> 失败且缺 <code>libcudart.so.XX</code> 是搜索路径问题；首次卷积才报 <code>undefined symbol cudnn*</code> 是 cuDNN 主版本冲突；<code>no kernel image is available</code> 是架构不在 <code>TORCH_CUDA_ARCH_LIST</code>；<code>illegal memory access</code> &#x2F; <code>device-side assert</code> 属于代码越界而不是版本问题；多卡 <code>NCCL ... unhandled system error</code> 则查 <code>NCCL_DEBUG=INFO</code>、网卡绑定、<code>--ipc=host</code> 与防火墙&#x2F;IB。要点是<strong>先看最便宜、信息最唯一的判据，再逐层往下</strong>。</p>
+<p><strong>为什么先查 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.786em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span> 再查动态库？</strong> 因为前者只需两条命令且失败信息唯一；后者要理解 <code>import</code> 时机的 <code>dlopen</code> 顺序。且多数情况是前者。</p>
+<h4 id="3-2-动态库冲突的判定：ldconfig-与-torch-lib-的对照"><a href="#3-2-动态库冲突的判定：ldconfig-与-torch-lib-的对照" class="headerlink" title="3.2 动态库冲突的判定：ldconfig 与 torch/lib 的对照"></a>3.2 动态库冲突的判定：<code>ldconfig</code> 与 <code>torch/lib</code> 的对照</h4><p>这一步有确定的算法：</p>
+<ol>
+<li><code>ldconfig -p | grep -E &#39;cudnn|cudart|cublas|nccl&#39;</code> 列出系统缓存的每一份；</li>
+<li>列出 pip 轮子自带的一份：<code>ls $(python -c &quot;import nvidia.cudnn, os; print(os.path.dirname(nvidia.cudnn.__file__))&quot;)/lib</code>（或 <code>torch/lib</code>）；</li>
+<li>比较两边的版本：若 <code>torch.backends.cudnn.version()</code> 得到的值等于系统那份（8.9.x）而非 wheel 那份（9.x），说明系统那份被先加载——在 <code>import torch</code> 前三行打印 <code>LD_LIBRARY_PATH</code> 确认；修法是”从源头删掉重复的那一份”优先于”调顺序”：不要 <code>apt install libcudnn8</code> 与 pip 的 <code>nvidia-cudnn-cu12</code> 共存（除非明确给 <code>nvcc</code>&#x2F;TensorRT 用，那就把 TensorRT 单独放进隔离的 conda env 或容器）；</li>
+<li>若 <code>import torch</code> 后设 <code>torch.backends.cudnn.enabled = False</code> 错误消失，基本可确认是 cuDNN 层（只是隔离，不是修复）。</li>
+</ol>
+<p>要看”到底 dlopen 的是哪一个”，用 <code>strace -f -e openat python -c &quot;import torch; torch.zeros(1, device=&#39;cuda&#39;)&quot; 2&gt;&amp;1 | grep -E &#39;cudnn|cudart&#39;</code> 看打开的绝对路径。</p>
+<h4 id="3-3-架构不匹配的判定"><a href="#3-3-架构不匹配的判定" class="headerlink" title="3.3 架构不匹配的判定"></a>3.3 架构不匹配的判定</h4><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7184em;vertical-align:-0.024em;"></span><span class="mord text"><span class="mord">ok</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">dev_cap</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">arch_list</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∨</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.637em;vertical-align:-0.9691em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3479em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mrel mtight">∈</span><span class="mord text mtight"><span class="mord mtight">arch_list</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9691em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">PTX</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">dev_cap</span></span><span class="mord">.</span></span></span></span></span></div>
+<ul>
+<li>查：<code>python -c &quot;import torch; print(torch.cuda.get_device_capability(), torch.cuda.get_arch_list())&quot;</code>；</li>
+<li>手编扩展时 <code>TORCH_CUDA_ARCH_LIST=&quot;8.0;8.6;8.9;9.0+PTX&quot;</code>（<code>+PTX</code> 表示同时嵌入 PTX，之后的架构可 JIT）；</li>
+<li>何时要重编：<code>torch.utils.cpp_extension.load(...)</code> 在 <code>TORCH_CUDA_ARCH_LIST</code> 未设时只编给当前可见设备（<code>get_device_capability()</code>），在 A100 上编的扩展拿到 H100 上跑就 <code>no kernel image</code>——编译机与运行机不同时必须设 <code>TORCH_CUDA_ARCH_LIST</code>。</li>
+</ul>
+<h4 id="3-4-12-个高频报错与修法对照"><a href="#3-4-12-个高频报错与修法对照" class="headerlink" title="3.4 12 个高频报错与修法对照"></a>3.4 12 个高频报错与修法对照</h4><table>
+<thead>
+<tr>
+<th>报错（精确片段或近义）</th>
+<th>根因</th>
+<th>修复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CUDA driver version is insufficient for CUDA runtime version</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span></td>
+<td>升级驱动（运维配好的集群优先），或改装匹配的 cuXX wheel，如 <code>torch==2.5.1+cu121</code></td>
+</tr>
+<tr>
+<td><code>torch.cuda.is_available() == False</code> 但 <code>nvidia-smi</code> 正常</td>
+<td>CPU wheel &#x2F; <code>CUDA_VISIBLE_DEVICES=&quot;&quot;</code> &#x2F; 容器未 <code>--gpus all</code></td>
+<td>打印 <code>torch.version.cuda</code>；检查环境变量；<code>docker run --gpus all</code></td>
+</tr>
+<tr>
+<td><code>Found no NVIDIA driver on your system</code></td>
+<td>同上 + 容器 &#x2F; 无驱动</td>
+<td><code>nvidia-smi</code>、<code>ls /dev/nvidia*</code>；容器要 <code>--runtime=nvidia</code>（旧）或 <code>--gpus all</code>（新）</td>
+</tr>
+<tr>
+<td><code>Torch not compiled with CUDA enabled</code></td>
+<td>CPU wheel</td>
+<td>重装 CUDA wheel</td>
+</tr>
+<tr>
+<td><code>libcudart.so.12: cannot open shared object file</code></td>
+<td>搜索路径缺 <code>nvidia-cuda-runtime-cu12/lib</code> 或系统 toolkit 不在 <code>ldconfig</code></td>
+<td>装 pip 包 &#x2F; <code>export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH</code></td>
+</tr>
+<tr>
+<td><code>undefined symbol: cudnnBackendCreateDescriptor</code> 等</td>
+<td>cuDNN 8 与 9 混用（先加载 8）</td>
+<td><code>python -c &quot;import torch;print(torch.backends.cudnn.version())&quot;</code>；删掉系统 <code>libcudnn8</code> 或隔离环境</td>
+</tr>
+<tr>
+<td><code>cuDNN version mismatch: ... loaded 8.x, expected 9.x</code></td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>no kernel image is available for execution on the device</code></td>
+<td><code>dev_cap</code> 不在 <code>arch_list</code></td>
+<td>换支持该架构的 wheel（sm_89 需 CUDA 11.8+ 轮子，sm_120 需 cu128+）；重编扩展</td>
+</tr>
+<tr>
+<td><code>CUDA error: invalid device ordinal</code></td>
+<td><code>cuda:1</code> 但只有 1 张卡 &#x2F; <code>CUDA_VISIBLE_DEVICES</code> 重映射</td>
+<td><code>torch.cuda.device_count()</code>；<code>CUDA_VISIBLE_DEVICES=2,3 python ...</code> 后 <code>cuda:0</code> 是物理 2 号</td>
+</tr>
+<tr>
+<td><code>CUDA error: an illegal memory access was encountered</code></td>
+<td>越界 &#x2F; use-after-free，<strong>不是版本问题</strong></td>
+<td><code>CUDA_LAUNCH_BLOCKING=1</code> 抓第一个出错的 kernel；<code>compute-sanitizer --tool memcheck python ...</code></td>
+</tr>
+<tr>
+<td><code>NCCL error: unhandled system error</code> &#x2F; 多卡 <code>all_reduce</code> 卡死</td>
+<td>网卡选错 &#x2F; <code>/dev/shm</code> 太小 &#x2F; 防火墙</td>
+<td><code>NCCL_DEBUG=INFO</code>、<code>NCCL_SOCKET_IFNAME=eth0</code>、<code>--ipc=host</code></td>
+</tr>
+<tr>
+<td><code>CUBLAS_STATUS_ALLOC_FAILED</code> &#x2F; <code>CUDA error: out of memory</code></td>
+<td>不是版本问题</td>
+<td>见 01.05.04 的显存模型</td>
+</tr>
+</tbody></table>
+<h4 id="3-5-从表到结论：组合枚举与”一次装对”概率"><a href="#3-5-从表到结论：组合枚举与”一次装对”概率" class="headerlink" title="3.5 从表到结论：组合枚举与”一次装对”概率"></a>3.5 从表到结论：组合枚举与”一次装对”概率</h4><p>给出三元组 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span>（torch 版本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>、cuDNN 版本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span>、驱动 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>），判定器 <code>diagnose(s, k, d)</code> 就是 2.1 的两条不等式。在 2.2 &#x2F; 2.3 &#x2F; 2.4 的表上枚举 7 个 torch × 3 个 cuDNN × 7 个驱动 &#x3D; 147 组，兼容的占 51.0%（第 4 节输出）。失败原因全部落在”驱动低于轮子所需”上——这就是”遇到报错先看 <code>nvidia-smi</code> 右上角”的定量理由。<strong>选型推论</strong>：知道集群驱动版本的经验分布 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span> 时，选能跑的<strong>最低</strong> cuXX 轮子（更低的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 兼容更多 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>）会最大化一次成功率——“保守团队钉 <code>cu121</code>“不是因循守旧，而是面对驱动参差集群的最优策略；反之驱动统一且 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">570</span></span></span></span></span> 时，cu128 默认轮子才不浪费 Hopper&#x2F;Blackwell 的能力。</p>
+<h4 id="3-6-工程上的”固化”策略"><a href="#3-6-工程上的”固化”策略" class="headerlink" title="3.6 工程上的”固化”策略"></a>3.6 工程上的”固化”策略</h4><p>与其排错不如不让它出错：</p>
+<ul>
+<li><strong>选项 A：容器</strong>。一律用 <code>nvcr.io/nvidia/pytorch</code> 的月更镜像（NVIDIA 官方发布，内含 torch&#x2F;CUDA&#x2F;cuDNN&#x2F;NCCL 的已验证组合）或 <code>pytorch/pytorch</code> 的 <code>2.x-cudaX.Y-cudnn9-runtime</code> 一类 tag；Dockerfile 只 <code>FROM</code> 不 <code>pip install torch</code>，装其余依赖时 <code>--no-deps</code> 保护 torch；宿主机驱动满足表 2.2 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 即可（NVIDIA Container Toolkit 会把驱动库挂进容器）。</li>
+<li><strong>选项 B：uv&#x2F;pip 锁文件 + 精确 index</strong>。<code>pyproject.toml</code> 里 <code>torch==2.5.1</code> 并配 <code>[[tool.uv.index]] url = &quot;https://download.pytorch.org/whl/cu124&quot;</code>；<code>uv.lock</code> 记录 <code>+cu124</code> 的本地版本号（PEP 440 local version），另一台机器 <code>uv sync</code> 装到同一份。</li>
+<li><strong>选项 C：conda</strong>。<code>conda install pytorch=2.5 torchvision pytorch-cuda=12.4 -c pytorch -c nvidia</code>，<code>environment.yml</code> 里写死 <code>pytorch-cuda</code>；<strong>不要在同一 env 里再 <code>pip install torch</code></strong>。</li>
+<li>共同要求：把”体检”命令写进 CI 第一步，把 <code>torch.version.cuda</code> &#x2F; <code>torch.backends.cudnn.version()</code> &#x2F; 驱动版本写进实验日志（01.08.02）。</li>
+</ul>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面 99 行 numpy 代码把 2.1–2.5 的三元约束写成函数：<code>max_cuda(d)</code> 查驱动—CUDA 表，<code>torch_wheel_cuda</code> 是轮子自带 runtime，<code>cudnn_min_cuda</code> 是 cuDNN 所需最低 CUDA；<code>diagnose</code> 返回是否兼容及原因；随后枚举 147 组、画出”驱动 550 时”的 torch×cuDNN 兼容矩阵、统计失败原因、对一个 <code>env</code> 做按优先级的体检（对应 3.1 的决策树），最后按驱动版本分布算”选不同轮子的一次装对概率”。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">from</span> itertools <span class="keyword">import</span> product</span><br><span class="line"></span><br><span class="line"><span class="comment">#== 1) 驱动 -&gt; 最高支持 CUDA 运行时（Linux, 示意表） =================</span></span><br><span class="line">driver_cuda = &#123;<span class="number">520</span>: (<span class="number">11</span>, <span class="number">8</span>), <span class="number">525</span>: (<span class="number">12</span>, <span class="number">0</span>), <span class="number">530</span>: (<span class="number">12</span>, <span class="number">1</span>), <span class="number">535</span>: (<span class="number">12</span>, <span class="number">2</span>), <span class="number">545</span>: (<span class="number">12</span>, <span class="number">3</span>),</span><br><span class="line">               <span class="number">550</span>: (<span class="number">12</span>, <span class="number">4</span>), <span class="number">555</span>: (<span class="number">12</span>, <span class="number">5</span>), <span class="number">560</span>: (<span class="number">12</span>, <span class="number">6</span>), <span class="number">565</span>: (<span class="number">12</span>, <span class="number">7</span>), <span class="number">570</span>: (<span class="number">12</span>, <span class="number">8</span>),</span><br><span class="line">               <span class="number">575</span>: (<span class="number">12</span>, <span class="number">9</span>), <span class="number">580</span>: (<span class="number">13</span>, <span class="number">0</span>)&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">max_cuda</span>(<span class="params">driver</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;返回该驱动能直接运行的最高 CUDA runtime 版本（CUDA 12/13 系列向后兼容）。&quot;&quot;&quot;</span></span><br><span class="line">    best = <span class="literal">None</span></span><br><span class="line">    <span class="keyword">for</span> d, c <span class="keyword">in</span> <span class="built_in">sorted</span>(driver_cuda.items()):</span><br><span class="line">        <span class="keyword">if</span> driver &gt;= d:</span><br><span class="line">            best = c</span><br><span class="line">    <span class="keyword">return</span> best</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment">#== 2) PyTorch 轮子 -&gt; 自带 CUDA runtime（官方 PyPI 默认轮子） =================</span></span><br><span class="line">torch_wheel_cuda = &#123;(<span class="number">2</span>, <span class="number">3</span>): (<span class="number">12</span>, <span class="number">1</span>), (<span class="number">2</span>, <span class="number">4</span>): (<span class="number">12</span>, <span class="number">1</span>), (<span class="number">2</span>, <span class="number">5</span>): (<span class="number">12</span>, <span class="number">4</span>), (<span class="number">2</span>, <span class="number">6</span>): (<span class="number">12</span>, <span class="number">4</span>),</span><br><span class="line">                    (<span class="number">2</span>, <span class="number">7</span>): (<span class="number">12</span>, <span class="number">6</span>), (<span class="number">2</span>, <span class="number">8</span>): (<span class="number">12</span>, <span class="number">8</span>), (<span class="number">2</span>, <span class="number">9</span>): (<span class="number">12</span>, <span class="number">8</span>)&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment">#== 3) cuDNN 9.x 兼容关系：cuDNN 9.1+ 支持 CUDA 12.x，cuDNN 8.9 支持 11.8/12.x =================</span></span><br><span class="line">cudnn_min_cuda = &#123;<span class="string">&quot;9.1.0&quot;</span>: (<span class="number">12</span>, <span class="number">0</span>), <span class="string">&quot;9.4.0&quot;</span>: (<span class="number">12</span>, <span class="number">0</span>), <span class="string">&quot;8.9.7&quot;</span>: (<span class="number">11</span>, <span class="number">8</span>)&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">diagnose</span>(<span class="params">torch_ver, cudnn, driver</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;三层判定: 轮子自带 CUDA &lt;= 驱动上限; cuDNN 最低 CUDA &lt;= 实际 CUDA。&quot;&quot;&quot;</span></span><br><span class="line">    cu = torch_wheel_cuda[torch_ver]</span><br><span class="line">    hi = max_cuda(driver)</span><br><span class="line">    <span class="keyword">if</span> cu &gt; hi:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span>, <span class="string">f&quot;driver <span class="subst">&#123;driver&#125;</span> supports &lt;= CUDA <span class="subst">&#123;hi[<span class="number">0</span>]&#125;</span>.<span class="subst">&#123;hi[<span class="number">1</span>]&#125;</span>, wheel needs <span class="subst">&#123;cu[<span class="number">0</span>]&#125;</span>.<span class="subst">&#123;cu[<span class="number">1</span>]&#125;</span>&quot;</span></span><br><span class="line">    need = cudnn_min_cuda[cudnn]</span><br><span class="line">    <span class="keyword">if</span> cu &lt; need:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span>, <span class="string">f&quot;cuDNN <span class="subst">&#123;cudnn&#125;</span> needs CUDA &gt;= <span class="subst">&#123;need[<span class="number">0</span>]&#125;</span>.<span class="subst">&#123;need[<span class="number">1</span>]&#125;</span>&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="literal">True</span>, <span class="string">&quot;ok&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">torches = [(<span class="number">2</span>, <span class="number">3</span>), (<span class="number">2</span>, <span class="number">4</span>), (<span class="number">2</span>, <span class="number">5</span>), (<span class="number">2</span>, <span class="number">6</span>), (<span class="number">2</span>, <span class="number">7</span>), (<span class="number">2</span>, <span class="number">8</span>), (<span class="number">2</span>, <span class="number">9</span>)]</span><br><span class="line">cudnns = [<span class="string">&quot;9.1.0&quot;</span>, <span class="string">&quot;9.4.0&quot;</span>, <span class="string">&quot;8.9.7&quot;</span>]</span><br><span class="line">drivers = [<span class="number">520</span>, <span class="number">525</span>, <span class="number">535</span>, <span class="number">550</span>, <span class="number">560</span>, <span class="number">570</span>, <span class="number">580</span>]</span><br><span class="line"></span><br><span class="line"><span class="comment">#== 4) 枚举全部组合, 统计并画兼容矩阵 =================</span></span><br><span class="line">res = &#123;&#125;</span><br><span class="line"><span class="keyword">for</span> t, c, d <span class="keyword">in</span> product(torches, cudnns, drivers):</span><br><span class="line">    res[(t, c, d)] = diagnose(t, c, d)</span><br><span class="line">ok = <span class="built_in">sum</span>(v[<span class="number">0</span>] <span class="keyword">for</span> v <span class="keyword">in</span> res.values())</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;[A] 枚举 <span class="subst">&#123;<span class="built_in">len</span>(res)&#125;</span> 个 (torch, cuDNN, 驱动) 组合: 兼容 <span class="subst">&#123;ok&#125;</span> (<span class="subst">&#123;ok/<span class="built_in">len</span>(res):<span class="number">.1</span>%&#125;</span>)&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n[B] 兼容矩阵 (驱动=550, 即最高 CUDA 12.4); 行=torch, 列=cuDNN&quot;</span>)</span><br><span class="line">hdr = <span class="string">&quot;torch\\cuDNN  &quot;</span> + <span class="string">&quot;  &quot;</span>.join(<span class="string">f&quot;<span class="subst">&#123;c:&gt;6s&#125;</span>&quot;</span> <span class="keyword">for</span> c <span class="keyword">in</span> cudnns)</span><br><span class="line"><span class="built_in">print</span>(hdr)</span><br><span class="line"><span class="keyword">for</span> t <span class="keyword">in</span> torches:</span><br><span class="line">    cells = []</span><br><span class="line">    <span class="keyword">for</span> c <span class="keyword">in</span> cudnns:</span><br><span class="line">        good, why = res[(t, c, <span class="number">550</span>)]</span><br><span class="line">        cells.append(<span class="string">f&quot;<span class="subst">&#123;<span class="string">&#x27;OK&#x27;</span> <span class="keyword">if</span> good <span class="keyword">else</span> <span class="string">&#x27;NO&#x27;</span>:&gt;6s&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;torch <span class="subst">&#123;t[<span class="number">0</span>]&#125;</span>.<span class="subst">&#123;t[<span class="number">1</span>]&#125;</span>    &quot;</span> + <span class="string">&quot;  &quot;</span>.join(cells))</span><br><span class="line"></span><br><span class="line"><span class="comment">#-- 最常见的错误信息归类</span></span><br><span class="line"><span class="keyword">from</span> collections <span class="keyword">import</span> Counter</span><br><span class="line">reasons = Counter()</span><br><span class="line"><span class="keyword">for</span> (t, c, d), (good, why) <span class="keyword">in</span> res.items():</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> good:</span><br><span class="line">        reasons[why.split(<span class="string">&quot; &quot;</span>)[<span class="number">0</span>] + <span class="string">&quot; &quot;</span> + why.split(<span class="string">&quot; &quot;</span>)[<span class="number">1</span>]] += <span class="number">1</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n[C] 失败原因归类:&quot;</span>, <span class="built_in">dict</span>(reasons))</span><br><span class="line"></span><br><span class="line"><span class="comment">#== 5) 一次&quot;环境体检&quot;：按优先级找问题 =================</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">health_check</span>(<span class="params">env</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;env: dict(driver, torch, cudnn, cuda_runtime)。</span></span><br><span class="line"><span class="string">    返回 (level, message)。顺序就是排错时该问的顺序。&quot;&quot;&quot;</span></span><br><span class="line">    issues = []</span><br><span class="line">    hi = max_cuda(env[<span class="string">&quot;driver&quot;</span>])</span><br><span class="line">    <span class="keyword">if</span> env[<span class="string">&quot;cuda_runtime&quot;</span>] &gt; hi:</span><br><span class="line">        issues.append(<span class="string">&quot;driver-too-old&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> env[<span class="string">&quot;cuda_runtime&quot;</span>] != torch_wheel_cuda.get(env[<span class="string">&quot;torch&quot;</span>], env[<span class="string">&quot;cuda_runtime&quot;</span>]):</span><br><span class="line">        issues.append(<span class="string">&quot;torch-wheel-cuda-mismatch&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> env[<span class="string">&quot;cuda_runtime&quot;</span>] &lt; cudnn_min_cuda.get(env[<span class="string">&quot;cudnn&quot;</span>], (<span class="number">11</span>, <span class="number">8</span>)):</span><br><span class="line">        issues.append(<span class="string">&quot;cudnn-too-new&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> (<span class="string">&quot;ok&quot;</span> <span class="keyword">if</span> <span class="keyword">not</span> issues <span class="keyword">else</span> <span class="string">&quot;,&quot;</span>.join(issues))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">samples = &#123;</span><br><span class="line">    <span class="string">&quot;A 干净&quot;</span>: <span class="built_in">dict</span>(driver=<span class="number">550</span>, torch=(<span class="number">2</span>, <span class="number">5</span>), cudnn=<span class="string">&quot;9.1.0&quot;</span>, cuda_runtime=(<span class="number">12</span>, <span class="number">4</span>)),</span><br><span class="line">    <span class="string">&quot;B 驱动旧&quot;</span>: <span class="built_in">dict</span>(driver=<span class="number">535</span>, torch=(<span class="number">2</span>, <span class="number">7</span>), cudnn=<span class="string">&quot;9.1.0&quot;</span>, cuda_runtime=(<span class="number">12</span>, <span class="number">6</span>)),</span><br><span class="line">    <span class="string">&quot;C 装错轮子&quot;</span>: <span class="built_in">dict</span>(driver=<span class="number">550</span>, torch=(<span class="number">2</span>, <span class="number">5</span>), cudnn=<span class="string">&quot;9.1.0&quot;</span>, cuda_runtime=(<span class="number">12</span>, <span class="number">1</span>)),</span><br><span class="line">    <span class="string">&quot;D 新栈装对&quot;</span>: <span class="built_in">dict</span>(driver=<span class="number">570</span>, torch=(<span class="number">2</span>, <span class="number">8</span>), cudnn=<span class="string">&quot;9.4.0&quot;</span>, cuda_runtime=(<span class="number">12</span>, <span class="number">8</span>)),</span><br><span class="line">&#125;</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n[D] 体检样例:&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> name, env <span class="keyword">in</span> samples.items():</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;  <span class="subst">&#123;name:14s&#125;</span> -&gt; <span class="subst">&#123;health_check(env)&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment">#== 6) 驱动版本分布下的&quot;一次装对&quot;概率 =================</span></span><br><span class="line">p_driver = &#123;<span class="number">520</span>: <span class="number">0.1</span>, <span class="number">525</span>: <span class="number">0.2</span>, <span class="number">535</span>: <span class="number">0.2</span>, <span class="number">550</span>: <span class="number">0.2</span>, <span class="number">560</span>: <span class="number">0.15</span>, <span class="number">570</span>: <span class="number">0.1</span>, <span class="number">580</span>: <span class="number">0.05</span>&#125;</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n[E] 在驱动分布下, 选 torch 2.5+cu124 或 torch 2.3+cu121 的成功概率:&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> t <span class="keyword">in</span> [(<span class="number">2</span>, <span class="number">3</span>), (<span class="number">2</span>, <span class="number">5</span>), (<span class="number">2</span>, <span class="number">7</span>), (<span class="number">2</span>, <span class="number">8</span>)]:</span><br><span class="line">    p = <span class="built_in">sum</span>(pr <span class="keyword">for</span> d, pr <span class="keyword">in</span> p_driver.items() <span class="keyword">if</span> diagnose(t, <span class="string">&quot;9.1.0&quot;</span>, d)[<span class="number">0</span>])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;  torch <span class="subst">&#123;t[<span class="number">0</span>]&#125;</span>.<span class="subst">&#123;t[<span class="number">1</span>]&#125;</span> (cu<span class="subst">&#123;torch_wheel_cuda[t][<span class="number">0</span>]&#125;</span><span class="subst">&#123;torch_wheel_cuda[t][<span class="number">1</span>]&#125;</span>) -&gt; <span class="subst">&#123;p:<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">[A] 枚举 147 个 (torch, cuDNN, 驱动) 组合: 兼容 75 (51.0%)</span><br><span class="line"></span><br><span class="line">[B] 兼容矩阵 (驱动=550, 即最高 CUDA 12.4); 行=torch, 列=cuDNN</span><br><span class="line">torch\cuDNN   9.1.0   9.4.0   8.9.7</span><br><span class="line">torch 2.3        OK      OK      OK</span><br><span class="line">torch 2.4        OK      OK      OK</span><br><span class="line">torch 2.5        OK      OK      OK</span><br><span class="line">torch 2.6        OK      OK      OK</span><br><span class="line">torch 2.7        NO      NO      NO</span><br><span class="line">torch 2.8        NO      NO      NO</span><br><span class="line">torch 2.9        NO      NO      NO</span><br><span class="line"></span><br><span class="line">[C] 失败原因归类: &#123;&#x27;driver 520&#x27;: 21, &#x27;driver 525&#x27;: 21, &#x27;driver 535&#x27;: 15, &#x27;driver 550&#x27;: 9, &#x27;driver 560&#x27;: 6&#125;</span><br><span class="line"></span><br><span class="line">[D] 体检样例:</span><br><span class="line">  A 干净           -&gt; ok</span><br><span class="line">  B 驱动旧          -&gt; driver-too-old</span><br><span class="line">  C 装错轮子         -&gt; torch-wheel-cuda-mismatch</span><br><span class="line">  D 新栈装对         -&gt; ok</span><br><span class="line"></span><br><span class="line">[E] 在驱动分布下, 选 torch 2.5+cu124 或 torch 2.3+cu121 的成功概率:</span><br><span class="line">  torch 2.3 (cu121) -&gt; 0.70</span><br><span class="line">  torch 2.5 (cu124) -&gt; 0.50</span><br><span class="line">  torch 2.7 (cu126) -&gt; 0.30</span><br><span class="line">  torch 2.8 (cu128) -&gt; 0.15</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li><strong>[A]&#x2F;[B]</strong> 147 组里只有 75 组（51%）兼容，且<strong>矩阵的行在 torch 2.6 与 2.7 之间一刀切</strong>：驱动 550 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12.4</span></span></span></span></span>，2.6 的 cu124 刚好能跑、2.7 的 cu126 就超了。注意 cuDNN 列的差异在这张表里为零——因为三列 cuDNN 的最低要求（12.0 &#x2F; 12.0 &#x2F; 11.8）都不高于实际 CUDA，<strong>cuDNN 的冲突是库文件层的问题（2.6 节），不是版本号不等式的问题</strong>，这本身就是一条容易混淆的认知。</li>
+<li><strong>[C]</strong> 失败全部归到 <code>driver NNN</code> 一类：520&#x2F;525 各 21 个（能跑的轮子最少），535 有 15 个，550&#x2F;560 各 9 个和 6 个。<strong>没有任何一个失败是 cuDNN 引起的</strong>——再次说明排错第一问应是 <code>nvidia-smi</code> 右上角。</li>
+<li><strong>[D]</strong> 四个样例演示决策树的输出：<code>B 驱动旧</code>（驱动 535 只能到 12.2，却在跑 cu126 轮子）被测为 <code>driver-too-old</code>；<code>C 装错轮子</code> 是环境里 <code>cuda_runtime</code> 与 <code>torch.version.cuda</code> 不一致（如 conda 的 <code>cudatoolkit=12.1</code> 与 pip 的 cu124 torch 混装），输出 <code>torch-wheel-cuda-mismatch</code>——特征就是 <code>torch.version.cuda=12.4</code> 而 <code>nvcc --version=12.1</code>。</li>
+<li><strong>[E]</strong> 同一驱动分布下，cu121 覆盖 0.70，cu124 为 0.50，cu126 0.30，cu128 0.15——<strong>“装最新默认轮子”在驱动参差的集群里成功率只有 15%</strong>。集群老就钉 cu121，机器新（驱动 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">570</span></span></span></span></span>）才用 cu128。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ol>
+<li><strong>只看 <code>nvidia-smi</code> 右上角决定轮子，不看 <code>nvcc</code></strong>。一条命令体检：<code>python -c &quot;import torch; print(torch.__version__, torch.version.cuda, torch.backends.cudnn.version(), torch.cuda.is_available(), torch.cuda.get_device_capability())&quot;</code>，与 <code>nvidia-smi | head -4</code> 一起写进 issue 模板与实验日志。</li>
+<li><strong><code>import torch</code> 前打印 <code>LD_LIBRARY_PATH</code>、<code>CUDA_VISIBLE_DEVICES</code>、<code>CUDA_HOME</code>、<code>PYTHONPATH</code></strong>。它们决定”哪一份 torch、哪一份 cuDNN、哪一份 <code>libcudart</code>、哪些卡”。常见坑：<code>CUDA_VISIBLE_DEVICES=0,1</code> 后代码仍写 <code>torch.cuda.set_device(2)</code> → <code>invalid device ordinal</code>。</li>
+<li><strong>同一环境只留一份 torch，不在 conda env 里 <code>pip install torch</code></strong>。用 <code>python -c &quot;import torch; print(torch.__file__)&quot;</code> 看实际路径（与 01.03.01 的 <code>sys.executable</code> 判据一致）；conda 的 <code>pytorch-cuda</code> 与 pip 的 <code>nvidia-*-cu12</code> 不要同时出现在一个 env。</li>
+<li><strong>pip 轮子带 <code>--index-url</code>，<code>nvidia-*</code> 依赖不要手动装</strong>。<code>pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124</code> 会自动拉 <code>nvidia-cudnn-cu12</code>、<code>nvidia-cuda-runtime-cu12</code>；手动装容易覆盖成不齐的组合。</li>
+<li><strong>知道 <code>+cpu</code> &#x2F; <code>+cu124</code> 这种 local version 的含义</strong>。不指 index 时某些场景（macOS、无 CUDA 容器）拿到 CPU 版：<code>torch.version.cuda is None</code>，这时别怀疑驱动，重装即可。<code>torch.__version__</code> 直接给出 <code>2.5.1+cu124</code> 或 <code>+cpu</code>。</li>
+<li><strong>cuDNN 冲突优先”删掉重复的那一份”</strong>。<code>ldconfig -p | grep -E &quot;cudnn|cudart&quot;</code>、<code>find $CONDA_PREFIX -name &#39;libcudnn*&#39;</code>；apt 的 <code>libcudnn8</code> 若被 TensorRT 需要，就把 TensorRT 放进独立 env &#x2F; 容器。<code>LD_LIBRARY_PATH</code> 调顺序是脆弱 hack，容器化才是根治。</li>
+<li><strong><code>nvidia-smi</code> 的 CUDA Version 随驱动升级而变、toolkit 不变</strong>——“升级驱动后 <code>nvcc</code> 还是 12.1 但 torch 能跑 cu124”是正常的：驱动给的是 runtime 上限，12.x 的 minor version compatibility 让你不必装新 toolkit。</li>
+<li><strong>驱动侧的 forward compatibility 包</strong>（<code>cuda-compat-12-x</code>）：节点驱动老（525）但必须跑 CUDA 12.4 runtime 时，可装 <code>cuda-compat-12-4</code> 并把它加入 <code>LD_LIBRARY_PATH</code>；属最后手段，能升驱动就升。</li>
+<li><strong>架构不匹配的判定</strong>：<code>torch.cuda.get_device_capability()</code> vs <code>torch.cuda.get_arch_list()</code>。编译机 ≠ 运行机时，编译扩展前设 <code>TORCH_CUDA_ARCH_LIST=&quot;8.0;8.6;8.9;9.0+PTX&quot;</code>；<code>nvcc</code> 的 <code>-gencode arch=compute_89,code=sm_89</code> 同理。Jetson Orin（<code>sm_87</code>）只能用 JetPack 轮子。</li>
+<li><strong><code>illegal memory access</code> &#x2F; <code>device-side assert</code> 不是版本问题</strong>。<code>CUDA_LAUNCH_BLOCKING=1</code> 把异步错误定位到出错的 kernel launch；<code>compute-sanitizer --tool memcheck python train.py</code> 给出越界地址。版本问题总是确定性的、第一次用到该库&#x2F;架构时报；随机、靠后才出的错误先怀疑代码。</li>
+<li><strong>容器与 WSL2</strong>：Docker 要 <code>--gpus all</code>（NVIDIA Container Toolkit）与 <code>--ipc=host</code>（NCCL&#x2F;共享内存）；<code>--shm-size</code> 默认 64 MB 会让 DataLoader 报 Bus error（01.05.02）；WSL2 里<strong>只需宿主机 Windows 驱动</strong>，在 WSL 内装”Linux 驱动”会把 CUDA 弄坏；WSL 的 <code>nvidia-smi</code> 正常不代表 <code>nvcc</code> 已装，要 <code>apt install cuda-toolkit-12-4</code>。</li>
+<li><strong>把环境固化为”已验证组合”</strong>：基础镜像用 <code>nvcr.io/nvidia/pytorch:24.10-py3</code> 这类月更 tag（torch、CUDA、cuDNN、NCCL 经 NVIDIA 测试），装其余依赖用 <code>--no-deps</code> 保护 torch；CI 第一步跑第 1 条的体检命令并写入 artifact；升级 torch 时<strong>同时</strong>换镜像 tag 与锁文件，而不是在旧镜像里 <code>pip install -U torch</code>。</li>
+</ol>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>CUDA 排错不是”对齐一个版本号”，而是检查三条约束：<strong>轮子自带的 runtime 不能高于驱动能承载的上限（<code>nvidia-smi</code> 右上角），扩展编译的 toolkit 与 runtime 必须同主版本，cuDNN 主版本必须与该轮子编译目标一致</strong>；其余”版本”（<code>nvcc</code>、<code>nvidia-smi</code> 里的 toolkit）只在编译期起作用。诊断顺序固定为：<code>nvidia-smi</code> 是否工作 → 五个数是否满足三条约束 → 动态库实际被 <code>dlopen</code> 的路径（<code>ldconfig -p</code> &#x2F; <code>strace</code> &#x2F; <code>torch.backends.cudnn.version()</code>）→ 架构 <code>arch_list</code> → 代码层错误（<code>CUDA_LAUNCH_BLOCKING</code>、<code>compute-sanitizer</code>）。</p>
+<p>适用边界：本文的兼容表是 Linux x86 的公开信息整理，Windows &#x2F; WSL2 的低驱动号要求略有不同，Jetson（ARM）只认 JetPack 的轮子，CUDA 13 作为新主版本不适用 12.x 的 minor version compatibility。遗留问题：TensorRT &#x2F; ONNX Runtime 的版本矩阵（01.05.05）、混合精度（AMP）下 cuDNN &#x2F; cuBLAS 的算子选择差异（01.05.04）、以及多机 NCCL over InfiniBand 的参数调优（01.05.07）。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-05-03-专属"><a href="#01-05-03-专属" class="headerlink" title="01.05.03 专属"></a>01.05.03 专属</h3><p><strong>NVIDIA 官方文档</strong></p>
+<ul>
+<li>NVIDIA, <em>CUDA Toolkit Release Notes</em>（各版本的驱动—CUDA 兼容表 Table 1&#x2F;2、minor version compatibility）— <a target="_blank" rel="noopener" href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html">https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html</a></li>
+<li>NVIDIA, <em>NVIDIA CUDA Installation Guide for Linux</em> — <a target="_blank" rel="noopener" href="https://docs.nvidia.com/cuda/cuda-installation-guide-linux/">https://docs.nvidia.com/cuda/cuda-installation-guide-linux/</a></li>
+<li>NVIDIA, <em>CUDA Compatibility — Minor Version Compatibility &amp; Forward Compatibility</em> — <a target="_blank" rel="noopener" href="https://docs.nvidia.com/deploy/cuda-compatibility/">https://docs.nvidia.com/deploy/cuda-compatibility/</a></li>
+<li>NVIDIA, <em>cuDNN Support Matrix</em>（cuDNN ↔ CUDA ↔ 驱动）— <a target="_blank" rel="noopener" href="https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html">https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html</a></li>
+<li>NVIDIA, <em>cuDNN Developer Guide</em>, “Binary compatibility” — <a target="_blank" rel="noopener" href="https://docs.nvidia.com/deeplearning/cudnn/developer-guide/index.html">https://docs.nvidia.com/deeplearning/cudnn/developer-guide/index.html</a></li>
+<li>NVIDIA, <em>NVIDIA Container Toolkit Documentation</em> — <a target="_blank" rel="noopener" href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/">https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/</a></li>
+<li>NVIDIA, <em>compute-sanitizer User Guide</em> — <a target="_blank" rel="noopener" href="https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html">https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html</a></li>
+<li>NVIDIA, <em>NCCL Documentation</em>（<code>NCCL_DEBUG</code>、<code>NCCL_SOCKET_IFNAME</code>）— <a target="_blank" rel="noopener" href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/">https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/</a></li>
+</ul>
+<p><strong>PyTorch &#x2F; 软件栈</strong></p>
+<ul>
+<li>PyTorch, <em>Get Started — Previous PyTorch Versions</em>（每个版本的 cuXX 轮子与安装命令）— <a target="_blank" rel="noopener" href="https://pytorch.org/get-started/previous-versions/">https://pytorch.org/get-started/previous-versions/</a></li>
+<li>PyTorch, <em>CUDA semantics</em>（<code>torch.version.cuda</code>、<code>torch.backends.cudnn</code>、device capability）— <a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/notes/cuda.html">https://pytorch.org/docs/stable/notes/cuda.html</a></li>
+<li>PyTorch, <em><code>torch.utils.cpp_extension</code></em>（<code>CUDA_HOME</code>、<code>TORCH_CUDA_ARCH_LIST</code>）— <a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/cpp_extension.html">https://pytorch.org/docs/stable/cpp_extension.html</a></li>
+<li>NVIDIA NGC, <em>PyTorch Containers</em> — <a target="_blank" rel="noopener" href="https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch">https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch</a></li>
+<li>NVIDIA, <em>JetPack SDK</em> — <a target="_blank" rel="noopener" href="https://developer.nvidia.com/embedded/jetpack">https://developer.nvidia.com/embedded/jetpack</a></li>
+<li>D. Fox et al., “Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning”（Isaac Gym 训练栈的 CUDA 依赖示例）, <em>CoRL</em> 2021 — arXiv:2109.11978.</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.01-PyTorch-%E5%BC%A0%E9%87%8F%E3%80%81autograd-%E4%B8%8E%E6%A8%A1%E5%9D%97%E5%8C%96%E5%AE%9E%E8%B7%B5/" title="01.05.01 PyTorch 张量、autograd 与模块化实践">PyTorch 张量、autograd 与模块化实践</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.02-Dataset-DataLoader-%E4%B8%8E%E5%A4%9A%E5%8D%A1%E8%AE%AD%E7%BB%83/" title="01.05.02 Dataset&#x2F;DataLoader 与多卡训练">Dataset&#x2F;DataLoader 与多卡训练</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.02-WSL2-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E3%80%81GPU-%E4%B8%8E-CUDA-%E5%85%A8%E6%B5%81%E7%A8%8B%E9%85%8D%E7%BD%AE/" title="01.01.02 WSL2 图形界面、GPU 与 CUDA 全流程配置">WSL2 图形界面、GPU 与 CUDA 全流程配置</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.01-%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E4%B8%8E-uv-conda-pip-%E5%8F%96%E8%88%8D/" title="01.03.01 解释器、虚拟环境与 uv&#x2F;conda&#x2F;pip 取舍">解释器、虚拟环境与 uv&#x2F;conda&#x2F;pip 取舍</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.08-%E5%AE%9E%E9%AA%8C%E7%AE%A1%E7%90%86%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0/01.08.03-Docker-%E4%B8%8E-devcontainer-%E5%9B%BA%E5%8C%96%E7%8E%AF%E5%A2%83/" title="01.08.03 Docker 与 devcontainer 固化环境">Docker 与 devcontainer 固化环境</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.05-TorchScript%E3%80%81ONNX-%E4%B8%8E-TensorRT-%E9%83%A8%E7%BD%B2/" title="01.05.05 TorchScript、ONNX 与 TensorRT 部署">TorchScript、ONNX 与 TensorRT 部署</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.03-CUDA-%E4%B8%8E-cuDNN-%E7%89%88%E6%9C%AC%E6%8E%92%E9%94%99%E6%89%8B%E5%86%8C/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.03-CUDA-%E4%B8%8E-cuDNN-%E7%89%88%E6%9C%AC%E6%8E%92%E9%94%99%E6%89%8B%E5%86%8C/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/">
+                                    <span class="chip bg-color">深度学习框架与计算栈</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/CUDA/">
+                                    <span class="chip bg-color">CUDA</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/cuDNN/">
+                                    <span class="chip bg-color">cuDNN</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%8E%92%E9%94%99/">
+                                    <span class="chip bg-color">排错</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.04-%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E3%80%81%E6%A2%AF%E5%BA%A6%E7%B4%AF%E7%A7%AF%E4%B8%8E%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/15.jpg" class="responsive-img" alt="01.05.04 混合精度、梯度累积与显存优化">
+                        
+                        <span class="card-title">01.05.04 混合精度、梯度累积与显存优化</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/" class="post-category">
+                                    01.05 深度学习框架与计算栈
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/">
+                        <span class="chip bg-color">深度学习框架与计算栈</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6/">
+                        <span class="chip bg-color">混合精度</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">显存优化</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%A2%AF%E5%BA%A6%E7%B4%AF%E7%A7%AF/">
+                        <span class="chip bg-color">梯度累积</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.02-Dataset-DataLoader-%E4%B8%8E%E5%A4%9A%E5%8D%A1%E8%AE%AD%E7%BB%83/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/9.jpg" class="responsive-img" alt="01.05.02 Dataset/DataLoader 与多卡训练">
+                        
+                        <span class="card-title">01.05.02 Dataset/DataLoader 与多卡训练</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/" class="post-category">
+                                    01.05 深度学习框架与计算栈
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/">
+                        <span class="chip bg-color">深度学习框架与计算栈</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/DataLoader/">
+                        <span class="chip bg-color">DataLoader</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83/">
+                        <span class="chip bg-color">分布式训练</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 453" width="724" height="453" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="724" height="453" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="266.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="36.7" font-size="14.0" fill="#1e3a8a">问：进程还活着吗？能不能重跑？</text>
+  <rect x="16.0" y="55.0" width="546.0" height="71.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="75.7" font-size="14.0" fill="#1e3a8a">不能（线上/卡死）→ py-spy dump --pid PID       # 一次快照看现场栈</text>
+  <text x="29.0" y="94.7" font-size="14.0" fill="#1e3a8a">→ py-spy top --pid PID       # 实时看哪个函数在烧 CPU</text>
+  <text x="29.0" y="113.7" font-size="14.0" fill="#1e3a8a">→ py-spy record -o out.svg --pid PID --rate 100 --duration 30</text>
+  <rect x="16.0" y="132.0" width="170.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="152.7" font-size="14.0" fill="#1e3a8a">能重跑，但整体很慢</text>
+  <rect x="42.0" y="171.0" width="618.0" height="71.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="191.7" font-size="14.0" fill="#134e4a">想知道"哪个函数"→ python -m cProfile -o p.out script.py</text>
+  <text x="55.0" y="210.7" font-size="14.0" fill="#134e4a">│                     → python -m pstats p.out  → sort tottime（看自耗时）</text>
+  <text x="55.0" y="229.7" font-size="14.0" fill="#134e4a">│                     → 或 snakeviz p.out（火焰图式视图）</text>
+  <path d="M24.0 187.5 L40.0 187.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="248.0" width="666.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="268.7" font-size="14.0" fill="#134e4a">热点含大量 C 扩展/原生栈 → py-spy record --native -o out.svg -- python script.py</text>
+  <path d="M24.0 264.5 L40.0 264.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="287.0" width="594.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="307.7" font-size="14.0" fill="#134e4a">多线程/多进程 → 每个 worker 单独剖析；py-spy 用 --subprocesses 或 --pid</text>
+  <path d="M24.0 303.5 L40.0 303.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="16.0" y="326.0" width="250.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="346.7" font-size="14.0" fill="#1e3a8a">已知热点函数，想知道"哪一行"</text>
+  <rect x="16.0" y="365.0" width="618.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="385.7" font-size="14.0" fill="#1e3a8a">→ kernprof -l -v script.py  （函数加 @profile，pip install line_profiler）</text>
+  <rect x="16.0" y="404.0" width="506.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="424.7" font-size="14.0" fill="#1e3a8a">→ 或手动：在函数内用 time.perf_counter() 差分打点（第 5 节）</text>
+</svg>

@@ -1,0 +1,1590 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="05.03.14.02 SPAR：从预训练到实时部署的原生机器人控制扩展, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>05.03.14.02 SPAR：从预训练到实时部署的原生机器人控制扩展 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">05.03.14.02 SPAR：从预训练到实时部署的原生机器人控制扩展</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/">05 科研与论文</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">05.03 论文精读与复现</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                <span class="chip bg-color">科研</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                <span class="chip bg-color">论文</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                <span class="chip bg-color">论文精读与复现</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%85%B7%E8%BA%AB%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
+                                <span class="chip bg-color">具身大模型</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/SPAR/">
+                                <span class="chip bg-color">SPAR</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Robot-Use-Agent/">
+                                <span class="chip bg-color">Robot-Use Agent</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%8E%9F%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6/">
+                                <span class="chip bg-color">原生机器人控制</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%8C%81%E7%BB%AD%E9%A2%84%E8%AE%AD%E7%BB%83/">
+                                <span class="chip bg-color">持续预训练</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%A4%9A%E8%BD%AE%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                                <span class="chip bg-color">多轮强化学习</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/FDPO/">
+                                <span class="chip bg-color">FDPO</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                05 科研与论文
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                05.03 论文精读与复现
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>05 科研与论文</strong> › <strong>05.03 论文精读与复现</strong> › <strong>具身大模型</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>SPAR（Scaling Pre-training for native Agentic Robot-use，美团，arXiv:2612.22941）问的是一个很”全链路”的问题：<strong>怎么把物理机器人控制装进基础模型本身，而不退化它的通用多模态能力？</strong> 它不走 VLA 那套”换词表量化动作 bin”或”外接扩散&#x2F;流匹配动作头”的路线，而是做一个纯粹的 <strong>Robot-Use Agent（RUA）</strong>——一个未经结构改动的自回归 VLM，直接观察多相机 RGB 与测得的末端位姿，在自己的 token 空间里以结构化 JSON 输出”下一步末端位姿目标”，交给标准逆运动学 + 阻抗控制器跟踪，没有动作头、没有工具链。为了让这件事可训练、可泛化、还能实时跑，论文把训练铺成四个阶段：<strong>持续预训练（CPT）→ 多任务多模态协同 SFT（Co-SFT）→ 多轮智能体 RL（含新提出的 FDPO）→ 100 ms 内的边缘部署</strong>；配套一个闭环物理数据引擎，把 7 个真机平台的约 50 万条轨迹（16B 唯一机器人 token）与 7 个仿真套件转成”回放校验过的多轮动作对话”。结果是：9B 的 SPAR 在 LIBERO 上零 CoT 达 99.55%，在 OOD 的 LIBERO-Pro 上 80.25%（比 π0.5 高 27.0 个百分点），同时 16 项 VLM 基准还涨了 +5.09 pp；配合持续化 megakernel 推理引擎，单张消费级 RTX 5090D 上闭环控制 92.0 ms&#x2F;步（&gt;10 Hz，12.3× 加速）。</p>
+<table>
+<thead>
+<tr>
+<th>拼图</th>
+<th>内容</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RUA 协议</td>
+<td>未改动 VLM 观测多相机 RGB + 测得 EEF 状态，输出结构化 JSON 位姿增量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td>VLA 动作头&#x2F;外接工具链；原生 token 空间直接控制</td>
+</tr>
+<tr>
+<td>四阶段物理分词</td>
+<td>SO(3) 解缠 → 弦长&#x2F;SLERP 分段 → 夹爪滞回对齐 → 闭环回放筛选</td>
+<td>把 15–30 Hz 真机日志压成稀疏、确定、可回放的设定点 token</td>
+</tr>
+<tr>
+<td>四段式训练</td>
+<td>CPT（45B 联合 token）→ Co-SFT（278K 上下文）→ 多轮 RL（FDPO）→ 边缘部署</td>
+<td>全生命周期训练，兼顾机器人技能与通用 VLM 能力</td>
+</tr>
+<tr>
+<td>FDPO</td>
+<td>单调前沿门控的折扣信用分配 + 轨迹平衡归一化 + SCAH 自适应时域</td>
+<td>二元&#x2F;多阶段任务统一信用分配、防 drop-regrasp 刷分、长停滞主导统计</td>
+</tr>
+<tr>
+<td>推理引擎</td>
+<td>混合持续 megakernel、推测解码、选择性 FP8&#x2F;FP4、视觉压缩</td>
+<td>把”System 2 多秒 CoT”内化进权重，单 GPU &gt;10 Hz</td>
+</tr>
+</tbody></table>
+<p><strong>关键数字</strong>：从 Qwen3.5-9B 起训，两阶段具身 CPT 跑 ~45B（精确 44.6B）联合机器人–VLM token（35% 机器人 &#x2F; 65% VLM）；Co-SFT 用 278K-token 的完整回合、84–92% 机器人 + 8–16% VLM；RL 用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">KL</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.01</span></span></span></span></span>、组大小 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span>、非对称裁剪 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7713em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9658em;vertical-align:-0.1944em;"></span><span class="mord">0.2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.28</span></span></span></span></span>。SPAR-9B：LIBERO 99.55%（零 CoT）&#x2F; 99.15%（Think）、LIBERO-Plus 89.71%、LIBERO-Pro 80.25%、全套 RoboDojo 12.27%（24&#x2F;54 任务非零，PEAR-27B 为 4.16% 和 7&#x2F;54）、16 项 VLM 73.00–73.25%；换到 27B 全套 RoboDojo 升到 16.20%（26&#x2F;54）、VLM 76.85%。部署上三套件稳态 P50 从双 GPU HTTP 基线的 1822.9 ms 一路压到单 GPU megakernel 的 148.7 ms（12.26× 单卡 24.5×），LIBERO 单套件 P50 低至 92.0 ms。</p>
+<h2 id="原文"><a href="#原文" class="headerlink" title="原文"></a>原文</h2><ul>
+<li>标题：<em>Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment</em></li>
+<li>原文 PDF 放在本文件夹的 <code>references/</code> 子文件夹里：<code>Scaling-Native-Robot-Control-in-Foundation-Models-from-Pre-Training-to-Real-Time-Deployment.pdf</code></li>
+<li>arXiv：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.22941">https://arxiv.org/abs/2612.22941</a>（v1，2026-12-14）</li>
+<li>作者：Manyuan Zhang¹*, Pingrui Zhang¹, Jinjia Lin¹, Guanglu Wan¹, Jie Hu¹（* Core contributor；通讯 <a href="mailto:&#x7a;&#x68;&#97;&#x6e;&#103;&#109;&#97;&#x6e;&#x79;&#117;&#97;&#x6e;&#x39;&#x37;&#64;&#103;&#109;&#97;&#105;&#x6c;&#46;&#99;&#x6f;&#109;">zhangmanyuan97@gmail.com</a>）<ul>
+<li>¹ 美团（Meituan）</li>
+</ul>
+</li>
+<li>开源链接：代码 — <a target="_blank" rel="noopener" href="https://github.com/manyuan97/spar">https://github.com/manyuan97/spar</a>；模型合集 — <a target="_blank" rel="noopener" href="https://huggingface.co/collections/manyuan97/spar">https://huggingface.co/collections/manyuan97/spar</a>。论文未提供项目主页或演示视频链接。</li>
+<li>会议：未见会议录用信息（技术报告）。</li>
+</ul>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>把物理控制装进基础模型，近来主要有三条路线（原文 Table 1 还给了各自的时延量级）：</p>
+<ol>
+<li><strong>VLA（视觉-语言-动作）策略</strong>：要么把稀有词表 token 覆写成”单步量化动作 bin”（RT-2、OpenVLA），要么外接连续的流匹配 &#x2F; 扩散动作头（π0、π0.5）。时延 50–120 ms，很快，但动作表示与底座语言能力是解耦甚至相互侵蚀的。</li>
+<li><strong>世界-动作模型（WAM）</strong>：先想象未来再行动，时延 1,000–5,000 ms。</li>
+<li><strong>工具链式 &#x2F; 闭源前沿 RUA</strong>：让 VLM 当”机器人使用智能体”，像电脑使用智能体（CUA）那样直接看图、读状态、输出末端位姿目标——GPT-6 Astra 展示了这是可行的，但闭源前沿 RUA 每步要 10,000–18,000 ms 的多秒 CoT，工具链式的 3,000–15,000 ms。</li>
+</ol>
+<p>现有<strong>开源</strong> RUA（典型是 PEAR-27B）的做法是：直接在 base VLM 上做 RL，既没有具身预训练也没有多任务 SFT。两个后果很致命：</p>
+<ul>
+<li><strong>泛化差 + 必须慢思考</strong>。PEAR-27B 把推理从 xhigh（<del>3.23k token）降到 low（</del>0.86k token），LIBERO-2000 从 74.4% 崩到 21.9%；跨 LIBERO-2000 &#x2F; Plus &#x2F; Pro 的塌缩幅度达 43.6–52.5 pp。推理 effort 一降性能就崩，等于把能力外包给了测试时的长 CoT。</li>
+<li><strong>OOD 鲁棒性的”天花板”很低</strong>。VLA 在重新表述指令的 OOD 基准 LIBERO-Pro 上普遍只有 44.0–53.3%。论文引言用一个例子点题：在 LIBERO 上微调到 96.9% 的 π0.5，一旦指令被重新指定（LIBERO-Pro，Zhou et al. 2025），成功率掉到 <strong>0.75%</strong>——记住的是数据集的”形状”，不是任务本身。</li>
+</ul>
+<p>论文据此把 RUA 的两个瓶颈归结为：<strong>（a）生命周期不完整</strong>——缺 CPT 与多任务 SFT；<strong>（b）时延不可用</strong>——每步多秒 CoT。SPAR 要做的，就是把 CPT → Co-SFT → RL → 部署这条完整生命周期跑通，并且让”3D 空间控制从 System 2 推理内化进 System 1 权重”，从而<strong>关掉思考（0 CoT token）反而在 LIBERO（99.55% vs 99.15%）和 LIBERO-Pro（80.25% vs 78.11%）上略胜 Think 模式</strong>，彻底消除 PEAR-27B 的 52.5 点塌缩。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><p><strong>RUA 控制协议（宏观设定点）</strong>。未改动的 VLM 把一回合观测（多相机 RGB + 测得 EEF 状态，可选 CoT）映射成下一步末端目标，用结构化 JSON token 表达：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.2458em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9115em;"><span style="top:-2.4542em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.1809em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">target</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2458em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9614em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">meas</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord">arm</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">roll</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">pitch</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">yaw</span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">gripper</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">width</span></span><span class="mclose">)}</span></span></span></span></span></div>
+<p>位置单位 cm、姿态用欧拉角（rad）。底层阻抗控制器沿笛卡尔直线 + 姿态 SLERP 跟踪，直到收敛或接触停滞。一个 episode 就是一段 10–30 回合的多轮对话；7-DoF 单臂与 14-DoF 双臂共享同一套接口。同一帧可以配三种 CoT 粒度：Verbose Visual Long CoT（<del>70 token 的叙事式）、Compact Kinematic Short CoT（</del>22 token，锚定”任务阶段 + 公制 EEF 位移 + 夹爪状态”，例如 <code>Stage: approach target (4/17). arm large move right/down (-0.2,-2.0,-6.9), keep gripper open.</code>）、以及 Zero-CoT（直接吐 JSON）。</p>
+<p><strong>四阶段物理设定点分词</strong>（§2.2，把 15–30 Hz 的连续真机日志压成稀疏、确定、可回放的 token）：</p>
+<ol>
+<li><strong>连续 SO(3) 旋转解缠</strong>：&gt;15 Hz 的轨迹整数步长下采到 15 Hz 并保端帧；URDF 正运动学 → Gram-Schmidt 投影回 SO(3)；在 pitch <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">±</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord">/2</span></span></span></span></span> 附近欧拉角有双重覆盖 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mclose">)</span></span></span></span></span>，两分支都算、取 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span></span></span></span></span> 最小的。</li>
+<li><strong>弦长 &amp; SLERP 约束的分段</strong>：贪心找下一个路点，要求中间位置在 0.5 cm（真机日志 1.0 cm）的垂直弦容差内、姿态在 SLERP 的 0.1 rad 测地容差内，位移 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">∥</span><span class="mord">Δ</span><span class="mord mathnormal">p</span><span class="mclose">∥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span>–15 cm、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.6</span></span></span></span></span> rad，段内不允许夹爪切换；低于死区（&lt;1.0 cm，&lt;0.05 rad）直接写精确零。</li>
+<li><strong>滞回夹爪起始对齐</strong>：双阈值 Schmitt 触发器把 width 指令回填到手指真正开始运动的时刻（≤1.5 s），94.4% 有效对齐。</li>
+<li><strong>闭环仿真回放 &amp; 筛选</strong>：MuJoCo + Isaac Sim 用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.988em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7936em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">target</span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8588em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">meas</span></span></span></span></span></span></span></span></span></span></span></span></span></span> 反馈重放、按官方步数预算，LIBERO 通过率 99.9%；压掉静止等待（全零回合 31.0%→0.6%），同步多相机时间戳&#x2F;基座轴向，保持长宽比分桶（0% 拉伸），掩掉卡死恢复回合。</li>
+</ol>
+<p>得到的语料（Table 2）：约 500K 真机 episode、7 个平台（Dual-Arm YAM 118K、Galaxea R1 114K、AgiBot G1 72K、AgileX CobotMagic 55K、DROID 58K……）、57M 帧、16B 唯一机器人 token、98.4% 做到 16K 打包、与仿真基准 0% 重叠。每个平台配 3 个视角，分辨率按长宽比分桶（448×320 &#x2F; 512×288 &#x2F; 512×320）做到 0% 拉伸，CPT 阶段的 VLM 侧混合则按 40% 具身推理与可供性、30% 3D 空间与计数、15% 2D 指点&#x2F;grounding、15% 通用 VQA 配比。</p>
+<p><strong>三阶段训练</strong>：</p>
+<ul>
+<li><strong>Stage 1 CPT</strong>：底座是未改动的 Qwen3.5-9B（24 层 Gated DeltaNet 线性注意力 + 8 层全注意力）；上下文 16K，全局 batch <del>21M token&#x2F;步，35% 机器人 &#x2F; 65% VLM，ViT 学习率是 LLM 的 0.25×，块对角跨文档注意力；共 ~45B（44.6B）联合 token。两阶段运动学课程：先在 7 个平台上均匀训 ~26–31B，再退火 +</del>17B 偏向对齐的 3 相机双臂平台。CPT 把 16 项 VLM 基准从 68.16% 抬到 70.71–70.94%。</li>
+<li><strong>Stage 2 Co-SFT</strong>：7 个仿真套件（LIBERO、RoboDojo、RoboCasa-24、RoboTwin 2.0、BridgeData V2、Fractal、CALVIN），<strong>不截断的 278K-token 完整 episode</strong>，84–92% 机器人 + 8–16% VLM（含 2D 指点&#x2F;可供性、具身空间推理、通用视觉&#x2F;OCR&#x2F;STEM、以及 6% 纯文本锚点防止 JSON 泄漏）；双模式 22-token Short CoT + 零 CoT；闭环回放筛选；8 路 Ulysses 序列并行；最后把”均衡版”和”双臂上权版”两个 46 任务 checkpoint 做 50&#x2F;50 权重平均，得到 SPAR-9B Co-SFT。</li>
+<li><strong>Stage 3 多轮 RL</strong>：下面单列。</li>
+</ul>
+<p><strong>RL 目标</strong>（Eq. 2，token 级非对称裁剪 + 对 Co-SFT 参考的 KL 惩罚）：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0962em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">RL</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.2854em;vertical-align:-1.3021em;"></span><span class="mord"><span class="mord mathbb">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">{</span><span class="mord mathnormal mtight">i</span><span class="mclose mtight">}</span><span class="mrel mtight">∼</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tok</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">G</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8394em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3111em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.9833em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.4083em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∣</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span><span class="mord mtight">∣</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">min</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">clip</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0158em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2968em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">KL</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">KL</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">ref</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 是 token 重要性比，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">KL</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.01</span></span></span></span></span> 防止后期策略漂移与 VLM 退化。</p>
+<p><strong>FDPO（Frontier-Discounted Policy Optimization）</strong>。多轮 RL 要在 20–180 回合的任务上统一信用分配：有二元任务（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">}</span></span></span></span></span>），也有连续仿真进度 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8252em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span> 的多阶段任务。三种旧做法各有病：仅结果的 RL 把 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 平铺到所有回合、还丢掉全失败组（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Var</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>）；无折扣进度和（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>）在二元任务上退化成平铺信用、并让 token 池化基线偏向长停滞回合；天真地折扣原始 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>）会招来 drop-and-regrasp 的刷分。FDPO 用三件事（无需 critic 网络）解决：</p>
+<p><strong>（1）前沿门控的折扣信用分配</strong>。设单调高水位前沿 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span><span class="mrel mtight">≤</span><span class="mord mathnormal mtight">s</span><span class="mrel mtight">≤</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2452em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>，逐回合奖励与折扣回报（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>）：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0894em;vertical-align:-1.25em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8394em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="mrel mtight">=</span><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3111em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">u</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p>因为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> 直到进度严格超过历史高水位，所以 drop-regrasp 循环从每个回合拿到的都是非正回报，而累计正向塑形被 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span></span> 界住。纯二元任务（终止前 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6582em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>）退化为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，奖励简洁完成与果断终止动作；失败的多阶段 rollout 里，已完成的早期阶段仍保留 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>，之后停滞回合 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>。</p>
+<p><strong>（2）轨迹平衡归一化 &amp; 自适应时域</strong>（Eq. 4）：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2329em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">~</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.1171em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">G</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">G</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8394em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3111em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p>每条轨迹等权 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">G</span></span></span></span></span>，防止长停滞 episode 主导 token 池化统计。配合 <strong>SCAH</strong>（自适应时域）：在有进度任务上截断 24 回合的前沿停滞，对稀疏二元任务自动豁免——去掉 SCAH 会把平均 rollout 从 28.0 回合吹到 55.2（更新慢 2.16×）且掉精度。只要 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Var</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> 就保留该组。</p>
+<p>三种信用分配的横向对比（同一条 20–180 回合的多阶段任务）：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>二元任务</th>
+<th>多阶段进度</th>
+<th>drop-regrasp 循环</th>
+<th>全失败组</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅结果（Binary&#x2F;DAPO）</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0358em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></span>，可用</td>
+<td>把 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></span> 平铺，信号稀</td>
+<td>不额外惩罚</td>
+<td>直接丢弃</td>
+</tr>
+<tr>
+<td>无折扣进度（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>）</td>
+<td>退化为平铺</td>
+<td>逐段加分</td>
+<td>回灌正奖励、可被刷</td>
+<td>偏向长停滞</td>
+</tr>
+<tr>
+<td>FDPO（本文）</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></span></td>
+<td>前沿门控、超高水位才加</td>
+<td>每回合非正回报</td>
+<td>救回有进度前缀</td>
+</tr>
+</tbody></table>
+<h3 id="3-方法与算法"><a href="#3-方法与算法" class="headerlink" title="3. 方法与算法"></a>3. 方法与算法</h3><p>下图把 SPAR 的三段式训练 + 边缘部署串起来：</p>
+<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="spar-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#475467"/>
+    </marker>
+    <marker id="spar-arrb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+    <marker id="spar-arrr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#c8102e"/>
+    </marker>
+  </defs>
+  <!-- 顶行: 数据引擎 -->
+  <rect x="8" y="12" width="150" height="40" rx="6" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="83" y="30" text-anchor="middle" font-size="10" fill="#1f2937">真机 15–30 Hz 日志</text>
+  <text x="83" y="45" text-anchor="middle" font-size="10" fill="#1f2937">7 平台 500K episode</text>
+  <rect x="178" y="12" width="150" height="40" rx="6" fill="#eef2ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="253" y="30" text-anchor="middle" font-size="10" fill="#1e3a8a">四阶段分词 + 回放</text>
+  <text x="253" y="45" text-anchor="middle" font-size="10" fill="#1f2937">稀疏确定设定点 token</text>
+  <rect x="348" y="12" width="140" height="40" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="418" y="30" text-anchor="middle" font-size="10" fill="#064e3b">多轮 JSON 对话</text>
+  <text x="418" y="45" text-anchor="middle" font-size="10" fill="#1f2937">+ 7 套件 + VLM 数据</text>
+  <!-- 中行: 三阶段训练 -->
+  <rect x="24" y="96" width="176" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="112" y="116" text-anchor="middle" font-size="11" fill="#78350f">Stage 1 · 具身 CPT</text>
+  <text x="112" y="133" text-anchor="middle" font-size="10" fill="#1f2937">~45B 联合 token，运动学退火</text>
+  <rect x="232" y="96" width="176" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="320" y="116" text-anchor="middle" font-size="11" fill="#78350f">Stage 2 · 多源 Co-SFT</text>
+  <text x="320" y="133" text-anchor="middle" font-size="10" fill="#1f2937">278K 上下文，Think & 0-CoT</text>
+  <rect x="440" y="96" width="176" height="52" rx="6" fill="#fae8ff" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="528" y="116" text-anchor="middle" font-size="11" fill="#701a75">Stage 3 · 多轮 RL</text>
+  <text x="528" y="133" text-anchor="middle" font-size="10" fill="#1f2937">FDPO 前沿门控信用</text>
+  <!-- 底行: 部署 -->
+  <rect x="60" y="196" width="230" height="48" rx="6" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="175" y="216" text-anchor="middle" font-size="11" fill="#075985">RTX 5090D 推理引擎</text>
+  <text x="175" y="233" text-anchor="middle" font-size="10" fill="#1f2937">megakernel 92.0 ms/步 · 7.8 GiB</text>
+  <rect x="350" y="196" width="230" height="48" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="465" y="216" text-anchor="middle" font-size="11" fill="#064e3b">物理 / 仿真机器人闭环</text>
+  <text x="465" y="233" text-anchor="middle" font-size="10" fill="#1f2937">多相机 RGB + EEF，&gt;10 Hz</text>
+  <!-- 纵向箭头 -->
+  <line x1="112" y1="52" x2="112" y2="94" stroke="#475467" stroke-width="1.5" marker-end="url(#spar-arr)"/>
+  <line x1="320" y1="52" x2="320" y2="94" stroke="#475467" stroke-width="1.5" marker-end="url(#spar-arr)"/>
+  <!-- 横向箭头: 顶行 -->
+  <line x1="158" y1="32" x2="176" y2="32" stroke="#475467" stroke-width="1.5" marker-end="url(#spar-arr)"/>
+  <line x1="328" y1="32" x2="346" y2="32" stroke="#475467" stroke-width="1.5" marker-end="url(#spar-arr)"/>
+  <!-- 横向箭头: 中行 -->
+  <line x1="200" y1="122" x2="230" y2="122" stroke="#2563eb" stroke-width="1.5" marker-end="url(#spar-arrb)"/>
+  <line x1="408" y1="122" x2="438" y2="122" stroke="#2563eb" stroke-width="1.5" marker-end="url(#spar-arrb)"/>
+  <!-- 中到底 -->
+  <line x1="320" y1="148" x2="200" y2="194" stroke="#475467" stroke-width="1.5" marker-end="url(#spar-arr)"/>
+  <line x1="290" y1="220" x2="348" y2="220" stroke="#475467" stroke-width="1.5" marker-end="url(#spar-arr)"/>
+  <!-- 闭环反馈 -->
+  <polyline points="465,244 465,254 40,254 40,122 22,122" fill="none" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#spar-arrr)"/>
+  <text x="250" y="266" text-anchor="middle" font-size="9" fill="#c8102e">闭环回放校验 / RL rollout 反馈</text>
+</svg>
+
+<p><strong>图 1</strong> SPAR 三段式训练 + 边缘部署总览。闭环物理数据引擎把真机日志四阶段分词成稀疏设定点 token，拼成多轮 JSON 对话；CPT→Co-SFT→RL 逐级训练未改动的 Qwen3.5&#x2F;3.8 底座；部署端用持续化 megakernel 在单张 RTX 5090D 上做 &gt;10 Hz 闭环。红色虚线是闭环回放校验与 RL rollout 把执行结果回灌数据&#x2F;训练的反馈。</p>
+<p><strong>FDPO 信用分配伪代码</strong>（critic-free，每条 rollout 独立计算回报，再做轨迹平衡归一化）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">输入: 一组 G 条 rollout，每条有进度 p[0..T]（p[0]=0）与终止成功 z∈&#123;0,1&#125;</span><br><span class="line">      折扣 γ∈(0,1)，前沿塑形权重 β&gt;0</span><br><span class="line">for 每条 rollout i:</span><br><span class="line">    m[t]      = max(p[0..t])                        # 单调前沿高水位</span><br><span class="line">    for t in 0..T-1:</span><br><span class="line">        frontier_gain = max(0, m[t+1] - m[t])       # 仅超高水位才为正</span><br><span class="line">        regression    = min(0, p[t+1] - p[t])       # 回退惩罚（≤0）</span><br><span class="line">        terminal      = z if t == T-1 else 0</span><br><span class="line">        r[t] = terminal + β*frontier_gain + regression</span><br><span class="line">    G[t] = Σ_&#123;u=t&#125;^&#123;T-1&#125; γ^&#123;u-t&#125; * r[u]             # 折扣回报（反向累加）</span><br><span class="line"># 轨迹平衡归一化：每条轨迹等权 1/G</span><br><span class="line">μ = mean_i( mean_t G_i[t] )</span><br><span class="line">Â_i[t] = (G_i[t] - μ) / σ̃                            # σ̃ 做了 batch 下限</span><br><span class="line"># SCAH: 有进度任务截断 24 回合前沿停滞；稀疏二元任务豁免</span><br><span class="line"># 保留组的条件: Var_i( z_i + m_i[T] ) &gt; 0</span><br></pre></td></tr></table></figure>
+
+<p><strong>无 critic 的理由</strong>：FDPO 的回报 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 完全由”前沿高水位 + 终止奖励 + 回退惩罚”解析给出，不需要价值网络去估计 baseline；归一化用的是组内轨迹平衡均值 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。这让它在 20–180 回合的长程、稀疏&#x2F;稠密混合任务上既稳又省。</p>
+<p><strong>推理引擎</strong>（Table 10 的叠层优化，按列出的顺序累计）：从双 GPU HTTP 的 BF16 基线起，逐步叠加单 GPU + 混合缓存、学习式多 token 草稿（MTP）、后缀推测解码（零权重后缀树）、选择性 FP8 量化（保护 GDN）、校准 4-bit MLP、视觉编码器 CUDA Graph、以及最后的持续化 megakernel（32 层融合核 + 后缀）。三套件稳态 P50 均值随之从 1822.9 ms 一路降到 148.7 ms。长时序上还有<strong>锚定周期性视觉压缩</strong>：保留 Turn-0 锚点 + 滑窗 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></span> 最近视觉回合，每 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span> 步压缩较早回合，使 Turn-40 时延平在 111.7 ms（&lt;15K token，97.50% 闭环精度）。</p>
+<h3 id="4-实验设计与结果解读"><a href="#4-实验设计与结果解读" class="headerlink" title="4. 实验设计与结果解读"></a>4. 实验设计与结果解读</h3><p><strong>主结果（Table 3，LIBERO 四族 Spatial&#x2F;Object&#x2F;Goal&#x2F;Long → Average，外加 LIBERO-Plus、OOD LIBERO-Pro、16 项 VLM）</strong>。LIBERO-2000 是 4 个 canonical 套件、每 checkpoint 50 episode × 40 任务 &#x3D; 2,000 episode、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span></span> 宏观回合；LIBERO-Pro 是官方 4 扰动（语言&#x2F;物体&#x2F;交换&#x2F;任务）的 OOD 宏平均（1,510 扰动 episode）。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>模式</th>
+<th>LIBERO-2000 Avg</th>
+<th>LIBERO-Plus</th>
+<th>LIBERO-Pro</th>
+<th>16-Bmk VLM</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-6 Astra Max（闭源 RUA）</td>
+<td>—</td>
+<td>80.6</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>π0.5（3B+Expert，VLA）</td>
+<td>Flow</td>
+<td>96.90</td>
+<td>85.70</td>
+<td>53.30</td>
+<td>Collapse</td>
+</tr>
+<tr>
+<td>Xiaomi-Robotics-0（4.7B，VLA）</td>
+<td>Flow DiT</td>
+<td>98.10</td>
+<td>82.07</td>
+<td>49.67</td>
+<td>3.16</td>
+</tr>
+<tr>
+<td>PEAR-27B（开源 RUA）</td>
+<td>xhigh</td>
+<td>74.4</td>
+<td>62.2</td>
+<td>62.1</td>
+<td>69.82</td>
+</tr>
+<tr>
+<td>PEAR-27B</td>
+<td>low</td>
+<td>21.9</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SPAR-9B Co-SFT</td>
+<td>Fast</td>
+<td>90.75</td>
+<td>78.91</td>
+<td>68.86</td>
+<td>73.09</td>
+</tr>
+<tr>
+<td>SPAR-9B Co-SFT</td>
+<td>Think</td>
+<td>94.05</td>
+<td>81.21</td>
+<td>73.95</td>
+<td>73.09</td>
+</tr>
+<tr>
+<td><strong>SPAR-9B（post-RL）</strong></td>
+<td><strong>Fast</strong></td>
+<td><strong>99.55</strong></td>
+<td><strong>89.64</strong></td>
+<td><strong>80.25</strong></td>
+<td>73.00</td>
+</tr>
+<tr>
+<td><strong>SPAR-9B（post-RL）</strong></td>
+<td><strong>Think</strong></td>
+<td><strong>99.15</strong></td>
+<td><strong>89.71</strong></td>
+<td>78.11</td>
+<td><strong>73.25</strong></td>
+</tr>
+</tbody></table>
+<p>几个要点：SPAR-9B 的 99.55%（Fast，1,991&#x2F;2,000）比 PEAR-27B 的 74.4% 高出 25.15 pp，参数只有 1&#x2F;3；在 OOD LIBERO-Pro 上 80.25%，比 π0.5 的 53.30% 高 27.0 pp，LIBERO-Long 单族 98.4 vs PEAR 的 53.2（+45.20 pp）。RL 消除了 Fast Co-SFT 残余失败的 95.1%（Think 为 85.7%），并把 LIBERO-2000 平均 episode 长度压短 25.9%（Step 10→50 从 57.5 回合到 42.6）。</p>
+<p><strong>测试时 CoT 敏感性</strong>是本文最有意思的发现之一：GPT-6 Astra 从 Max 降到 Medium 掉 31.3 pp；PEAR-27B 从 xhigh 到 low 跨多个基准塌缩 43.6–52.5 pp；而 SPAR-9B <strong>零 CoT Fast 反而赢</strong> Think——LIBERO 99.55 vs 99.15、LIBERO-Pro 80.25 vs 78.11（+2.14 pp），在 3 相机 14-DoF 的 RoboDojo-2 上零 CoT 更是比 Think 高 9.76 pp（60.67 vs 50.91）。这印证了”空间控制已内化进 System 1 权重”。</p>
+<p><strong>CoT 格式消融（Table 5，同一 7 套件 Co-SFT 配方）</strong>：Verbose Visual Long CoT（70 token）零 CoT LIBERO 80.10；0% Robot CoT（Action-Only）零 CoT LIBERO 68.12；Compact Kinematic Short CoT（22 token）零 CoT LIBERO 87.00。叙事就是：<strong>省掉机器人 CoT</strong> 会让零 CoT LIBERO 掉 15.7–18.9 pp、LIBERO-Long 掉 31.6 pp；<strong>冗长视觉散文</strong>会失败（失败 episode 平均 119.7 回合），关掉它的思考反而 LIBERO +9.5 pp。紧凑运动学 Short CoT 是最优解。</p>
+<p><strong>受控双臂 RL（Table 6，同一零 CoT Co-SFT 初始化 51.83% RoboDojo-2，7 个双臂任务，0% LIBERO&#x2F;VLM replay，128 并行 Isaac Sim 环境）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>墙钟</th>
+<th>Align</th>
+<th>Pickup</th>
+<th>Overall</th>
+<th>Unseen</th>
+<th>7-Task Unseen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PEAR-27B Final</td>
+<td>—</td>
+<td>78.8</td>
+<td>71.2</td>
+<td>75.0</td>
+<td>70.64</td>
+<td>19.7</td>
+</tr>
+<tr>
+<td>Pre-RL SFT 初始</td>
+<td>0.0 h</td>
+<td>63.64</td>
+<td>39.88</td>
+<td>51.83</td>
+<td>55.05</td>
+<td>15.7</td>
+</tr>
+<tr>
+<td>+ Progress RL（Neso，Step 30）</td>
+<td>6.1 h</td>
+<td>87.88</td>
+<td>63.58</td>
+<td>75.84</td>
+<td>74.31</td>
+<td>27.4</td>
+</tr>
+<tr>
+<td>+ Binary RL（DAPO，Step 30）</td>
+<td>11.4 h</td>
+<td>90.91</td>
+<td>70.99</td>
+<td>81.04</td>
+<td>83.49</td>
+<td>30.3</td>
+</tr>
+<tr>
+<td>+ FDPO Step 30</td>
+<td>8.4 h</td>
+<td>89.70</td>
+<td>78.40</td>
+<td>84.10</td>
+<td>84.40</td>
+<td>33.3</td>
+</tr>
+<tr>
+<td>+ FDPO Step 40</td>
+<td>11.0 h</td>
+<td>94.55</td>
+<td>80.25</td>
+<td>87.46</td>
+<td>88.07</td>
+<td>25.8</td>
+</tr>
+</tbody></table>
+<p>FDPO 以 8.4 h 到 84.10%，而 Binary 用 11.4 h 才到 81.04%（省 26% 墙钟，Binary 要 ~16.5 h 才越过 84%）；Progress 在 81.04% 附近停滞甚至回退（10.0 h 退到 79.51%）。FDPO Step 40 的 87.46% 比两者都高 +6.42 pp（Pickup +9.26 pp），超 PEAR-27B 的 75.0% 达 12.46 pp；在严格未见布局上 FDPO 88.07 vs Binary 83.49、Progress 峰值 78.90、PEAR 70.64。</p>
+<p><strong>全套 RoboDojo + 规模化（Table 7，54 个任务，严格只在双臂 RoboDojo 上 RL）</strong>：SPAR-9B+FDPO 把 Full-2.1K 翻倍多到 <strong>12.27%（24&#x2F;54 非零，2.95× PEAR）</strong>，RoboDojo-2 升到 92.00，5-Hard 37.69（37.7× PEAR 的 1.00），并零样本正迁移到 RoboTwin 2.0（45.00→50.00）、LIBERO-2000（90.75→94.05）、Plus（78.91→83.43）、Pro（68.86→75.73）。换 27B：SPAR-27B+FDPO Full-2.1K 到 <strong>16.20%（26&#x2F;54，3.89× PEAR）</strong>、5-Hard 69.50（5&#x2F;5）、16 项 VLM 76.85%（+6.18 pp over Base）；并零样本把单臂 LIBERO 从 87.24→94.69（+7.45）。</p>
+<p>**归因（Table 8）**几个可靠结论：双阶段运动学退火在同为 44B token 时比”均匀全池 CPT”的 RoboDojo-2 高出约 +14.6 pp；单域 RoboDojo SFT 的验证损失（0.0728）比 7 套件 Co-SFT（0.0870）更低，但线上落后 21.95 pp（<strong>rank inversion，低验证损失不等于强泛化</strong>）；Action-only SFT 把 VLM 宏平均打到 52.11（−16.1 pp，2D 指点 −44.4 pp）；两阶段具身 CPT 叠在均衡 46 任务 Co-SFT 上，把 RoboTwin 从 28 提到 46（+18.0 pp）、OOD LIBERO-Pro Think 从 57.31 提到 71.25（+13.94 pp）。</p>
+<p><strong>部署与大规模审计（Table 10 + §5.6）</strong>：Table 1 先给出各范式的时延量级作对照——VLA 50–120 ms、WAM 1,000–5,000 ms、工具链式 3,000–15,000 ms、闭源前沿 RUA 10,000–18,000 ms、仅 RL 的开源 RUA（PEAR-27B）4,300 ms，而 SPAR 在单张 5090D 上是 92.0–176.0 ms，第一次把”原生 token 空间控制”拉进了实时区间。10,000-episode 审计（5 档 × 2,000，211.6K 控制步，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.2</span></span></span></span></span>，post-RL SPAR-9B）里，7.8 GiB megakernel 以 156.3 ms rollout P50 拿 97.80%（相对未缓存 10.94×、相对缓存 BF16 2.32×，且只落后缓存 BF16 的 98.70% 0.90 pp）；一刀切 uniform 4-bit 则掉到 95.95%（LIBERO-10 90.80% vs megakernel 94.80%）。物理上，14-DoF 双臂 AgileX Piper 跨 3 相机 267.9–292.9 ms P50（8.3–8.7×、≤0.52 mm MAE vs BF16），并涌现出 Hover-Yield 避碰、Rotate-Stage 跨中线两阶段重定向、闭爪平扫等行为（122–186 回合的彩虹分拣、拼 7 字母 MEITUAN、三明治装配中夹到变形生菜滑脱后的恢复）。</p>
+<p><strong>通用能力不退反进（Table 9）</strong>：在 16 项基准、59,214 个样本上，SPAR-9B RL（Think）相对 Base 在 15&#x2F;16 上更强且 JSON 泄漏为 0.0%，Where2Place +16.0 pp、RoboVQA +11.8、RoboAfford +10.4、Cosmos +9.6、EgoPlan2 +8.6；Non-Think 版本仍 +4.84 pp、Co-SFT +4.93 pp。这说明全生命周期训练不是用机器人技能换通用能力，而是两边一起涨——与 Action-only SFT 把 VLM 宏平均打到 52.11（−16.1 pp）形成鲜明对照。</p>
+<h3 id="5-最小可运行实现"><a href="#5-最小可运行实现" class="headerlink" title="5. 最小可运行实现"></a>5. 最小可运行实现</h3><p>下面这段 numpy 代码把 FDPO 的核心——<strong>前沿门控的折扣信用分配 + 轨迹平衡归一化</strong>——在 4 条合成 rollout 上跑一遍，并与”仅结果 binary”和”无折扣 progress”两种 baseline 对照，复现论文强调的三类现象：二元任务的简洁终止奖励、slip 回退惩罚、以及 drop-and-regrasp 循环的”每回合非正回报”。注意一个约定上的区别：<strong>为了让玩具例子里 A 组能触发终止奖励，代码让 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 在终止回合跳到 1.0</strong>，所以 A 的终止奖励是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span>；而论文里纯二元任务是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6582em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>（终止前），此时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></span>。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Toy Frontier-Discounted Policy Optimization (FDPO) credit assignment.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Implements the per-turn reward and discounted return of FDPO:</span></span><br><span class="line"><span class="string">    m_&#123;i,t&#125; = max_&#123;s &lt;= t&#125; p_&#123;i,s&#125;                       (monotone frontier)</span></span><br><span class="line"><span class="string">    r_&#123;i,t&#125; = 1[t = T_i - 1] * z_i</span></span><br><span class="line"><span class="string">              + beta * (m_&#123;i,t+1&#125; - m_&#123;i,t&#125;)            (new frontier gain)</span></span><br><span class="line"><span class="string">              + min(0, p_&#123;i,t+1&#125; - p_&#123;i,t&#125;)             (regression penalty)</span></span><br><span class="line"><span class="string">    G_&#123;i,t&#125; = sum_&#123;u=t&#125;^&#123;T_i-1&#125; gamma^&#123;u-t&#125; * r_&#123;i,u&#125;</span></span><br><span class="line"><span class="string">and trajectory-balanced normalization.  Four synthetic rollouts are compared:</span></span><br><span class="line"><span class="string">binary success, multi-stage progress with a slip, a stall, and a failed</span></span><br><span class="line"><span class="string">drop-and-regrasp loop.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">Array = np.ndarray</span><br><span class="line">GAMMA = <span class="number">0.9</span></span><br><span class="line">BETA = <span class="number">0.5</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">fdpo_returns</span>(<span class="params">p: Array, z: <span class="built_in">float</span>, gamma: <span class="built_in">float</span> = GAMMA,</span></span><br><span class="line"><span class="params">                 beta: <span class="built_in">float</span> = BETA</span>) -&gt; <span class="built_in">tuple</span>[Array, Array, Array]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Compute FDPO per-turn rewards and discounted returns for one rollout.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        p: Progress after each turn, shape (T + 1,) with p[0] = 0 the init.</span></span><br><span class="line"><span class="string">        z: Terminal binary success indicator in &#123;0, 1&#125;.</span></span><br><span class="line"><span class="string">        gamma: Discount factor in (0, 1).</span></span><br><span class="line"><span class="string">        beta: Shaping weight for new frontier gains.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        m: Monotone frontier m_t for t = 0..T-1, shape (T,).</span></span><br><span class="line"><span class="string">        r: Per-turn rewards r_t, shape (T,).</span></span><br><span class="line"><span class="string">        g: Discounted returns G_t, shape (T,).</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    t_len = <span class="built_in">len</span>(p) - <span class="number">1</span></span><br><span class="line">    m = np.maximum.accumulate(p)[:-<span class="number">1</span>]           <span class="comment"># m_t = max_&#123;s&lt;=t&#125; p_s</span></span><br><span class="line">    m_next = np.maximum.accumulate(p)[<span class="number">1</span>:]        <span class="comment"># m_&#123;t+1&#125;</span></span><br><span class="line">    frontier_gain = m_next - m                   <span class="comment"># zero inside a cycle / stall</span></span><br><span class="line">    regression = np.minimum(<span class="number">0.0</span>, p[<span class="number">1</span>:] - p[:-<span class="number">1</span>])</span><br><span class="line">    terminal = np.zeros(t_len)</span><br><span class="line">    terminal[-<span class="number">1</span>] = z</span><br><span class="line">    r = terminal + beta * frontier_gain + regression</span><br><span class="line">    g = np.zeros(t_len)</span><br><span class="line">    running = <span class="number">0.0</span></span><br><span class="line">    <span class="keyword">for</span> t <span class="keyword">in</span> <span class="built_in">range</span>(t_len - <span class="number">1</span>, -<span class="number">1</span>, -<span class="number">1</span>):</span><br><span class="line">        running = r[t] + gamma * running</span><br><span class="line">        g[t] = running</span><br><span class="line">    <span class="keyword">return</span> m, r, g</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">binary_returns</span>(<span class="params">p: Array, z: <span class="built_in">float</span>, gamma: <span class="built_in">float</span> = GAMMA</span>) -&gt; Array:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Outcome-only discounted return: G_t = gamma^(T-1-t) * z.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        p: Progress array, shape (T + 1,); only its length is used.</span></span><br><span class="line"><span class="string">        z: Terminal success indicator.</span></span><br><span class="line"><span class="string">        gamma: Discount factor.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Discounted returns of shape (T,).</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    t_len = <span class="built_in">len</span>(p) - <span class="number">1</span></span><br><span class="line">    <span class="keyword">return</span> gamma ** np.arange(t_len - <span class="number">1</span>, -<span class="number">1</span>, -<span class="number">1</span>) * z</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">progress_returns</span>(<span class="params">p: Array, gamma: <span class="built_in">float</span> = <span class="number">1.0</span></span>) -&gt; Array:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Undiscounted progress return: G_t = sum_&#123;u&gt;=t&#125; (p_&#123;u+1&#125; - p_u).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        p: Progress array, shape (T + 1,).</span></span><br><span class="line"><span class="string">        gamma: Discount factor; 1.0 reproduces the undiscounted variant.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Discounted returns of shape (T,).</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    r = p[<span class="number">1</span>:] - p[:-<span class="number">1</span>]</span><br><span class="line">    t_len = <span class="built_in">len</span>(r)</span><br><span class="line">    g = np.zeros(t_len)</span><br><span class="line">    running = <span class="number">0.0</span></span><br><span class="line">    <span class="keyword">for</span> t <span class="keyword">in</span> <span class="built_in">range</span>(t_len - <span class="number">1</span>, -<span class="number">1</span>, -<span class="number">1</span>):</span><br><span class="line">        running = r[t] + gamma * running</span><br><span class="line">        g[t] = running</span><br><span class="line">    <span class="keyword">return</span> g</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Compare credit assignment on four synthetic rollouts.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="comment"># Rollout A: binary task, success on the last turn only.</span></span><br><span class="line">    p_a = np.array([<span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">1.0</span>])</span><br><span class="line">    <span class="comment"># Rollout B: stages 0.5 -&gt; 0.75, rim slip back to 0.5, re-grasp, finish.</span></span><br><span class="line">    p_b = np.array([<span class="number">0.0</span>, <span class="number">0.5</span>, <span class="number">0.75</span>, <span class="number">0.5</span>, <span class="number">0.75</span>, <span class="number">0.75</span>, <span class="number">1.0</span>])</span><br><span class="line">    <span class="comment"># Rollout C: stage 0.5 reached, then stalls until the horizon ends.</span></span><br><span class="line">    p_c = np.array([<span class="number">0.0</span>, <span class="number">0.25</span>, <span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.5</span>])</span><br><span class="line">    <span class="comment"># Rollout D: failed drop-and-regrasp loop (0.5 -&gt; 0.75 -&gt; 0.5 -&gt; 0.75 -&gt; 0.5).</span></span><br><span class="line">    p_d = np.array([<span class="number">0.0</span>, <span class="number">0.5</span>, <span class="number">0.75</span>, <span class="number">0.5</span>, <span class="number">0.75</span>, <span class="number">0.5</span>])</span><br><span class="line"></span><br><span class="line">    rollouts = [(<span class="string">&quot;A binary success &quot;</span>, p_a, <span class="number">1.0</span>), (<span class="string">&quot;B slip then finish&quot;</span>, p_b, <span class="number">1.0</span>),</span><br><span class="line">                (<span class="string">&quot;C stall (fail)   &quot;</span>, p_c, <span class="number">0.0</span>), (<span class="string">&quot;D regret loop (fail)&quot;</span>, p_d, <span class="number">0.0</span>)]</span><br><span class="line">    <span class="keyword">for</span> name, p, z <span class="keyword">in</span> rollouts:</span><br><span class="line">        m, r, g = fdpo_returns(p, z)</span><br><span class="line">        g_bin = binary_returns(p, z)</span><br><span class="line">        g_prog = progress_returns(p)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name&#125;</span> p=<span class="subst">&#123;np.<span class="built_in">round</span>(p, <span class="number">2</span>).tolist()&#125;</span> z=<span class="subst">&#123;z:<span class="number">.0</span>f&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  frontier m      : <span class="subst">&#123;np.<span class="built_in">round</span>(m, <span class="number">2</span>).tolist()&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  FDPO reward r   : <span class="subst">&#123;np.<span class="built_in">round</span>(r, <span class="number">3</span>).tolist()&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  FDPO return G   : <span class="subst">&#123;np.<span class="built_in">round</span>(g, <span class="number">3</span>).tolist()&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  binary return   : <span class="subst">&#123;np.<span class="built_in">round</span>(g_bin, <span class="number">3</span>).tolist()&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  progress return : <span class="subst">&#123;np.<span class="built_in">round</span>(g_prog, <span class="number">3</span>).tolist()&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Trajectory-balanced normalisation over the four rollouts.</span></span><br><span class="line">    all_g = np.concatenate([fdpo_returns(p, z)[<span class="number">2</span>] <span class="keyword">for</span> _, p, z <span class="keyword">in</span> rollouts])</span><br><span class="line">    all_bin = np.concatenate([binary_returns(p, z) <span class="keyword">for</span> _, p, z <span class="keyword">in</span> rollouts])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;token-pooled mean  FDPO=<span class="subst">&#123;all_g.mean():<span class="number">.4</span>f&#125;</span>  binary=<span class="subst">&#123;all_bin.mean():<span class="number">.4</span>f&#125;</span>&quot;</span>)</span><br><span class="line">    per_traj = np.mean([fdpo_returns(p, z)[<span class="number">2</span>].mean() <span class="keyword">for</span> _, p, z <span class="keyword">in</span> rollouts])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;trajectory-balanced mean (FDPO) = <span class="subst">&#123;per_traj:<span class="number">.4</span>f&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="comment"># Cycle immunity: rollout D, turns 3 and 4 re-grasp the dropped stage.</span></span><br><span class="line">    _, r_d, g_d = fdpo_returns(p_d, <span class="number">0.0</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;rollout D re-grasp turns 3,4: FDPO return=<span class="subst">&#123;np.<span class="built_in">round</span>(g_d[<span class="number">3</span>:<span class="number">5</span>], <span class="number">3</span>).tolist()&#125;</span>&quot;</span></span><br><span class="line">          <span class="string">f&quot;  progress return=<span class="subst">&#123;np.<span class="built_in">round</span>(progress_returns(p_d)[<span class="number">3</span>:<span class="number">5</span>], <span class="number">3</span>).tolist()&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">A binary success  p=[0.0, 0.0, 0.0, 0.0, 1.0] z=1</span><br><span class="line">  frontier m      : [0.0, 0.0, 0.0, 0.0]</span><br><span class="line">  FDPO reward r   : [0.0, 0.0, 0.0, 1.5]</span><br><span class="line">  FDPO return G   : [1.094, 1.215, 1.35, 1.5]</span><br><span class="line">  binary return   : [0.729, 0.81, 0.9, 1.0]</span><br><span class="line">  progress return : [1.0, 1.0, 1.0, 1.0]</span><br><span class="line">B slip then finish p=[0.0, 0.5, 0.75, 0.5, 0.75, 0.75, 1.0] z=1</span><br><span class="line">  frontier m      : [0.0, 0.5, 0.75, 0.75, 0.75, 0.75]</span><br><span class="line">  FDPO reward r   : [0.25, 0.125, -0.25, 0.0, 0.0, 1.125]</span><br><span class="line">  FDPO return G   : [0.824, 0.638, 0.57, 0.911, 1.012, 1.125]</span><br><span class="line">  binary return   : [0.59, 0.656, 0.729, 0.81, 0.9, 1.0]</span><br><span class="line">  progress return : [1.0, 0.5, 0.25, 0.5, 0.25, 0.25]</span><br><span class="line">C stall (fail)    p=[0.0, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5] z=0</span><br><span class="line">  frontier m      : [0.0, 0.25, 0.5, 0.5, 0.5, 0.5]</span><br><span class="line">  FDPO reward r   : [0.125, 0.125, 0.0, 0.0, 0.0, 0.0]</span><br><span class="line">  FDPO return G   : [0.238, 0.125, 0.0, 0.0, 0.0, 0.0]</span><br><span class="line">  binary return   : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]</span><br><span class="line">  progress return : [0.5, 0.25, 0.0, 0.0, 0.0, 0.0]</span><br><span class="line">D regret loop (fail) p=[0.0, 0.5, 0.75, 0.5, 0.75, 0.5] z=0</span><br><span class="line">  frontier m      : [0.0, 0.5, 0.75, 0.75, 0.75]</span><br><span class="line">  FDPO reward r   : [0.25, 0.125, -0.25, 0.0, -0.25]</span><br><span class="line">  FDPO return G   : [-0.004, -0.282, -0.452, -0.225, -0.25]</span><br><span class="line">  binary return   : [0.0, 0.0, 0.0, 0.0, 0.0]</span><br><span class="line">  progress return : [0.5, 0.0, -0.25, 0.0, -0.25]</span><br><span class="line">token-pooled mean  FDPO=0.4471  binary=0.3869</span><br><span class="line">trajectory-balanced mean (FDPO) = 0.4885</span><br><span class="line">rollout D re-grasp turns 3,4: FDPO return=[-0.225, -0.25]  progress return=[0.0, -0.25]</span><br></pre></td></tr></table></figure>
+
+<p>读这几行能看清 FDPO 的三个性质：<strong>（A）二元任务</strong>终止回报随 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span></span> 几何衰减（1.5→1.094），奖励果断、简洁的完成；<strong>（B）slip 回退</strong>在那一回合吃到 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.25</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.57</span></span></span></span></span> 低于 binary 的 0.729，但后面重新超过高水位又把回报抬回来；<strong>（C）停滞</strong>回合拿 0 回报，只有越过新前沿的早期阶段（0.238&#x2F;0.125）留着正分，而 binary 全 0——这正是 FDPO 能”救回有进度前缀”的地方；<strong>（D）drop-regrasp 循环</strong>因为前沿锁在 0.75、再抓不涨高水位，所以每个回合（−0.004…−0.452）都是非正回报，re-grasp 的第 3、4 回合 FDPO 给 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord">0.225</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">0.25</span><span class="mclose">]</span></span></span></span></span>，而无折扣 progress 会给出 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0.0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">0.25</span><span class="mclose">]</span></span></span></span></span>（甚至在真实循环里回灌正奖励被刷分）。最后两行说明长停滞的 C&#x2F;D 会压低 token 池化均值（0.4471），而轨迹平衡均值（0.4885）给每条轨迹等权，不被长 episode 主导。数字是合成的，仅用于说明机制。</p>
+<h3 id="6-实践要点与常见坑"><a href="#6-实践要点与常见坑" class="headerlink" title="6. 实践要点与常见坑"></a>6. 实践要点与常见坑</h3><ul>
+<li><strong>分词容差要和平台匹配</strong>：仿真日志用 0.5 cm 弦容差、真机日志放宽到 1.0 cm；段内禁止夹爪切换，低于死区（&lt;1.0 cm &#x2F; &lt;0.05 rad）写精确零，否则会把抖动当成有效位移学进去。</li>
+<li><strong>夹爪指令要回填</strong>：日志里 width 指令往往滞后于手指真正开合，用双阈值 Schmitt 触发器回填到运动起始（≤1.5 s），否则”抓&#x2F;放”时点学偏。</li>
+<li><strong>欧拉角双重覆盖</strong>：pitch 接近 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">±</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord">/2</span></span></span></span></span> 时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mclose">)</span></span></span></span></span>，一定要两分支都算、取 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span></span></span></span></span> 最小的，否则会出现 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span></span> 级别的假跳变。</li>
+<li><strong>Action-only SFT 会灾难性遗忘 VLM</strong>：去掉 VLM 协同流，16 项 VLM 宏平均从 ~68 掉到 52.11（2D 指点 −44.4 pp）；必须掺 8–16% VLM 数据并留 6% 纯文本锚点防 JSON 泄漏。</li>
+<li><strong>CoT 不是越长越好</strong>：冗长视觉散文会让失败 episode 平均拖到 119.7 回合；22-token 紧凑运动学 Short CoT 才是最优，且训练后零 CoT 常常反超 Think。</li>
+<li><strong>课程比 token 数更重要</strong>：同为 44B token，两阶段运动学退火比均匀全池 CPT 高 ~14.6 pp；低验证损失（单域 SFT 0.0728）会误导——线上照样落后 21.95 pp。</li>
+<li><strong>权重平均有收益</strong>：均衡版 + 双臂上权版做 50&#x2F;50 平均，作为 RL 的起点更稳。</li>
+<li><strong>FDPO 三件套缺一不可</strong>：前沿门控（防 drop-regrasp 刷分）+ 轨迹平衡归一化（防长停滞主导）+ SCAH（截停滞、省墙钟），去掉 SCAH 平均 rollout 从 28 吹到 55 回合（慢 2.16×）。</li>
+<li><strong>量化要保护状态</strong>：选择性 FP8&#x2F;FP4 时要保护 GDN（线性注意力状态）与注意力，MLP 可降到 4-bit；一刀切 4-bit 会让 LIBERO-10 掉 4.0 pp（greedy 更是掉到 86.0%）。</li>
+<li><strong>长时序靠视觉压缩</strong>：保留 Turn-0 锚点 + 滑窗 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></span>、每 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span> 步压缩较早回合，Turn-40 时延才能平在 111.7 ms。</li>
+</ul>
+<h3 id="7-小结"><a href="#7-小结" class="headerlink" title="7. 小结"></a>7. 小结</h3><ol>
+<li><strong>RUA 范式可以被完整训练出来</strong>：不改 VLM 结构、不接动作头，用”CPT → Co-SFT → 多轮 RL → 边缘部署”四段式，9B 模型就能在 LIBERO 达 99.55%、OOD LIBERO-Pro 80.25%，还把通用 VLM 能力抬了 +5.09 pp。</li>
+<li><strong>FDPO 是统一长程信用分配的干净解</strong>：前沿门控 + 轨迹平衡 + SCAH，无需 critic，就能同时处理二元&#x2F;多阶段任务、免疫 drop-regrasp 刷分，并以更少墙钟超过 Binary&#x2F;Progress 基线。</li>
+<li><strong>空间控制能内化进权重</strong>：训练后关掉思考反而在多个基准上略胜 Think，消除了 PEAR-27B 的 52.5 点塌缩——这是”System 2 → System 1”的直接证据。</li>
+<li><strong>实时部署是系统工程</strong>：靠 megakernel + 推测解码 + 选择性量化 + 视觉压缩，单张 5090D 做到 92.0 ms&#x2F;步（&gt;10 Hz）。</li>
+<li><strong>局限也很清楚</strong>：全套 RoboDojo 整体只有 12.27%（9B）&#x2F; 16.20%（27B），离”解决”还很远；27B 单 GPU 551.8 ms 已跌破 10 Hz；数据引擎依赖遥操作 + 校准过的 URDF&#x2F;外参；论文未提供项目主页或演示视频。</li>
+</ol>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="05-章通用"><a href="#05-章通用" class="headerlink" title="05 章通用"></a>05 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Jennifer Widom, <em>Tips for Writing Technical Papers</em>, Stanford.</li>
+<li>Michael Ernst, <em>How to Write a Technical Paper</em>.</li>
+<li>Simon Peyton Jones, <em>How to Write a Great Research Paper</em>, Microsoft Research.</li>
+<li>Justin Zobel, <em>Writing for Computer Science</em>, 3rd ed., Springer, 2014.</li>
+<li>Kate L. Turabian, <em>A Manual for Writers of Research Papers, Theses, and Dissertations</em>.</li>
+</ul>
+<p><strong>论文</strong></p>
+<ul>
+<li>Pineau et al., “Improving Reproducibility in Machine Learning Research”, NeurIPS, 2019.</li>
+<li>Raff, “A Step Toward Quantifying Independently Reproducible Machine Learning Research”, NeurIPS, 2019.</li>
+<li>Srinivasan Keshav, “How to Read a Paper”, ACM SIGCOMM Computer Communication Review, 2007.</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>Papers with Code — <a target="_blank" rel="noopener" href="https://paperswithcode.com/">https://paperswithcode.com</a></li>
+<li>Overleaf — <a target="_blank" rel="noopener" href="https://www.overleaf.com/">https://www.overleaf.com</a></li>
+<li>Zotero — <a target="_blank" rel="noopener" href="https://www.zotero.org/">https://www.zotero.org</a></li>
+<li>LeRobot — <a target="_blank" rel="noopener" href="https://github.com/huggingface/lerobot">https://github.com/huggingface/lerobot</a></li>
+</ul>
+<h3 id="05-03-07-06-专属"><a href="#05-03-07-06-专属" class="headerlink" title="05.03.07.06 专属"></a>05.03.07.06 专属</h3><p><strong>原文</strong></p>
+<ul>
+<li>Zhang, M.; Zhang, P.; Lin, J.; Wan, G.; and Hu, J. 2026. Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment. arXiv:2612.22941. Meituan technical report.</li>
+</ul>
+<p><strong>关键对照文献（原文真实引用）</strong></p>
+<ul>
+<li>Tang, J.; Zhang, Z.; Guo, J.; Zhao, F.; Zhao, Y.; Li, Z.; Li, X.; Zhao, Y.; Bian, S.; Liu, Z.; and Han, S. 2026. Training Reasoning Models in Simulation to Natively Use Real Robots. arXiv:2611.18562.（PEAR-27B，主要对照的开源 RUA）</li>
+<li>Yu, Q.; Zhang, Z.; Zhu, R.; Yuan, Y.; Zuo, X.; Yue, Y.; Dai, W.; Fan, T.; Liu, G.; Liu, J.; et al. 2025. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. NeurIPS 2025.（非对称裁剪 RL 目标的来源，也是 Binary RL 基线）</li>
+<li>Li, K.; Xiang, K.; Cheng, Z.; Qiao, P.; Zhu, M.; Hou, B.; Li, X.; Zeng, M.; et al. 2026. Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning. arXiv:2612.02557.（无折扣 Progress RL 基线）</li>
+<li>Zhou, X.; Xu, Y.; Tie, G.; Chen, Y.; Zhang, G.; Chu, D.; Zhou, P.; and Sun, L. 2025. LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization. arXiv:2510.03827.（OOD 评测，π0.5 掉到 0.75% 的来源）</li>
+<li>Fei, S.; Wang, S.; Shi, J.; Dai, Z.; Cai, J.; et al. 2026. LIBERO-Plus: A Progressive Robustness Benchmark for Vision-Language-Action Models. CVPR 2026, pp. 38574–38583.</li>
+<li>Black, K.; Brown, N.; Darpinian, J.; Dhabalia, K.; Driess, D.; Esmail, A.; Equi, M.; Finn, C.; Fusai, N.; Galliker, M. Y.; et al. 2025. π0.5: A Vision-Language-Action Model with Open-World Generalization. CoRL 2025.（主要对照 VLA）</li>
+<li>Chen, T. et al. 2026. RoboDojo. arXiv:2607.04434.（双臂多阶段 RL 主战场）</li>
+<li>Chen, T. et al. 2025. RoboTwin 2.0. arXiv:2506.18088.</li>
+<li>Liu, B. et al. 2023. LIBERO. NeurIPS Datasets &amp; Benchmarks.</li>
+<li>Zitkovich, B.; Yu, T.; Xu, S.; Xu, P.; Xiao, T.; Xia, F.; Wu, J.; et al. 2023. RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control. CoRL 2023.</li>
+<li>Kim, M. J.; Pertsch, K.; Karamcheti, S.; Xiao, T.; Balakrishna, A.; Nair, S.; Rafailov, R.; Foster, E.; Sanketi, P.; Vuong, Q.; et al. 2024. OpenVLA: An Open-Source Vision-Language-Action Model. CoRL 2024. arXiv:2406.09246.</li>
+<li>Qwen Team. 2026. Qwen3.5: Towards Native Multimodal Agents.（底座，<a target="_blank" rel="noopener" href="https://qwen.ai/blog?id=qwen3.5">https://qwen.ai/blog?id=qwen3.5</a> ）</li>
+<li>Kwon, W. et al. 2023. Efficient Memory Management for Large Language Model Serving with PagedAttention（vLLM）. SOSP 2023.</li>
+<li>Liu, Y. et al. 2025. LMCache. arXiv:2510.09665.</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>SPAR 官方代码 — <a target="_blank" rel="noopener" href="https://github.com/manyuan97/spar">https://github.com/manyuan97/spar</a></li>
+<li>SPAR 模型合集 — <a target="_blank" rel="noopener" href="https://huggingface.co/collections/manyuan97/spar">https://huggingface.co/collections/manyuan97/spar</a></li>
+<li>评测基准：LIBERO、RoboDojo、RoboTwin 2.0、RoboCasa、BridgeData V2、CALVIN；推理基础设施：verl、vLLM、LMCache、FlashAttention（均为原文致谢中列出的工具&#x2F;数据集，无官方新增 URL）。</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="../../05.03.07-VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/05.03.07.01-Physical-Intelligence-%E7%B3%BB%E5%88%97%E5%B7%A5%E4%BD%9C%E8%A7%A3%E8%AF%BB/">05.03.07.01 Physical Intelligence 系列工作解读</a></li>
+<li><a href="../../05.03.07-VLA%E4%B8%8E%E9%95%BF%E5%BA%8F%E5%88%97%E4%BB%BB%E5%8A%A1%E5%AD%A6%E4%B9%A0/05.03.07.03-StarVLA%EF%BC%9A%E4%B9%90%E9%AB%98%E5%BC%8F-VLA-%E4%BB%A3%E7%A0%81%E5%9F%BA%E5%BA%A7/">05.03.07.03 StarVLA：乐高式-VLA-代码基座</a></li>
+<li><a href="../05.03.14.01-GR00T-2%EF%BC%9A%E9%9D%A2%E5%90%91%E6%B3%9B%E5%8C%96%E3%80%81%E7%81%B5%E5%B7%A7%E4%B8%8E%E9%80%82%E5%BA%94%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/">05.03.07.05 GR00T-2：面向泛化、灵巧与适应的机器人基础模型</a></li>
+<li><a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.13-NVIDIA-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%A0%94%E7%A9%B6%E4%B8%93%E9%A2%98/05.03.13.02-GR00T-N1%EF%BC%9A%E5%BC%80%E6%94%BE%E7%9A%84%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/" title="05.03.13.02 GR00T N1：开放的人形机器人基础模型">05.03.13.02 GR00T N1：开放的人形机器人基础模型</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.14-%E5%85%B7%E8%BA%AB%E5%A4%A7%E6%A8%A1%E5%9E%8B/05.03.14.02-SPAR%EF%BC%9A%E4%BB%8E%E9%A2%84%E8%AE%AD%E7%BB%83%E5%88%B0%E5%AE%9E%E6%97%B6%E9%83%A8%E7%BD%B2%E7%9A%84%E5%8E%9F%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6%E6%89%A9%E5%B1%95/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.14-%E5%85%B7%E8%BA%AB%E5%A4%A7%E6%A8%A1%E5%9E%8B/05.03.14.02-SPAR%EF%BC%9A%E4%BB%8E%E9%A2%84%E8%AE%AD%E7%BB%83%E5%88%B0%E5%AE%9E%E6%97%B6%E9%83%A8%E7%BD%B2%E7%9A%84%E5%8E%9F%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6%E6%89%A9%E5%B1%95/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                                    <span class="chip bg-color">科研</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                                    <span class="chip bg-color">论文</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                                    <span class="chip bg-color">论文精读与复现</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%85%B7%E8%BA%AB%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
+                                    <span class="chip bg-color">具身大模型</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/SPAR/">
+                                    <span class="chip bg-color">SPAR</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Robot-Use-Agent/">
+                                    <span class="chip bg-color">Robot-Use Agent</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%8E%9F%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6/">
+                                    <span class="chip bg-color">原生机器人控制</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%8C%81%E7%BB%AD%E9%A2%84%E8%AE%AD%E7%BB%83/">
+                                    <span class="chip bg-color">持续预训练</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%A4%9A%E8%BD%AE%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                                    <span class="chip bg-color">多轮强化学习</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/FDPO/">
+                                    <span class="chip bg-color">FDPO</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.11-%E4%BA%BA%E5%BD%A2%E4%B8%8E%E8%85%BF%E8%B6%B3%E8%BF%90%E5%8A%A8/05.03.11.02-Multi-Phase-Loco-Manipulation%EF%BC%9A%E7%9B%B8%E4%BD%8D%E6%9D%A1%E4%BB%B6%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/1.jpg" class="responsive-img" alt="05.03.11.02 Multi-Phase Loco-Manipulation：相位条件策略优化">
+                        
+                        <span class="card-title">05.03.11.02 Multi-Phase Loco-Manipulation：相位条件策略优化</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">强化学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/">
+                        <span class="chip bg-color">人形机器人</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BA%BA%E5%BD%A2%E4%B8%8E%E8%85%BF%E8%B6%B3%E8%BF%90%E5%8A%A8/">
+                        <span class="chip bg-color">人形与腿足运动</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/PPO/">
+                        <span class="chip bg-color">PPO</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%BB%E5%8A%A8%E6%93%8D%E4%BD%9C/">
+                        <span class="chip bg-color">移动操作</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05.03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/05.03.10-%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/05.03.10.09-Narcissus%EF%BC%9A%E4%BB%BB%E6%84%8F%E8%A7%86%E9%A2%91%E3%80%81%E4%BB%BB%E6%84%8F%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84-Real-to-Sim-%E4%B8%8E-Sim-to-Real-%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%9B%E5%8C%96/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/4.jpg" class="responsive-img" alt="05.03.10.09 Narcissus：任意视频、任意机器人的 Real-to-Sim 与 Sim-to-Real 智能体进化">
+                        
+                        <span class="card-title">05.03.10.09 Narcissus：任意视频、任意机器人的 Real-to-Sim 与 Sim-to-Real 智能体进化</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/" class="post-category">
+                                    05 科研与论文
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/05-%E7%A7%91%E7%A0%94%E4%B8%8E%E8%AE%BA%E6%96%87/05-03-%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/" class="post-category">
+                                    05.03 论文精读与复现
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E7%A7%91%E7%A0%94/">
+                        <span class="chip bg-color">科研</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87/">
+                        <span class="chip bg-color">论文</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0/">
+                        <span class="chip bg-color">论文精读与复现</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F/">
+                        <span class="chip bg-color">数字孪生</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%9C%9F%E6%9C%BA/">
+                        <span class="chip bg-color">仿真到真机</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">递归自我改进与强化学习</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Real2Sim2Real/">
+                        <span class="chip bg-color">Real2Sim2Real</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%9B%E5%8C%96/">
+                        <span class="chip bg-color">智能体进化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

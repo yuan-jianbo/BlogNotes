@@ -1,0 +1,1370 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.04.07 Rust 在机器人中的可行性评估, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.04.07 Rust 在机器人中的可行性评估 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.04.07 Rust 在机器人中的可行性评估</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">01.04 C++ 与高性能计算</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                                <span class="chip bg-color">C++ 与高性能计算</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/" class="post-category">
+                                01.04 C++ 与高性能计算
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.04 C++ 与高性能计算</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Rust 用<strong>所有权（ownership）+ 借用检查（borrow checker）+ <code>Send</code>&#x2F;<code>Sync</code> 标记</strong>在编译期消除数据竞争与 use-after-free，且没有 GC 与运行时，性能与 C++ 同量级。对机器人而言，它的吸引力是”实时 + 内存安全 + 并发不犯错”，阻力是”生态与 C++ 栈（ROS 2、Eigen、Pinocchio、MuJoCo）的互操作成本”。本文给出一个<strong>量化评估框架</strong>：从内存安全缺陷率、实时延迟分布、生态成熟度、团队学习曲线四个维度打分；用借用检查的形式化规则（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">共享只读</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">独占可变</span></span></span></span></span></span> 的互斥不变量）说明它能防什么、防不了什么（死锁、逻辑错误、数值错误它都不管）；并用纯 Python 实现一个小型<strong>借用检查器模拟器</strong>：对”引用&#x2F;可变引用&#x2F;移动&#x2F;释放”的操作序列判定是否违反借用规则，对应 Rust 的 3 条编译错误（use after move、two mutable borrows、borrow while mutably borrowed）。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Rust 的优势</th>
+<th>Rust 的短板</th>
+<th>对机器人的含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内存安全</td>
+<td>编译期无 UB（safe Rust）</td>
+<td><code>unsafe</code> 仍可能 UB；FFI 是 unsafe</td>
+<td>控制&#x2F;驱动代码崩溃与静默错误减少</td>
+</tr>
+<tr>
+<td>实时性</td>
+<td>无 GC、无隐式分配；<code>no_std</code> 可裸机</td>
+<td>动态分发与 <code>Box</code>&#x2F;<code>Rc</code> 仍分配</td>
+<td>可写 1 kHz 无分配环；但需审计分配点</td>
+</tr>
+<tr>
+<td>并发</td>
+<td><code>Send</code>&#x2F;<code>Sync</code> 让数据竞争是编译错</td>
+<td>不防死锁、不防逻辑竞争</td>
+<td>多线程节点更可证</td>
+</tr>
+<tr>
+<td>生态</td>
+<td><code>cargo</code>、<code>nalgebra</code>、<code>rerun</code>、Zenoh、Rerun</td>
+<td>ROS 2 绑定（<code>rclrs</code>）成熟度不如 <code>rclcpp</code>；Eigen 无直接对应</td>
+<td>关键算法可能缺库</td>
+</tr>
+<tr>
+<td>互操作</td>
+<td><code>cxx</code>、<code>bindgen</code>、<code>PyO3</code>、<code>C</code> ABI</td>
+<td>模板库（Eigen）不可直接用；跨语言异常&#x2F;所有权</td>
+<td>与现有 C++ 栈混合需要薄胶水层</td>
+</tr>
+<tr>
+<td>团队</td>
+<td>编译器错误信息好、工具链统一</td>
+<td>学习曲线陡（借用、生命周期、trait）</td>
+<td>招聘与上手时间</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人软件的安全性统计常被引用：大型 C&#x2F;C++ 项目里约 70% 的严重安全漏洞是内存安全缺陷（微软、Chromium 的公开数据）；机器人是 Cyber-Physical System，一个指针错误可能让机械臂失控。Rust 的提议是”把 UB 从运行时挪到编译期”：</p>
+<ol>
+<li><strong>控制代码里的 use-after-free &#x2F; 数据竞争</strong>：C++ 里一个回调捕获了 <code>this</code> 或引用了已销毁的对象，运行时表现为随机崩溃；Rust 的生命周期标注让这种引用<strong>编译不过</strong>。</li>
+<li><strong>多线程共享</strong>：C++ 里两个线程同时 <code>push_back</code> 是 UB；Rust 的 <code>&amp;mut</code> 独占借用让”同时可变访问”在类型上不可能，且 <code>Send</code>&#x2F;<code>Sync</code> 约束跨线程传递。</li>
+<li><strong>实时</strong>：Rust 没有 GC、无隐藏分配（除非你写 <code>Box</code>&#x2F;<code>Vec</code>），<code>no_std</code> 可用于 MCU；但 <code>Rc</code>&#x2F;<code>RefCell</code> 运行时检查、<code>Box</code> 堆分配仍需自己审计——它不会替你消除分配，只是让<strong>分配出现在代码里可 grep</strong>。</li>
+<li><strong>与现有栈的摩擦</strong>：ROS 2 的官方 C++ 与 Python 客户端成熟，Rust 的 <code>rclrs</code>（ros2-rust）仍在追赶；Eigen 是模板库，Rust 侧用 <code>nalgebra</code>&#x2F;<code>faer</code> 替代，但 PyTorch 的 C++ 扩展、Pinocchio 的绑定都要求 C++。所以”能不能用 Rust”的问题实际上是”边界划在哪里、成本是多少”。</li>
+</ol>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-所有权与移动"><a href="#2-1-所有权与移动" class="headerlink" title="2.1 所有权与移动"></a>2.1 所有权与移动</h4><p>Rust 的所有权规则（可视为线性逻辑）：每个值恰有一个<strong>所有者变量</strong>；所有权可以在<strong>移动</strong>（赋值&#x2F;传参&#x2F;返回）时转移；所有者离开作用域时值被 <code>drop</code>。用资源计数表示就是</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">owner</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">唯一</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">move</span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">owner</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">失效（编译期标记不可用）</span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>与 C++ 的 <code>std::move</code> 不同，Rust 的移动是<strong>默认语义</strong>（不用 <code>move</code> 关键字）、且<strong>源在编译期失效</strong>（C++ 是运行期”有效但未指定”状态）。<code>Copy</code> 类型（<code>i32</code>、<code>f64</code>、<code>bool</code>、小数组、元组）移动即复制，不失效。</p>
+<h4 id="2-2-借用规则"><a href="#2-2-借用规则" class="headerlink" title="2.2 借用规则"></a>2.2 借用规则</h4><p>对同一资源在任一时刻的引用必须满足：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">∀</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord">#</span><span class="mord text"><span class="mord">shared refs </span></span><span class="mopen">(</span><span class="mord">&amp;</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">#</span><span class="mord text"><span class="mord">mutable refs </span></span><span class="mopen">(</span><span class="mord">&amp;</span><span class="mord mathnormal">m</span><span class="mord mathnormal">u</span><span class="mord mathnormal" style="margin-right:0.1389em;">tT</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord">0</span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">#</span><span class="mord text"><span class="mord">mutable refs</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.</span></span></span></span></span></div>
+<p>即 <strong><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个只读引用 或 1 个可变引用，二选一</strong>（”共享 XOR 可变”）。借用不得<strong>比其所有者活得更久</strong>（生命周期 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">lt</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">ref</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">lt</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">owner</span></span><span class="mclose">)</span></span></span></span></span>）——这是悬垂引用被拒的规则。还有一个<strong>移动与借用的互斥</strong>：只要存在活跃的借用（未结束），就不能移动或重新赋值的资源（”borrow while moved &#x2F; moved while borrowed”）。</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>违反时的编译器错误</th>
+<th>防的 bug</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>唯一所有权</td>
+<td><code>use of moved value</code></td>
+<td>double free、use-after-free</td>
+</tr>
+<tr>
+<td>共享 XOR 可变</td>
+<td><code>cannot borrow x as mutable because it is also borrowed as immutable</code></td>
+<td>迭代器失效、数据竞争</td>
+</tr>
+<tr>
+<td>可变引用唯一</td>
+<td><code>cannot borrow x as mutable more than once</code></td>
+<td>别名写冲突</td>
+</tr>
+<tr>
+<td>借用不超出所有者</td>
+<td><code>does not live long enough</code></td>
+<td>悬垂引用</td>
+</tr>
+<tr>
+<td>借用期间不可移动</td>
+<td><code>cannot move out of x because it is borrowed</code></td>
+<td>迭代中改容器</td>
+</tr>
+<tr>
+<td><code>Send</code>&#x2F;<code>Sync</code></td>
+<td><code>Rc&lt;T&gt; cannot be sent between threads</code></td>
+<td>数据竞争</td>
+</tr>
+</tbody></table>
+<p><strong>借用检查的保守性</strong>：它可能拒绝<strong>实际安全</strong>的程序（”false positive”），例如把”从 <code>Vec</code> 取元素、再修改另一个元素”写成两个 <code>&amp;mut</code>——需要 <code>split_at_mut</code>、<code>get_many_mut</code> 或索引重取。生命周期的标注（<code>&#39;a</code>）是给检查器看的约束关系：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord texttt">fn foo&lt;’a&gt;(x: &amp;’a T) -&gt; &amp;’a U</span></span></span></span></span></span> 表示返回值与 <code>x</code> 同生命周期。</p>
+<h4 id="2-3-Send-与-Sync"><a href="#2-3-Send-与-Sync" class="headerlink" title="2.3 Send 与 Sync"></a>2.3 <code>Send</code> 与 <code>Sync</code></h4><ul>
+<li><code>Send</code>：类型的值可以<strong>跨线程移动</strong>（不能的是 <code>Rc&lt;T&gt;</code>、裸指针、<code>RefCell</code> 的引用但 <code>RefCell&lt;T&gt;</code> 本身是 <code>Send</code> 若 <code>T: Send</code>）。</li>
+<li><code>Sync</code>：<code>&amp;T</code> 可以跨线程共享（<code>T: Sync</code>）。自动派生规则：</li>
+</ul>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Send</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">struct </span></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">∀</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">fields</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Send</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Sync</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">∀</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Sync</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>手动实现 <code>unsafe impl Send</code> 是”承诺编译器自己负责”。<code>Arc&lt;Mutex&lt;T&gt;&gt;</code> 是跨线程共享可变状态的默认组合：<code>Arc</code> 提供 <code>Send + Sync</code> 的引用计数共享，<code>Mutex</code> 在运行时保证独占访问（<strong>编译器不防你在锁内做错事</strong>）。<code>std::sync::Mutex</code> 在 Rust 里被”中毒”（poison）机制保护：持锁线程 panic 后其他线程 <code>lock()</code> 返回 <code>Err</code>。</p>
+<h4 id="2-4-“Rust-不防什么”"><a href="#2-4-“Rust-不防什么”" class="headerlink" title="2.4 “Rust 不防什么”"></a>2.4 “Rust 不防什么”</h4><p>安全 Rust 保证的是<strong>内存安全</strong>与<strong>无数据竞争</strong>，不是全部正确性：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">safe Rust</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord cjk_fallback">无</span><span class="mord"> UB</span><span class="mord cjk_fallback">、无数据竞争</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">safe Rust</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel amsrm">⇏</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">无死锁、无逻辑错、无数值错、无内存泄漏</span></span><span class="mord">.</span></span></span></span></span></div>
+<ul>
+<li><strong>死锁</strong>：<code>Mutex</code> 的顺序问题、<code>RwLock</code> 的写锁饥饿、异步里跨 <code>await</code> 持锁。</li>
+<li><strong>逻辑竞争</strong>：<code>AtomicBool</code> 的 check-then-act 不是原子的（要用 <code>compare_exchange</code>）。</li>
+<li><strong>解释器&#x2F;数值</strong>：<code>f64</code> 的 NaN、索引越界（<strong>会 panic</strong>，不是 UB）、整数溢出（debug 下 panic，release 下回绕——除零 panic）。</li>
+<li><strong><code>unsafe</code></strong>：FFI、<code>Vec::set_len</code>、裸指针解引用——这些又是 UB 的来源；Rust 项目的 <code>unsafe</code> 必须被审计与限制在少数模块。</li>
+<li><strong>实时性</strong>：借用检查不管分配与锁；<code>Box::new</code> 在热路径照样是 <code>malloc</code>。</li>
+</ul>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-借用检查器的最小模型"><a href="#3-1-借用检查器的最小模型" class="headerlink" title="3.1 借用检查器的最小模型"></a>3.1 借用检查器的最小模型</h4><p>对一个变量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 维护状态：<code>valid</code>（是否已移动）、<code>shared: int</code>（活跃共享借用数）、<code>mut_borrow: int</code>（活跃可变借用数，0 或 1）、<code>freed</code>（是否已 <code>drop</code>）。操作与判据：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>前提</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>let y = x;</code>（移动）</td>
+<td><code>valid ∧ shared=0 ∧ mut_borrow=0</code></td>
+<td><code>x.valid=false</code></td>
+</tr>
+<tr>
+<td><code>let r = &amp;x;</code></td>
+<td><code>valid</code></td>
+<td><code>shared += 1</code></td>
+</tr>
+<tr>
+<td><code>let m = &amp;mut x;</code></td>
+<td><code>valid ∧ shared=0 ∧ mut_borrow=0</code></td>
+<td><code>mut_borrow = 1</code></td>
+</tr>
+<tr>
+<td><code>use(r)</code></td>
+<td><code>valid</code>（且所有者未移动）</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>use(m)</code></td>
+<td><code>valid ∧ mut_borrow=1</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>drop_ref(r)</code></td>
+<td>—</td>
+<td><code>shared -= 1</code>（或 <code>mut_borrow=0</code>）</td>
+</tr>
+<tr>
+<td><code>drop(x)</code></td>
+<td><code>shared=0 ∧ mut_borrow=0</code></td>
+<td><code>freed=true</code></td>
+</tr>
+</tbody></table>
+<p>不满足前提时的拒绝即对应错误的编译错误。一个实际的例子是：</p>
+<figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> <span class="variable">v</span> = <span class="built_in">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];</span><br><span class="line"><span class="keyword">let</span> <span class="variable">first</span> = &amp;v[<span class="number">0</span>];        <span class="comment">// shared borrow of v (lives to last use)</span></span><br><span class="line">v.<span class="title function_ invoke__">push</span>(<span class="number">4</span>);                <span class="comment">// cannot borrow `v` as mutable: it is borrowed</span></span><br><span class="line"><span class="built_in">println!</span>(<span class="string">&quot;&#123;&#125;&quot;</span>, first);</span><br></pre></td></tr></table></figure>
+
+<p><code>push</code> 拒是因为 <code>v</code> 还可能 reallocate，令 <code>first</code> 悬垂。把 <code>println!</code> 移到 <code>push</code> 之前、或让 <code>first</code> 的作用域结束就通过（NLL，non-lexical lifetimes：借用存活到<strong>最后一次使用</strong>而非块末）。</p>
+<h4 id="3-2-评估打分函数"><a href="#3-2-评估打分函数" class="headerlink" title="3.2 评估打分函数"></a>3.2 评估打分函数</h4><p>设四个维度的分数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span>、权重 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（和为 1），总分</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">Rust</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3277em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">stay</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3277em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.433em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">C++</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.267em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>决策不是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">Rust</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">stay</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 这么简单——它是一次<strong>分模块的边际分析</strong>：在”新模块且无重 C++ 依赖”处 Rust 得分高；在”要调 Eigen&#x2F;Pinocchio&#x2F;ROS 2 C++ 接口”处 Rust 要写 FFI 胶水，得分被互操作成本拉低。实践推荐的判据是：<strong>新代码、边界清晰、安全关键</strong>（驱动、通信解析、状态机、数据管道）可以 Rust；<strong>与现有 C++ 模板库深度耦合的控制&#x2F;优化</strong>保持 C++。</p>
+<h4 id="3-3-示意图：所有权-借用生命周期的时间轴"><a href="#3-3-示意图：所有权-借用生命周期的时间轴" class="headerlink" title="3.3 示意图：所有权&#x2F;借用生命周期的时间轴"></a>3.3 示意图：所有权&#x2F;借用生命周期的时间轴</h4><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="rs1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+    <marker id="rs2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <line x1="40" y1="60" x2="640" y2="60" stroke="#475467" stroke-width="1.2" marker-end="url(#rs1)"/>
+  <text x="600" y="50" font-size="10" fill="#475467">时间 / 作用域</text>
+  <text x="40" y="36" font-size="12" fill="#101828" font-weight="600">let v = vec![...] 的生命周期</text>
+  <!-- valid -->
+  <rect x="40" y="70" width="440" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="52" y="88" font-size="11" fill="#1e3a8a">v 有效（活到块末）</text>
+  <!-- shared borrows -->
+  <rect x="120" y="106" width="90" height="24" rx="4" fill="#dcfce7" stroke="#15803d"/>
+  <text x="130" y="122" font-size="10" fill="#065f46">r1 = &amp;v</text>
+  <rect x="230" y="106" width="90" height="24" rx="4" fill="#dcfce7" stroke="#15803d"/>
+  <text x="240" y="122" font-size="10" fill="#065f46">r2 = &amp;v</text>
+  <text x="330" y="122" font-size="10" fill="#065f46">可以同时多个共享借用</text>
+  <!-- mutable borrow -->
+  <rect x="400" y="106" width="120" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/>
+  <text x="410" y="122" font-size="10" fill="#92400e">m = &amp;mut v</text>
+  <!-- move -->
+  <line x1="545" y1="50" x2="545" y2="200" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="470" y="152" font-size="10" fill="#b91c1c">v 在 545 处 move 走后不可再用</text>
+  <text x="470" y="168" font-size="10" fill="#b91c1c">(use after move 是编译错)</text>
+  <!-- conflicts -->
+  <line x1="155" y1="130" x2="460" y2="130" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="40" y="192" font-size="11" fill="#475467">共享 XOR 可变：r1/r2 存活期间不能再借 &amp;mut；&amp;mut 存活期间不能借 &amp; 或再借 &amp;mut</text>
+  <text x="40" y="212" font-size="11" fill="#475467">NLL：借用到"最后一次使用"就结束，所以把 println!(r1) 放前面可让 push 通过</text>
+
+  <rect x="40" y="232" width="600" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="50" y="252" font-size="11" fill="#0f172a">Rust 不防：死锁（Mutex 顺序）、逻辑竞争（check-then-act）、数值/索引错误（panic）、unsafe 块里的 UB</text>
+  <text x="50" y="272" font-size="11" fill="#475467">它防的是：构造-释放不变量、别名与可变性的交叉、跨线程 Send/Sync —— 即"内存安全 + 数据竞争自由"</text>
+</svg>
+
+<h4 id="3-4-互操作的成本估算"><a href="#3-4-互操作的成本估算" class="headerlink" title="3.4 互操作的成本估算"></a>3.4 互操作的成本估算</h4><p>若新模块要与 C++ 库三方交互，成本主要在：</p>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>方案</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rust → C++ 函数</td>
+<td><code>extern &quot;C&quot;</code> + <code>bindgen</code>（C ABI）；或 <code>cxx</code>（Rust&#x2F;C++ 共享类型）</td>
+<td>每个接口一层 wrapper；异常不能跨 FFI（需 <code>catch_unwind</code>&#x2F;<code>try</code> 转错误码）</td>
+</tr>
+<tr>
+<td>Rust → C++ 模板（Eigen）</td>
+<td>不可直接；用 <code>nalgebra</code>&#x2F;<code>faer</code> 或经 C ABI 薄封装</td>
+<td>模板实例化在 C++ 侧，Rust 只看到不透明指针</td>
+</tr>
+<tr>
+<td>Rust → Python</td>
+<td>PyO3 &#x2F; maturin</td>
+<td>成熟、比 pybind11 的编译更快；GIL 规则相同</td>
+</tr>
+<tr>
+<td>C++ → Rust</td>
+<td>反向：Rust 编成 <code>staticlib</code>&#x2F;<code>cdylib</code>，C++ 调 <code>extern &quot;C&quot;</code></td>
+<td>需要 C ABI 边界，类型尽量 <code>#[repr(C)]</code></td>
+</tr>
+<tr>
+<td>消息 &#x2F; 序列化</td>
+<td><code>serde</code> + <code>bincode</code>&#x2F;<code>prost</code>，ROS 2 消息用 <code>rclrs</code></td>
+<td>ROS 2 的 Rust 绑定生态不如 C++ 全</td>
+</tr>
+</tbody></table>
+<p>经验：<strong>FFI 每多一个边界，调试成本增加；把 Rust 用在”一个进程内的一个独立服务&#x2F;库，边界是几条 C ABI 或一个 socket&#x2F;IPC”时收益最大</strong>。</p>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的 Python 脚本实现 3.1 的借用检查器：对一段操作序列（<code>move</code>、<code>borrow</code>、<code>borrow_mut</code>、<code>use</code>、<code>drop_ref</code>、<code>drop</code>）逐条检查前置条件，遇到违反就抛出带 Rust 风格错误信息的 <code>BorrowError</code> 并停在第一条错误上。它验证了表里的五条规则，并对比必错、必对两种写法。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Simulate Rust&#x27;s borrow checker (move / shared / mutable borrow).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> dataclasses <span class="keyword">import</span> dataclass</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Var</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;State of one variable / resource in the borrow checker.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    valid: <span class="built_in">bool</span> = <span class="literal">True</span>          <span class="comment"># False after a move or drop</span></span><br><span class="line">    shared: <span class="built_in">int</span> = <span class="number">0</span>             <span class="comment"># active shared borrows (&amp;T)</span></span><br><span class="line">    mutable: <span class="built_in">bool</span> = <span class="literal">False</span>       <span class="comment"># one active &amp;mut T</span></span><br><span class="line">    freed: <span class="built_in">bool</span> = <span class="literal">False</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">BorrowError</span>(<span class="title class_ inherited__">Exception</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Mirrors the compile errors of rustc&#x27;s borrow checker.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">step</span>(<span class="params">state: <span class="built_in">dict</span>[<span class="built_in">str</span>, Var], op: <span class="built_in">tuple</span></span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Apply one op or raise BorrowError with a rustc-like message.&quot;&quot;&quot;</span></span><br><span class="line">    kind, name = op[<span class="number">0</span>], op[<span class="number">1</span>]</span><br><span class="line">    v = state.setdefault(name, Var())</span><br><span class="line">    <span class="keyword">if</span> kind == <span class="string">&quot;move&quot;</span>:</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> v.valid:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(<span class="string">f&quot;use of moved value: `<span class="subst">&#123;name&#125;</span>`&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> v.shared <span class="keyword">or</span> v.mutable:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(</span><br><span class="line">                <span class="string">f&quot;cannot move out of `<span class="subst">&#123;name&#125;</span>` because it is borrowed&quot;</span>)</span><br><span class="line">        v.valid = <span class="literal">False</span></span><br><span class="line">    <span class="keyword">elif</span> kind == <span class="string">&quot;borrow&quot;</span>:</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> v.valid:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(<span class="string">f&quot;`<span class="subst">&#123;name&#125;</span>` does not live long enough&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> v.mutable:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(</span><br><span class="line">                <span class="string">f&quot;cannot borrow `<span class="subst">&#123;name&#125;</span>` as immutable because it is &quot;</span></span><br><span class="line">                <span class="string">&quot;also borrowed as mutable&quot;</span>)</span><br><span class="line">        v.shared += <span class="number">1</span></span><br><span class="line">    <span class="keyword">elif</span> kind == <span class="string">&quot;borrow_mut&quot;</span>:</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> v.valid:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(<span class="string">f&quot;`<span class="subst">&#123;name&#125;</span>` does not live long enough&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> v.shared &gt; <span class="number">0</span>:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(</span><br><span class="line">                <span class="string">f&quot;cannot borrow `<span class="subst">&#123;name&#125;</span>` as mutable because it is &quot;</span></span><br><span class="line">                <span class="string">&quot;also borrowed as immutable&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> v.mutable:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(</span><br><span class="line">                <span class="string">f&quot;cannot borrow `<span class="subst">&#123;name&#125;</span>` as mutable more than once&quot;</span>)</span><br><span class="line">        v.mutable = <span class="literal">True</span></span><br><span class="line">    <span class="keyword">elif</span> kind == <span class="string">&quot;use&quot;</span>:</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> v.valid:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(<span class="string">f&quot;use of moved value: `<span class="subst">&#123;name&#125;</span>`&quot;</span>)</span><br><span class="line">    <span class="keyword">elif</span> kind == <span class="string">&quot;drop_ref&quot;</span>:</span><br><span class="line">        <span class="keyword">if</span> op[<span class="number">2</span>] == <span class="string">&quot;shared&quot;</span>:</span><br><span class="line">            v.shared -= <span class="number">1</span></span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            v.mutable = <span class="literal">False</span></span><br><span class="line">    <span class="keyword">elif</span> kind == <span class="string">&quot;drop&quot;</span>:</span><br><span class="line">        <span class="keyword">if</span> v.shared <span class="keyword">or</span> v.mutable:</span><br><span class="line">            <span class="keyword">raise</span> BorrowError(</span><br><span class="line">                <span class="string">f&quot;cannot drop `<span class="subst">&#123;name&#125;</span>` while borrowed&quot;</span>)</span><br><span class="line">        v.freed = <span class="literal">True</span></span><br><span class="line">        v.valid = <span class="literal">False</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(kind)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check</span>(<span class="params">ops: <span class="built_in">list</span>[<span class="built_in">tuple</span>]</span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Run ops; return &#x27;ok&#x27; or the first BorrowError message.&quot;&quot;&quot;</span></span><br><span class="line">    state: <span class="built_in">dict</span>[<span class="built_in">str</span>, Var] = &#123;&#125;</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">for</span> op <span class="keyword">in</span> ops:</span><br><span class="line">            step(state, op)</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;ok&quot;</span></span><br><span class="line">    <span class="keyword">except</span> BorrowError <span class="keyword">as</span> err:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">f&quot;error: <span class="subst">&#123;err&#125;</span>&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    cases = &#123;</span><br><span class="line">        <span class="string">&quot;use_after_move&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;move&quot;</span>, <span class="string">&quot;x&quot;</span>, <span class="literal">None</span>), (<span class="string">&quot;use&quot;</span>, <span class="string">&quot;x&quot;</span>, <span class="literal">None</span>)],</span><br><span class="line">        <span class="string">&quot;moved_while_borrowed&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>), (<span class="string">&quot;move&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="literal">None</span>)],</span><br><span class="line">        <span class="string">&quot;two_mut_borrows&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow_mut&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;mutable&quot;</span>),</span><br><span class="line">            (<span class="string">&quot;borrow_mut&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;mutable&quot;</span>)],</span><br><span class="line">        <span class="string">&quot;shared_then_mut&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>), (<span class="string">&quot;borrow_mut&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;mutable&quot;</span>)],</span><br><span class="line">        <span class="string">&quot;mut_then_shared&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow_mut&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;mutable&quot;</span>), (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>)],</span><br><span class="line">        <span class="string">&quot;push_while_borrowed&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>), (<span class="string">&quot;borrow_mut&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;mutable&quot;</span>)],</span><br><span class="line">        <span class="string">&quot;nll_ok&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>), (<span class="string">&quot;use&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>),</span><br><span class="line">            (<span class="string">&quot;drop_ref&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>),</span><br><span class="line">            (<span class="string">&quot;borrow_mut&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;mutable&quot;</span>), (<span class="string">&quot;drop_ref&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;mut&quot;</span>)],</span><br><span class="line">        <span class="string">&quot;many_shared_ok&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>), (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>),</span><br><span class="line">            (<span class="string">&quot;use&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>)],</span><br><span class="line">        <span class="string">&quot;drop_while_borrowed&quot;</span>: [</span><br><span class="line">            (<span class="string">&quot;borrow&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;shared&quot;</span>), (<span class="string">&quot;drop&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="literal">None</span>)],</span><br><span class="line">        <span class="string">&quot;ok_simple&quot;</span>: [(<span class="string">&quot;use&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="string">&quot;m&quot;</span>), (<span class="string">&quot;drop&quot;</span>, <span class="string">&quot;v&quot;</span>, <span class="literal">None</span>)],</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> name, ops <span class="keyword">in</span> cases.items():</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name:22s&#125;</span> -&gt; <span class="subst">&#123;check(ops)&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> check(cases[<span class="string">&quot;ok_simple&quot;</span>]) == <span class="string">&quot;ok&quot;</span> == check(cases[<span class="string">&quot;nll_ok&quot;</span>])</span><br><span class="line">    <span class="keyword">assert</span> check(cases[<span class="string">&quot;two_mut_borrows&quot;</span>]).startswith(<span class="string">&quot;error:&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">use_after_move         -&gt; error: use of moved value: `x`</span><br><span class="line">moved_while_borrowed   -&gt; error: cannot move out of `v` because it is borrowed</span><br><span class="line">two_mut_borrows        -&gt; error: cannot borrow `v` as mutable more than once</span><br><span class="line">shared_then_mut        -&gt; error: cannot borrow `v` as mutable because it is also borrowed as immutable</span><br><span class="line">mut_then_shared        -&gt; error: cannot borrow `v` as immutable because it is also borrowed as mutable</span><br><span class="line">push_while_borrowed    -&gt; error: cannot borrow `v` as mutable because it is also borrowed as immutable</span><br><span class="line">nll_ok                 -&gt; ok</span><br><span class="line">many_shared_ok         -&gt; ok</span><br><span class="line">drop_while_borrowed    -&gt; error: cannot drop `v` while borrowed</span><br><span class="line">ok_simple              -&gt; ok</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>十行输出与 3.1 的规则表逐条对应：<code>use_after_move</code> 与 <code>moved_while_borrowed</code> 是”移动后不可用”与”借用期间不可移动”；<code>two_mut_borrows</code> 是”可变引用唯一”；<code>shared_then_mut</code>&#x2F;<code>mut_then_shared</code> 是”共享 XOR 可变”的两个方向（错误文本正是 rustc 的经典措辞）；<code>drop_while_borrowed</code> 是”借用期间不可 drop”（对应 <code>vec!</code> 的 <code>push</code> 在 <code>first = &amp;v[0]</code> 存活时被拒）。</li>
+<li><code>many_shared_ok</code> 与 <code>nll_ok</code> 说明规则的两面：多个只读借用允许同时存在；<code>nll_ok</code> 在 <code>use</code>&#x2F;<code>drop_ref</code> 后释放共享借用再取 <code>&amp;mut</code>，模拟的是 NLL（借用活到”最后一次使用”就结束），所以先 <code>println!(first)</code> 再 <code>v.push(4)</code> 是能编译的。</li>
+<li><code>push_while_borrowed</code> 与 <code>shared_then_mut</code> 现在报同一个错误（因为把 <code>drop_ref</code> 那一步去掉了，这更贴近”忘了让借用先结束”的真实事故）；<code>ok_simple</code> 与断言把”合法序列全部通过、非法序列以 error 开头”固定成不变量。</li>
+<li>这些错误全部在<strong>编译期</strong>发生，运行时没有检查开销——这是 Rust 与 C++ 在”防错”上的本质差别：C++ 的 <code>std::vector</code> 扩容让 <code>&amp;v[0]</code> 悬垂是未定义行为，Rust 在 <code>push</code> 那一行直接编译失败。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>Rust 不防死锁与逻辑错</strong>：两个 <code>Mutex</code> 的加锁顺序、异步任务里 <code>std::sync::Mutex</code> 跨 <code>await</code> 持有（应用 <code>tokio::sync::Mutex</code>）、<code>AtomicBool</code> 的 check-then-act——这些仍是你要靠设计纪律与测试防的。<code>Send</code>&#x2F;<code>Sync</code> 只保证不数据竞争。</li>
+<li><strong><code>unsafe</code> 要划边界并审计</strong>：FFI、<code>slice::from_raw_parts</code>、<code>Vec::set_len</code> 是 UB 入口；项目里开 <code>#![forbid(unsafe_code)]</code>（库）或 <code>#![deny(unsafe_op_in_unsafe_fn)]</code>，用 <code>cargo-geiger</code> &#x2F; <code>miri</code>（UB 检测解释器）检查。</li>
+<li><strong>实时路径上仍然要审计分配</strong>：<code>Vec::push</code> 扩容、<code>Box::new</code>、<code>format!</code>、<code>Rc</code>&#x2F;<code>Arc</code> 的克隆、<code>dyn Trait</code> 对象；用 <code>alloc</code> 的全局 allocator 包装（<code>#[global_allocator]</code> 计数器）在测试里断言”控制循环内 0 次分配”，这是 C++ 里做不到的<strong>可验证性</strong>优势。</li>
+<li><strong>借用检查的”误报”要会绕</strong>：同时可变访问 <code>Vec</code> 的两个元素 → <code>split_at_mut</code>&#x2F;<code>get_many_mut</code>；存自引用结构 → 用索引&#x2F;<code>slotmap</code>&#x2F;<code>Pin</code> 或 <code>unsafe</code> 封装；跨 <code>await</code> 持有引用 → <code>tokio::sync::MutexGuard</code> 或把数据移出。这些是设计模式问题，不是检查器 bug。</li>
+<li><strong>与 C++ 的互操作边界</strong>：<code>extern &quot;C&quot;</code> 接口只传 <code>#[repr(C)]</code> 类型与不透明指针；Rust panic 不能跨 FFI（用 <code>catch_unwind</code> 转错误码）；C++ 异常也不能进 Rust（在 C++ 侧 <code>try/catch</code> 后返回错误码）。<code>cxx</code> crate 提供更安全的共享类型（<code>SharedPtr</code>、<code>UniquePtr</code>、<code>CxxString</code>）。</li>
+<li><strong>ROS 2 生态要务实</strong>：截至写作时 ROS 2 的 Rust 客户端（<code>rclrs</code>）在接口覆盖度与版本跟随上落后于 <code>rclcpp</code>&#x2F;<code>rclpy</code>；把 Rust 用在”独立进程 + 通过 DDS&#x2F;ZeroMQ&#x2F;socket 与 ROS 2 节点通信”比”用 rclrs 重写整个节点”风险小得多。Zenoh、Rerun、<code>nalgebra</code>、<code>faer</code>、<code>opencv-rust</code>、<code>rerun</code> 是相对成熟的 Rust 选项。</li>
+<li><strong>构建与工具链</strong>：<code>cargo</code> 的锁文件 <code>Cargo.lock</code>（应用要提交，库不提交）；<code>rustup</code> 钉 <code>rust-toolchain.toml</code>；交叉编译 <code>cross</code>（容器内工具链）；<code>no_std</code> + <code>cortex-m</code> 可用于嵌入式驱动；<code>cargo clippy</code> 与 <code>rustfmt</code> 在 CI 里当 lint 用。</li>
+<li><strong>评估要量化</strong>：别用”Rust 更快”或”Rust 更安全”的直觉。用本地的基准（<code>criterion</code>）对比同一算法的 C++ 实现；用 <code>miri</code> 检查 unsafe；用静态分析数 C++ 侧的 UB&#x2F;告警数；用历史上的崩溃&#x2F;事故归因（多少是内存安全导致）来给”安全收益”定权重。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>Rust 对机器人的核心承诺是<strong>编译期消除内存安全 UB 与数据竞争</strong>：所有权把”每个资源单一所有者”编码进类型，借用规则用”共享 XOR 可变 + 生命周期不越界”拒绝别名冲突，<code>Send</code>&#x2F;<code>Sync</code> 把跨线程的线程安全变成类型约束。它不防死锁、不防逻辑与数值错误，也不自动给你实时性（分配与锁仍需审计，但分配点可被静态识别与计数器验证）。生态上的取舍是：独立服务&#x2F;新模块&#x2F;安全关键件可上 Rust（<code>nalgebra</code>、<code>PyO3</code>、<code>cxx</code>、DDS 客户端）；与 Eigen&#x2F;Pinocchio&#x2F;ROS 2 C++ 深度耦合的优化与控制回路，保留 C++ 并让 FFI 边界尽量薄。至此 01.04 的 C++ 与高性能计算结束；下一章进入深度学习框架与计算栈。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-04-07-专属"><a href="#01-04-07-专属" class="headerlink" title="01.04.07 专属"></a>01.04.07 专属</h3><p><strong>官方文档与书籍</strong></p>
+<ul>
+<li>The Rust Programming Language, <em>The Book</em>（”Understanding Ownership”、”Using Box<T> to Point to Data on the Heap”、”Fearless Concurrency”）— <a target="_blank" rel="noopener" href="https://doc.rust-lang.org/book/">https://doc.rust-lang.org/book/</a></li>
+<li>Rust Reference, <em>Ownership and Lifetimes</em> &#x2F; <em>Type layout</em>— <a target="_blank" rel="noopener" href="https://doc.rust-lang.org/reference/">https://doc.rust-lang.org/reference/</a></li>
+<li>Rust Reference, <em><code>Send</code> and <code>Sync</code></em> — <a target="_blank" rel="noopener" href="https://doc.rust-lang.org/reference/markers.html#auto-traits">https://doc.rust-lang.org/reference/markers.html#auto-traits</a></li>
+<li>The Rustonomicon（Unsafe Rust）— <a target="_blank" rel="noopener" href="https://doc.rust-lang.org/nomicon/">https://doc.rust-lang.org/nomicon/</a></li>
+<li>Steve Klabnik &amp; Carol Nichols, <em>The Rust Programming Language</em>, No Starch Press, 2019&#x2F;2023.</li>
+<li>Jim Blandy, Jason Orendorff, Leonora F. S. Tindall, <em>Programming Rust</em>, 2nd ed., O’Reilly, 2021.</li>
+</ul>
+<p><strong>安全与评估</strong></p>
+<ul>
+<li>Microsoft, “70 percent of Microsoft’s security fixes are memory safety issues”（MSRC 博客，2019）— <a target="_blank" rel="noopener" href="https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/">https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/</a></li>
+<li>Chromium, <em>Memory safety</em> — <a target="_blank" rel="noopener" href="https://www.chromium.org/">https://www.chromium.org/</a> Home&#x2F;chromium-security&#x2F;memory-safety&#x2F;</li>
+<li>Alex Gaynor, “Is it safe to use Rust for …?” 及 “What is Rust’s safety guarantee?” — <a target="_blank" rel="noopener" href="https://alexgaynor.net/">https://alexgaynor.net/</a> （若干篇关于 Rust 安全边界的文章）</li>
+<li>Ralf Jung, “The Scope of Unsafe” — <a target="_blank" rel="noopener" href="https://www.ralfj.de/blog/2016/01/09/the-scope-of-unsafe.html">https://www.ralfj.de/blog/2016/01/09/the-scope-of-unsafe.html</a></li>
+<li>Miri — <a target="_blank" rel="noopener" href="https://github.com/rust-lang/miri">https://github.com/rust-lang/miri</a></li>
+</ul>
+<p><strong>生态与互操作</strong></p>
+<ul>
+<li>PyO3 — <a target="_blank" rel="noopener" href="https://pyo3.rs/">https://pyo3.rs</a> （Rust ↔ Python）</li>
+<li><code>cxx</code> — <a target="_blank" rel="noopener" href="https://cxx.rs/">https://cxx.rs</a> （Rust ↔ C++ 安全互操作）</li>
+<li><code>bindgen</code> — <a target="_blank" rel="noopener" href="https://rust-lang.github.io/rust-bindgen/">https://rust-lang.github.io/rust-bindgen/</a></li>
+<li>nalgebra — <a target="_blank" rel="noopener" href="https://nalgebra.org/">https://nalgebra.org</a></li>
+<li>faer — <a target="_blank" rel="noopener" href="https://github.com/sarah-quinones/faer-rs">https://github.com/sarah-quinones/faer-rs</a></li>
+<li>ros2-rust &#x2F; rclrs — <a target="_blank" rel="noopener" href="https://github.com/ros2-rust/ros2_rust">https://github.com/ros2-rust/ros2_rust</a></li>
+<li>Zenoh — <a target="_blank" rel="noopener" href="https://zenoh.io/">https://zenoh.io</a></li>
+<li>Rerun（Rust 实现的机器人可视化）— <a target="_blank" rel="noopener" href="https://rerun.io/">https://rerun.io</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.01-%E7%8E%B0%E4%BB%A3-C++%EF%BC%9ARAII%E3%80%81move-%E8%AF%AD%E4%B9%89%E4%B8%8E%E6%A8%A1%E6%9D%BF/" title="01.04.01 现代 C++：RAII、move 语义与模板">现代 C++：RAII、move 语义与模板</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.06-%E7%BC%93%E5%AD%98%E5%8F%8B%E5%A5%BD%E3%80%81%E9%9B%B6%E6%8B%B7%E8%B4%9D%E4%B8%8E%E5%AE%9E%E6%97%B6%E5%86%85%E5%AD%98%E7%BA%A6%E6%9D%9F/" title="01.04.06 缓存友好、零拷贝与实时内存约束">缓存友好、零拷贝与实时内存约束</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.01-ROS-2-%E6%9E%B6%E6%9E%84%EF%BC%9A%E8%8A%82%E7%82%B9%E3%80%81%E8%AF%9D%E9%A2%98%E3%80%81%E6%9C%8D%E5%8A%A1%E4%B8%8E-Action/" title="01.06.01 ROS 2 架构：节点、话题、服务与 Action">ROS 2 架构：节点、话题、服务与 Action</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.04-pybind11-%E6%89%93%E9%80%9A-Python-%E4%B8%8E-C++/" title="01.04.04 pybind11 打通 Python 与 C++">pybind11 打通 Python 与 C++</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.07-Rust-%E5%9C%A8%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%AD%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%AF%84%E4%BC%B0/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.07-Rust-%E5%9C%A8%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%AD%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%AF%84%E4%BC%B0/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                                    <span class="chip bg-color">C++ 与高性能计算</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.01-PyTorch-%E5%BC%A0%E9%87%8F%E3%80%81autograd-%E4%B8%8E%E6%A8%A1%E5%9D%97%E5%8C%96%E5%AE%9E%E8%B7%B5/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/2.jpg" class="responsive-img" alt="01.05.01 PyTorch 张量、autograd 与模块化实践">
+                        
+                        <span class="card-title">01.05.01 PyTorch 张量、autograd 与模块化实践</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/" class="post-category">
+                                    01.05 深度学习框架与计算栈
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/">
+                        <span class="chip bg-color">深度学习框架与计算栈</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/PyTorch/">
+                        <span class="chip bg-color">PyTorch</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/autograd/">
+                        <span class="chip bg-color">autograd</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.06-%E7%BC%93%E5%AD%98%E5%8F%8B%E5%A5%BD%E3%80%81%E9%9B%B6%E6%8B%B7%E8%B4%9D%E4%B8%8E%E5%AE%9E%E6%97%B6%E5%86%85%E5%AD%98%E7%BA%A6%E6%9D%9F/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/5.jpg" class="responsive-img" alt="01.04.06 缓存友好、零拷贝与实时内存约束">
+                        
+                        <span class="card-title">01.04.06 缓存友好、零拷贝与实时内存约束</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/" class="post-category">
+                                    01.04 C++ 与高性能计算
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                        <span class="chip bg-color">C++ 与高性能计算</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

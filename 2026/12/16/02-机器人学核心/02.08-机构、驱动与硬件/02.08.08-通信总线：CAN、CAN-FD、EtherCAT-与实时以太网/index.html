@@ -1,0 +1,1333 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="02.08.08 通信总线：CAN、CAN-FD、EtherCAT 与实时以太网, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>02.08.08 通信总线：CAN、CAN-FD、EtherCAT 与实时以太网 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">02.08.08 通信总线：CAN、CAN-FD、EtherCAT 与实时以太网</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/">02 机器人学核心</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/">02.08 机构、驱动与硬件</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                                <span class="chip bg-color">机器人学</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                                <span class="chip bg-color">运动学</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                                <span class="chip bg-color">动力学</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                                <span class="chip bg-color">控制</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/">
+                                <span class="chip bg-color">机构、驱动与硬件</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/" class="post-category">
+                                02 机器人学核心
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/" class="post-category">
+                                02.08 机构、驱动与硬件
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>02 机器人学核心</strong> › <strong>02.08 机构、驱动与硬件</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>机器人从「控制 1 个电机」到「控制 20 个关节 + 力传感器 + 触觉」，通信总线就成为实时性与确定性的瓶颈：带宽够不够、<strong>最坏情况延迟</strong>（WCRT）能不能保证、布线成本与抗干扰如何。本文对比四条路线——<strong>CAN 2.0</strong>（1 Mbit&#x2F;s，仲裁、优先级、8 字节&#x2F;帧）、<strong>CAN-FD</strong>（仲裁段 1 Mbit&#x2F;s + 数据段 5–8 Mbit&#x2F;s，64 字节&#x2F;帧）、<strong>EtherCAT</strong>（100 Mbit&#x2F;s 以太网，分布式时钟 DC 同步到亚微秒，帧在「路过」时被处理，on-the-fly）、以及<strong>实时以太网（TSN &#x2F; PROFINET IRT &#x2F; EtherNet&#x2F;IP）</strong>——给出帧时间与总线利用率计算：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">CAN</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.355em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight">47</span><span class="mbin mtight">+</span><span class="mord mtight">8</span><span class="mord mathnormal mtight">n</span><span class="mclose mtight">)</span><span class="mbin mtight">×</span><span class="mord mtight">1.25</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>、CAN-FD 两段式、EtherCAT 一帧包含全部从站数据的处理模型。配套 93 行 numpy 代码：1 Mbit&#x2F;s 经典 CAN 8 字节帧 138.8 μs，6 个 1 kHz 节点利用率 0.83（已超 80% 警戒线），12 个就 1.67 不可行；CAN-FD 64 字节 @1M&#x2F;5M 为 138.6 μs；EtherCAT 10 从站、16 字节@1 kHz 只用 3.56 μs（利用率 0.004）。</p>
+<table>
+<thead>
+<tr>
+<th>总线</th>
+<th>速率</th>
+<th>帧&#x2F;载荷</th>
+<th>确定性</th>
+<th>典型场景</th>
+<th>成本&#x2F;布线</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CAN 2.0B</td>
+<td>最高 1 Mbit&#x2F;s</td>
+<td>8 B</td>
+<td>仲裁非抢占，优先级确定</td>
+<td>关节电机（低速）、IMU</td>
+<td>低&#x2F;双绞线</td>
+</tr>
+<tr>
+<td>CAN-FD</td>
+<td>1–8 Mbit&#x2F;s 数据段</td>
+<td>64 B</td>
+<td>同 CAN（仲裁段）</td>
+<td>高刷新关节反馈、触觉阵列</td>
+<td>低&#x2F;双绞线</td>
+</tr>
+<tr>
+<td>EtherCAT</td>
+<td>100 Mbit&#x2F;s（可 1 G）</td>
+<td>每从站 16–64 B</td>
+<td>亚微秒级 DC 同步，微秒级周期</td>
+<td>多关节 + 力传感 + IO（1 kHz）</td>
+<td>中&#x2F;网线&#x2F;猫芯</td>
+</tr>
+<tr>
+<td>TSN（802.1Qbv 等）</td>
+<td>1 Gbit&#x2F;s</td>
+<td>1500 B 普通以太网帧</td>
+<td>时间感知调度、有界延迟</td>
+<td>相机、激光雷达、VLA 推理主机</td>
+<td>中高&#x2F;交换机</td>
+</tr>
+<tr>
+<td>USB &#x2F; GigE Vision</td>
+<td>1–10 Gbit&#x2F;s</td>
+<td>大帧</td>
+<td>非确定（主机调度）</td>
+<td>相机（受限于非实时）</td>
+<td>低–中&#x2F;线缆长度受限</td>
+</tr>
+<tr>
+<td>串口&#x2F;UART&#x2F;RS-485</td>
+<td>1–10 Mbit&#x2F;s</td>
+<td>字节流</td>
+<td>取决于协议</td>
+<td>调试、低速传感器</td>
+<td>极低</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人系统的通信拓扑通常分两层：</p>
+<ol>
+<li><strong>实时控制总线</strong>：驱动器（电机）、编码器、F&#x2F;T 传感器、IO 之间，周期 1 kHz（1 ms）甚至更高，要求<strong>确定性、低抖动</strong>——晚 100 μs 的力矩指令不只是「慢」，而是相位滞后，会降低稳定裕度（02.07.04 的控制时延分析）；</li>
+<li><strong>传感器&#x2F;上位机</strong>：相机（30–60 Hz，几百 MB&#x2F;s）、激光雷达（10–20 Hz，十 MB&#x2F;s）、推理计算机（ROS 2 DDS），要求<strong>高吞吐、可接受几十毫秒延迟</strong>。</li>
+</ol>
+<p>两条链路的选型后果完全不同：控制总线选错，会出现「负载一高就丢帧、电机抖动」；传感器链路选错，会出现「带宽不够只能降分辨率&#x2F;帧率」。</p>
+<p>真实项目的常见痛点：</p>
+<ul>
+<li><strong>一个 CAN 总线上挂了 12 个关节 + IMU</strong>：1 Mbit&#x2F;s 上 1 kHz 每个关节一条反馈帧就超过带宽了（本文计算利用率 1.67），只能降频、换 CAN-FD 或拆总线；</li>
+<li><strong>EtherCAT 没开 DC</strong>：从站各自用自己的晶振，长期漂移导致采样时刻不同步（02.07.08 的时钟漂移问题）；</li>
+<li><strong>以太网相机和控制器抢带宽</strong>：用 GigE Vision 大流量的实时性远不如 EtherCAT；机器人上位机往往是「实时控制走总线、感知走普通以太网」两套网卡&#x2F;两套网。</li>
+</ul>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-经典-CAN-的帧与仲裁"><a href="#2-1-经典-CAN-的帧与仲裁" class="headerlink" title="2.1 经典 CAN 的帧与仲裁"></a>2.1 经典 CAN 的帧与仲裁</h4><p>CAN 2.0 标准帧（11 位 ID）包含：SOF（1）+ 仲裁段（11 ID + RTR）+ 控制段（IDE&#x2F;r0&#x2F;DLC）+ 数据（0–8 B）+ CRC（15+1）+ ACK（2）+ EOF（7）+ 帧间（3）。不计填充的比特数约</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">bits</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">47</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">8</span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mclose">]</span><span class="mord">.</span></span></span></span></span></div>
+<p>为避免连续相同位导致的失同步，CAN 使用<strong>位填充</strong>（每 5 个相同位插 1 个反向位），最坏情况填充率 20%，工程估算取</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.263em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">bit</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1.25</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">47</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">8</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p><strong>仲裁</strong>：多节点同时发送时，ID 越小（0 位更早）优先级越高；发送「隐性」（1）而读到「显性」（0）的节点立即退出发送，等待重发（无损仲裁，non-destructive）。因此 <strong>CAN 的延迟可分析</strong>：高优先级帧等待的最坏时间由其自身传输 + 一个低优先级帧的<strong>阻塞时间</strong>（blocking time，最多是最长帧的传输时间）+ 前序高优先级帧的排队决定。这个「固定优先级非抢占调度」模型（Tindell、Burns–Wellings 的 response-time analysis，RTA）就是 CAN 的确定性来源：不是「平均很快」，而是「可证明最坏不超多长」。</p>
+<p>负载率经验：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5991em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">period</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord cjk_fallback">（所有帧在一周期内的传输时间之和</span><span class="mord"> / </span><span class="mord cjk_fallback">周期）</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>工程上 CAN 建议 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span></span>–<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.7</span></span></span></span></span>（实测超过 0.8 时最坏延迟指数增长、错误帧和重传概率上升）。代码里 6 个节点已达 0.83——说明<strong>1 kHz 的 8 字节 6 帧 CAN 1 Mbit&#x2F;s 已经超载</strong>。</p>
+<h4 id="2-2-CAN-FD：一段仲裁-一段高速数据"><a href="#2-2-CAN-FD：一段仲裁-一段高速数据" class="headerlink" title="2.2 CAN-FD：一段仲裁 + 一段高速数据"></a>2.2 CAN-FD：一段仲裁 + 一段高速数据</h4><p>CAN-FD（flexible data-rate）保持 CAN 的仲裁规则（兼容性），但在控制字段后切换（”BRS” 位）到更高的数据段速率，并把载荷扩展到 64 字节。帧时间模型：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">FD</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.4838em;vertical-align:-2.1623em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-1.1591em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">仲裁段</span></span></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span class="svg-align" style="top:-1.8374em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">arb</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">29</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.484em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.1623em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.4838em;vertical-align:-2.1623em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-1.1591em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">数据段（含</span><span class="mord mtight"> CRC </span><span class="mord cjk_fallback mtight">等）</span></span></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span class="svg-align" style="top:-1.8374em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">data</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">36</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.484em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.1623em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span></div>
+<p>DLC 映射中 12、20、32、48、64 字节载荷分别占用 8&#x2F;12&#x2F;16&#x2F;20&#x2F;24&#x2F;32&#x2F;48 字节的「有效载荷槽位」；上式把 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 近似为实际字节数，因此是大载荷下的一阶估计。CAN-FD 把「吞吐」从 1 Mbit&#x2F;s 提升到 5–8 Mbit&#x2F;s（数据段），但<strong>仲裁段仍是 1 Mbit&#x2F;s</strong>，所以很多小帧（8 字节）的优势不明显（代码：8 B 在 1M&#x2F;8M 下 41.5 μs，仅比经典 CAN 138.8 μs 快 3 倍），优势在<strong>大载荷</strong>（64 B 138.6 μs vs 经典 CAN 需要 8 帧 × 138.8 μs &#x3D; 1.1 ms）。</p>
+<p>CAN-FD 仍有 bit stuffing（CRC 段有固定填充位）与 BC（发送冲突）问题，且<strong>不允许</strong>像经典 CAN 那样用「连续同数据」的简单测试；错误检测更复杂。</p>
+<h4 id="2-3-EtherCAT：以太网上的「现场总线」"><a href="#2-3-EtherCAT：以太网上的「现场总线」" class="headerlink" title="2.3 EtherCAT：以太网上的「现场总线」"></a>2.3 EtherCAT：以太网上的「现场总线」</h4><p>EtherCAT 的精髓是 <strong>process data on the fly</strong>：主站发一帧以太网帧，所有从站依次在帧「路过」时读取&#x2F;写入自己的数据（帧内每个从站有固定偏移，由主站预先配置），一帧可包含全部从站的数据，耗时只是帧长 + 各从站节点处理延迟（几十到几百 ns&#x2F;站）。所以</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">cycle</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">slaves</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">proc</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>100 Mbit&#x2F;s 时，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">356</span></span></span></span></span> bit 的帧传播 3.56 μs（代码）；10 个从站每站 100 ns 处理约 1 μs；总 5 μs 以内，1 kHz 周期里利用率不到 0.5%——<strong>这就是 EtherCAT 能 1 kHz、甚至 10–25 kHz 控制周期的原因</strong>。再加上<strong>分布式时钟（DC）</strong>：主站周期性地发 ARMW（Autoincrement Read Multiple Write）命令广播时间基准，从站在帧经过时锁存本地时钟，主站测出传播延迟补偿——最终各从站的采样&#x2F;输出时刻偏差可到 <strong>亚微秒</strong>（与 02.07.08 的 PTP&#x2F;PPS 同级或更好），且支持同步触发 ADC、PWM 更新与以太网数据传输。因此 EtherCAT 是「多关节 + 力传感 + 1 kHz 同步」的标准方案（多数协作臂、人形关节模组、ANYmal 的腿部控制器都用）。</p>
+<p><strong>代价</strong>：EtherCAT 是单主站（主站需要实时操作系统如 Xenomai&#x2F;PREEMPT_RT，或专用硬件）；拓扑为菊花链&#x2F;环形，单点断线需要冗余；协议本身是「工业」的，不像 ROS 2 那样可以自由动态发现，配置依赖 ESI 文件（从站 XML）。</p>
+<h4 id="2-4-实时以太网与-TSN"><a href="#2-4-实时以太网与-TSN" class="headerlink" title="2.4 实时以太网与 TSN"></a>2.4 实时以太网与 TSN</h4><p>对于相机&#x2F;激光雷达&#x2F;上位机，吞吐比周期更重要。标准以太网+TCP&#x2F;IP 的延迟不可预测（队列、重传），TSN（IEEE 802.1 时间感知调度：Qbv 门控、Qav 整形等）在交换机层做<strong>调度</strong>，把高优先级流（如相机或控制数据）锁在时间窗内，保证有界延迟。TSN 目前更多用于「工厂级」与「大带宽感知」，而微秒级闭环控制仍以 EtherCAT&#x2F;PROFINET IRT 为主。DDS（ROS 2）可跑在 TSN 上获得确定性的「软实时」。</p>
+<h4 id="2-5-选择矩阵"><a href="#2-5-选择矩阵" class="headerlink" title="2.5 选择矩阵"></a>2.5 选择矩阵</h4><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>CAN</th>
+<th>CAN-FD</th>
+<th>EtherCAT</th>
+<th>TSN &#x2F; 普通以太网</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 kHz 周期、多关节（&gt;8 轴）</td>
+<td>带宽不足（需拆分&#x2F;降频）</td>
+<td>可以（要算负载）</td>
+<td>首选</td>
+<td>可行（需 TSN）</td>
+</tr>
+<tr>
+<td>亚微秒级同步</td>
+<td>差（±50–100 μs 级）</td>
+<td>差</td>
+<td>优（DC）</td>
+<td>优（带 TSN&#x2F;1588）</td>
+</tr>
+<tr>
+<td>单轴&#x2F;低成本夹爪</td>
+<td>首选</td>
+<td>可以</td>
+<td>过重</td>
+<td>不合适</td>
+</tr>
+<tr>
+<td>相机&#x2F;激光雷达大流量</td>
+<td>不行</td>
+<td>不行</td>
+<td>不适合（负载小但带宽低）</td>
+<td>首选（GigE&#x2F;10G&#x2F;TSN）</td>
+</tr>
+<tr>
+<td>布线（长距离&#x2F;抗干扰）</td>
+<td>便宜、抗雷击</td>
+<td>便宜</td>
+<td>网线、节点成本高</td>
+<td>网线&#x2F;光纤</td>
+</tr>
+<tr>
+<td>调试&#x2F;生态</td>
+<td>极丰富</td>
+<td>丰富</td>
+<td>较少（偏工业）</td>
+<td>极丰富</td>
+</tr>
+</tbody></table>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-推导：CAN-的最坏响应时间（RTA）"><a href="#3-1-推导：CAN-的最坏响应时间（RTA）" class="headerlink" title="3.1 推导：CAN 的最坏响应时间（RTA）"></a>3.1 推导：CAN 的最坏响应时间（RTA）</h4><p>对固定优先级调度，第 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span> 优先级帧的最坏响应时间 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 满足（Tindell 1994）：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.966em;vertical-align:-1.516em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.809em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">p</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.516em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌈</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌉</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p>迭代求解（初值 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.3217em;vertical-align:-0.2769em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.4231em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight">0</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2769em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，直到收敛）。<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是自身传输时间，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是<strong>阻塞时间</strong>（一个正在发送的低优先级帧的最长传输时间），求和是更高优先级帧在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 内可能的到达次数与各自传输时间。可调度性判据 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（截止期 &#x3D; 周期）。例：6 个同周期 1 ms、同优先级？CAN 的优先级由 ID 唯一决定，没有「同优先级」。若 1 kHz、每帧 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">139</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span><span class="mord text"><span class="mord">s</span></span></span></span></span></span>，6 帧的总利用时间 833 μs&#x2F;周期；最低优先级帧的响应时间 &#x3D; 自身 + 5 个更高优先级帧（同周期内一次）+ 阻塞（≤139 μs）&#x3D; 最大 833+139 ≈ 972 μs，已经接近 1 ms 截止期——<strong><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.83</span></span></span></span></span> 是「勉强可调度」但几乎无余量</strong>，任何重传&#x2F;错误帧都会导致超期。经验法则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.7</span></span></span></span></span> 在 CAN 上是合理的。</p>
+<h4 id="3-2-推导：为什么-EtherCAT-不随从站数线性增加帧时间"><a href="#3-2-推导：为什么-EtherCAT-不随从站数线性增加帧时间" class="headerlink" title="3.2 推导：为什么 EtherCAT 不随从站数线性增加帧时间"></a>3.2 推导：为什么 EtherCAT 不随从站数线性增加帧时间</h4><p>因为所有从站数据在<strong>同一帧</strong>里（每个从站数据段是帧中的一小块），帧长 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。传输时间 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span> 是线性于总数据量，但对从站数只增加「每站处理延迟」<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">proc</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>（FMMU 就地读写，几十 ns），所以 10 个从站、每站 16 B 时总帧长 ~356 bit，传输 3.56 μs，与从站数基本无关，只与总数据量有关：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.355em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span><span class="mopen mtight">(</span><span class="mord mtight">64</span><span class="mbin mtight">+</span><span class="mord mtight">26</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mbin mtight">+</span><span class="mord mtight">32</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>。这就是「加轴不显著加时间」——与 CAN 每轴一帧（时间线性增长）形成鲜明对比。</p>
+<h4 id="3-3-示意图：三种总线的拓扑与时间线"><a href="#3-3-示意图：三种总线的拓扑与时间线" class="headerlink" title="3.3 示意图：三种总线的拓扑与时间线"></a>3.3 示意图：三种总线的拓扑与时间线</h4><svg viewBox="0 0 640 175" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <text x="10" y="16" font-size="11" fill="#475467">CAN（共享总线，仲裁）</text>
+  <line x1="14" y1="34" x2="300" y2="34" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="40" cy="34" r="5" fill="#2563eb"/><text x="30" y="54" font-size="9" fill="#1e3a8a">主控</text>
+  <circle cx="100" cy="34" r="5" fill="#0f766e"/><text x="86" y="54" font-size="9" fill="#065f46">关节1</text>
+  <circle cx="160" cy="34" r="5" fill="#0f766e"/><text x="146" y="54" font-size="9" fill="#065f46">关节2</text>
+  <circle cx="220" cy="34" r="5" fill="#0f766e"/><text x="206" y="54" font-size="9" fill="#065f46">关节n</text>
+  <text x="14" y="76" font-size="10" fill="#667085">每帧一个节点；C = 139 μs @1M, 8 B；负载 = n·C/T</text>
+  <text x="14" y="92" font-size="10" fill="#667085">6 帧 @1 kHz → U = 0.83，余量不足</text>
+
+<p>  <text x="330" y="16" font-size="11" fill="#475467">EtherCAT（菊花链，on-the-fly）</text><br>  <line x1="334" y1="34" x2="620" y2="34" stroke="#0f766e" stroke-width="2"/><br>  <rect x="350" y="28" width="40" height="12" fill="#a7f3d0" stroke="#0f766e"/><br>  <rect x="410" y="28" width="40" height="12" fill="#a7f3d0" stroke="#0f766e"/><br>  <rect x="470" y="28" width="40" height="12" fill="#a7f3d0" stroke="#0f766e"/><br>  <rect x="530" y="28" width="40" height="12" fill="#a7f3d0" stroke="#0f766e"/><br>  <text x="334" y="54" font-size="9" fill="#065f46">一帧 : 从站1 | 从站2 | … | 从站n</text><br>  <text x="334" y="76" font-size="10" fill="#667085">帧长 ∝ 总数据量；10 从站×16 B → 3.56 μs @100M</text><br>  <text x="334" y="92" font-size="10" fill="#667085">DC 分布式时钟：采样&#x2F;输出同步小于 1 μs</text><br>  <text x="334" y="108" font-size="10" fill="#667085">1 kHz 周期利用率小于 0.5%，可到 10–25 kHz</text><br>  <text x="320" y="140" font-size="10" fill="#667085" text-anchor="middle">感知层：GigE&#x2F;10G 以太网、TSN 时间感知调度，大流量但不要求微秒级闭环</text><br>  <text x="320" y="160" font-size="10" fill="#667085" text-anchor="middle">分层原则：控制总线要确定性（CAN-FD&#x2F;EtherCAT），感知链路要吞吐（以太网&#x2F;TSN），两套网络物理隔离</text><br></svg></p>
+<h4 id="3-4-算法：总线选型与负载校核"><a href="#3-4-算法：总线选型与负载校核" class="headerlink" title="3.4 算法：总线选型与负载校核"></a>3.4 算法：总线选型与负载校核</h4><ol>
+<li>列出所有实时数据流：节点数、每周期字节数、周期 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>、截止期；</li>
+<li>若单帧 ≤8 B、节点少（≤4–5）、1 kHz → CAN 1 Mbit&#x2F;s 可行（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span></span>）；</li>
+<li>若 8–64 B、多节点（6–24）、1 kHz → CAN-FD（要算仲裁段负载，因为仲裁段仍 1 Mbit&#x2F;s）或拆多条 CAN；</li>
+<li>若节点 &gt;8、需要亚微秒同步或 &gt;2 kHz → EtherCAT（配 DC、实时主站）；</li>
+<li>感知数据（相机&#x2F;激光雷达&#x2F;推理结果）：走以太网&#x2F;GigE&#x2F;TSN，与实时控制网物理分开；</li>
+<li>用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span></span>、WCRT 与抖动实测（示波器&#x2F;逻辑分析仪&#x2F;<code>candump</code> 时间戳）验收；保留 ≥30% 余量。</li>
+</ol>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Bus timing: CAN arbitration, CAN-FD and EtherCAT frame budgets.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># Classic CAN 2.0A frame: 11-bit ID, no stuffing.</span></span><br><span class="line">CAN_BASE_BITS = <span class="number">47</span>  <span class="comment"># SOF..EOF excluding data bits</span></span><br><span class="line"><span class="comment"># CAN-FD arbitration phase bits (11-bit ID) and fixed data-phase overhead.</span></span><br><span class="line">FD_ARB_BITS = <span class="number">29</span></span><br><span class="line">FD_DATA_OVERHEAD = <span class="number">36</span>  <span class="comment"># CRC + delimiters + stuff allowance</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">can_frame_time</span>(<span class="params">payload: <span class="built_in">int</span>, bitrate: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">                   stuffed: <span class="built_in">bool</span> = <span class="literal">True</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Classic CAN frame duration in seconds.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        payload: Data bytes (0..8).</span></span><br><span class="line"><span class="string">        bitrate: Bit rate in bit/s.</span></span><br><span class="line"><span class="string">        stuffed: Apply the worst-case stuff-bit factor of 1.25.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Frame duration in seconds.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    bits = CAN_BASE_BITS + <span class="number">8</span> * payload</span><br><span class="line">    <span class="keyword">if</span> stuffed:</span><br><span class="line">        bits *= <span class="number">1.25</span></span><br><span class="line">    <span class="keyword">return</span> bits / bitrate</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">canfd_frame_time</span>(<span class="params">payload: <span class="built_in">int</span>, arb_rate: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">                     data_rate: <span class="built_in">float</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;CAN-FD frame duration with arbitration and data bit rates.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        payload: Data bytes (0..64).</span></span><br><span class="line"><span class="string">        arb_rate: Arbitration-phase bit rate in bit/s.</span></span><br><span class="line"><span class="string">        data_rate: Data-phase bit rate in bit/s.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Frame duration in seconds.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    t_arb = FD_ARB_BITS / arb_rate</span><br><span class="line">    t_data = (<span class="number">8</span> * payload + FD_DATA_OVERHEAD) / data_rate</span><br><span class="line">    <span class="keyword">return</span> t_arb + t_data</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">utilization</span>(<span class="params">nodes: <span class="built_in">int</span>, payload: <span class="built_in">int</span>, bitrate: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">                period_ms: <span class="built_in">float</span>, canfd: <span class="built_in">bool</span> = <span class="literal">False</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Bus load from `nodes` periodic frames of one payload each.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        nodes: Number of periodic frames per period.</span></span><br><span class="line"><span class="string">        payload: Data bytes per frame.</span></span><br><span class="line"><span class="string">        bitrate: Bit rate in bit/s (nominal for CAN-FD).</span></span><br><span class="line"><span class="string">        period_ms: Period in milliseconds.</span></span><br><span class="line"><span class="string">        canfd: Use CAN-FD with a 5x data-phase rate.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Bus utilization (values &gt; 1 are infeasible).</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> canfd:</span><br><span class="line">        t = canfd_frame_time(payload, bitrate, bitrate * <span class="number">5.0</span>)</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        t = can_frame_time(payload, bitrate)</span><br><span class="line">    <span class="keyword">return</span> nodes * t / (period_ms * <span class="number">1e-3</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    t8 = can_frame_time(<span class="number">8</span>, <span class="number">1e6</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;CAN 8 B @1M: <span class="subst">&#123;t8 * <span class="number">1e6</span>:<span class="number">.1</span>f&#125;</span> us &quot;</span></span><br><span class="line">          <span class="string">f&quot;(unstuffed <span class="subst">&#123;can_frame_time(<span class="number">8</span>, <span class="number">1e6</span>, <span class="literal">False</span>) * <span class="number">1e6</span>:<span class="number">.1</span>f&#125;</span> us)&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> nodes <span class="keyword">in</span> (<span class="number">6</span>, <span class="number">12</span>, <span class="number">24</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;CAN 1M, <span class="subst">&#123;nodes:2d&#125;</span> frames x 8 B @1 kHz -&gt; &quot;</span></span><br><span class="line">              <span class="string">f&quot;utilization <span class="subst">&#123;utilization(nodes, <span class="number">8</span>, <span class="number">1e6</span>, <span class="number">1.0</span>):<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line">    tfd = canfd_frame_time(<span class="number">64</span>, <span class="number">1e6</span>, <span class="number">5e6</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;CAN-FD 64 B @1M/5M: <span class="subst">&#123;tfd * <span class="number">1e6</span>:<span class="number">.1</span>f&#125;</span> us, 24 frames @1 kHz -&gt; &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;utilization(<span class="number">24</span>, <span class="number">64</span>, <span class="number">1e6</span>, <span class="number">1.0</span>, <span class="literal">True</span>):<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="comment"># EtherCAT: 10 slaves, 16 B each, 1 ms cycle, 100 Mbit/s.</span></span><br><span class="line">    frame_bits = <span class="number">64</span> + <span class="number">10</span> * (<span class="number">16</span> + <span class="number">10</span>) + <span class="number">32</span></span><br><span class="line">    t_ecat = frame_bits / <span class="number">100e6</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;EtherCAT <span class="subst">&#123;frame_bits&#125;</span> bits = <span class="subst">&#123;t_ecat * <span class="number">1e6</span>:<span class="number">.2</span>f&#125;</span> us, &quot;</span></span><br><span class="line">          <span class="string">f&quot;util @1 kHz = <span class="subst">&#123;t_ecat / <span class="number">1e-3</span>:<span class="number">.3</span>f&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;CAN worst-case blocking by one frame = <span class="subst">&#123;t8 * <span class="number">1e6</span>:<span class="number">.1</span>f&#125;</span> us&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> b <span class="keyword">in</span> (<span class="number">8</span>, <span class="number">16</span>, <span class="number">32</span>, <span class="number">48</span>, <span class="number">64</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;FD payload=<span class="subst">&#123;b:2d&#125;</span> B -&gt; &quot;</span></span><br><span class="line">              <span class="string">f&quot;<span class="subst">&#123;canfd_frame_time(b, <span class="number">1e6</span>, <span class="number">8e6</span>) * <span class="number">1e6</span>:<span class="number">5.1</span>f&#125;</span> us @1M/8M&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">CAN 8 B @1M: 138.8 us (unstuffed 111.0 us)</span><br><span class="line">CAN 1M,  6 frames x 8 B @1 kHz -&gt; utilization 0.83</span><br><span class="line">CAN 1M, 12 frames x 8 B @1 kHz -&gt; utilization 1.67</span><br><span class="line">CAN 1M, 24 frames x 8 B @1 kHz -&gt; utilization 3.33</span><br><span class="line">CAN-FD 64 B @1M/5M: 138.6 us, 24 frames @1 kHz -&gt; 3.33</span><br><span class="line">EtherCAT 356 bits = 3.56 us, util @1 kHz = 0.004</span><br><span class="line">CAN worst-case blocking by one frame = 138.8 us</span><br><span class="line">FD payload= 8 B -&gt;  41.5 us @1M/8M</span><br><span class="line">FD payload=16 B -&gt;  49.5 us @1M/8M</span><br><span class="line">FD payload=32 B -&gt;  65.5 us @1M/8M</span><br><span class="line">FD payload=48 B -&gt;  81.5 us @1M/8M</span><br><span class="line">FD payload=64 B -&gt;  97.5 us @1M/8M</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：经典 CAN 8 字节帧 @1 Mbit&#x2F;s 含最坏填充 138.8 μs（不填充 111.0 μs）。1 kHz 周期下每帧占 13.9% 的周期：6 帧 83%、12 帧 167%、24 帧 333%——<strong>CAN 的带宽只够「6 个以内 1 kHz 节点的 8 字节数据」</strong>。CAN-FD 把 64 字节载荷压缩到 138.6 μs（几乎等于经典 CAN 一个 8 字节帧的时间），但 24 帧仍 3.33 不可行——「载荷变大」不等于「节点变多也行」，仲裁段 1 Mbit&#x2F;s 是硬瓶颈（每个小节拍都要 1 μs）。EtherCAT 的对比：10 从站、16 字节&#x2F;帧仅 356 bit &#x3D; 3.56 μs，1 kHz 利用率 0.4%，还有 100 倍余量可以上 10–25 kHz。最后一行 FD 载荷表：8→41.5、16→49.5、32→65.5、64→97.5 μs（@1M&#x2F;8M），近似线性于载荷。</p>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>CAN 的 1 Mbit&#x2F;s 不是「每秒 1 兆字节」</strong>：位速率 1 Mbit&#x2F;s、每帧仅 8 字节数据，有效吞吐不到 10%；用位速率估算负载是最常见的错误。</li>
+<li><strong>CAN 节点 ID 就是优先级</strong>：高优先级帧（急停、故障）用 ID 0–3；普通反馈用大 ID。别把低优先级的大 ID 分配给安全相关消息。</li>
+<li><strong>位填充与「最坏情况」</strong>：实际负载取决于数据内容；连续相同位多时填充可达 20%。做最坏时间分析时按 1.25 倍算。</li>
+<li><strong>CAN-FD 要双边一致</strong>：收发器、控制器、终端电阻（120 Ω）、采样点（建议 75–80%）、以及线束长度（数据段 5–8 Mbit&#x2F;s 时线长受限，&gt;10 m 需降速或换成 1 Mbit&#x2F;s 数据段）。</li>
+<li><strong>EtherCAT 的关键是 DC 与分布式时钟</strong>：只接 EtherCAT 不开 DC，从站采样时刻靠本地晶振，长期漂移；必须用 ARMW 由主站周期性同步，并验收各从站抖动（<code>SOEM</code>&#x2F;<code>ethercat</code> 工具 <code>DC</code> 状态与 <code>shift</code> 值）。</li>
+<li><strong>实时主站需要实时系统</strong>：Linux 上需 PREEMPT_RT 或 Xenomai 打补丁，普通内核的以太网中断延迟可达数百 μs 到 ms，无法满足 1 kHz 硬实时。</li>
+<li><strong>总线拓扑与接地</strong>：CAN 需终端电阻（总线两端 120 Ω，中间可加 60 Ω 分裂）与单点接地防地环；EtherCAT 菊花链上某从站掉电会断开下游——用冗余或分段诊断（每个从站都有端口状态寄存器）。</li>
+<li><strong>时间戳与同步</strong>：CAN 帧只有自身的时间戳（驱动接收时刻），要和机器人控制周期对齐需用到总线周期与 02.07.08 的时间同步；EtherCAT DC 采样的时间要写进数据（如 <code>timestamp</code> 从站寄存器）。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>控制总线的选择由「每周期要传多少字节、多少节点、截止期多紧、同步要多准」决定：CAN 适合少量小帧，CAN-FD 提高单帧载荷但仲裁段仍是瓶颈，EtherCAT 用 on-the-fly 与分布式时钟把多节点同步控制做到微秒级、1 kHz 以上毫无压力；感知大流量走普通以太网&#x2F;TSN 并和控制网络隔离。定量上必须算 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 与最坏响应时间，而不是凭「总线速率」印象。下一步：02.07.08 的多模态时间同步会用到 DC&#x2F;PTP，02.08.09 会讨论大电流驱动下的 EMI 与电源总线。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="02-章通用"><a href="#02-章通用" class="headerlink" title="02 章通用"></a>02 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>John J. Craig, <em>Introduction to Robotics: Mechanics and Control</em>, 4th ed., Pearson, 2017.</li>
+<li>Kevin M. Lynch &amp; Frank C. Park, <em>Modern Robotics</em>, Cambridge University Press, 2017.</li>
+<li>Roy Featherstone, <em>Rigid Body Dynamics Algorithms</em>, Springer, 2008.</li>
+<li>Bruno Siciliano &amp; Oussama Khatib (eds.), <em>Springer Handbook of Robotics</em>, 2nd ed., 2016.</li>
+<li>Jorge Nocedal &amp; Stephen J. Wright, <em>Numerical Optimization</em>, 2nd ed., Springer, 2006.</li>
+<li>Sebastian Thrun, Wolfram Burgard &amp; Dieter Fox, <em>Probabilistic Robotics</em>, MIT Press, 2005.</li>
+<li>Marc Toussaint, <em>Robot Dynamics (lecture notes)</em>, TU Berlin.</li>
+</ul>
+<p><strong>论文</strong></p>
+<ul>
+<li>Featherstone, “The calculation of robot dynamics using articulated-body inertias”, IJRR, 1983.</li>
+<li>Todorov, Erez &amp; Tassa, “MuJoCo: A physics engine for model-based control”, IROS, 2012.</li>
+<li>Carpentier et al., “The Pinocchio C++ library”, ICRA Workshop, 2019.</li>
+<li>Tedrake, “Underactuated Robotics” (course notes), MIT.</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>Pinocchio — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+<li>RBDL — <a target="_blank" rel="noopener" href="https://rbdl.github.io/">https://rbdl.github.io</a></li>
+<li>Drake — <a target="_blank" rel="noopener" href="https://drake.mit.edu/">https://drake.mit.edu</a></li>
+<li>MuJoCo — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>MoveIt 2 — <a target="_blank" rel="noopener" href="https://moveit.picknik.ai/">https://moveit.picknik.ai</a></li>
+<li>GTSAM — <a target="_blank" rel="noopener" href="https://gtsam.org/">https://gtsam.org</a></li>
+<li>Open3D — <a target="_blank" rel="noopener" href="https://www.open3d.org/">https://www.open3d.org</a></li>
+</ul>
+<h3 id="02-08-08-专属"><a href="#02-08-08-专属" class="headerlink" title="02.08.08 专属"></a>02.08.08 专属</h3><p><strong>标准与教材</strong></p>
+<ul>
+<li>ISO 11898-1:2015, <em>Road vehicles — Controller area network (CAN) — Part 1: Data link layer and physical signalling</em>.</li>
+<li>CiA 601 系列 CAN-FD 规范与 CiA 301 (CANopen) — <a target="_blank" rel="noopener" href="https://www.can-cia.org/">https://www.can-cia.org</a></li>
+<li>IEC 61158 &#x2F; IEC 61784-2（EtherCAT 标准）与 ETG.1000 EtherCAT 规范 — <a target="_blank" rel="noopener" href="https://www.ethercat.org/">https://www.ethercat.org</a></li>
+<li>IEEE 802.1Qbv-2015（TSN 时间感知调度）与 IEEE 1588-2019（PTP）。</li>
+<li>K. Tindell, A. Burns &amp; A. Wellings, “Analysis of Hard Real-Time Communications”, <em>Real-Time Systems</em>, 9(2): 147–171, 1995（CAN 最坏响应时间分析）。</li>
+<li>R. I. Davis, A. Burns, R. J. Bril &amp; J. J. Lukkien, “Controller Area Network (CAN) Schedulability Analysis: Refuted, Revisited and Revised”, <em>Real-Time Systems</em>, 35(3): 239–272, 2007。</li>
+</ul>
+<p><strong>工程与开源工具</strong></p>
+<ul>
+<li>IgH EtherCAT Master — <a target="_blank" rel="noopener" href="https://etherlab.org/">https://etherlab.org</a> ；SOEM — <a target="_blank" rel="noopener" href="https://github.com/OpenEtherCATsociety/SOEM">https://github.com/OpenEtherCATsociety/SOEM</a></li>
+<li><code>ethercat</code> 命令行工具与 DC 诊断 — <a target="_blank" rel="noopener" href="https://manpages.debian.org/ethercat">https://manpages.debian.org/ethercat</a></li>
+<li>Linux <code>can-utils</code>（<code>candump</code>、<code>cansend</code>、<code>canbusload</code>）— <a target="_blank" rel="noopener" href="https://github.com/linux-can/can-utils">https://github.com/linux-can/can-utils</a></li>
+<li>Beckhoff EtherCAT 技术文档与 TwinCAT — <a target="_blank" rel="noopener" href="https://www.beckhoff.com/">https://www.beckhoff.com</a></li>
+<li>ROS 2 <code>ros2_control</code> 的 EtherCAT&#x2F;CAN 硬件接口 — <a target="_blank" rel="noopener" href="https://control.ros.org/">https://control.ros.org</a></li>
+<li><code>mjbots/moteus</code> 的 CAN-FD 协议与总线诊断工具 — <a target="_blank" rel="noopener" href="https://github.com/mjbots/moteus">https://github.com/mjbots/moteus</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.03-%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E4%B8%8E%E5%8A%9B%E7%9F%A9%E6%8E%A7%E5%88%B6%E5%AE%9E%E7%8E%B0/" title="02.08.03 关节模组与力矩控制实现">关节模组与力矩控制实现</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.07-%E6%84%9F%E7%9F%A5/02.07.08-%E5%A4%9A%E6%A8%A1%E6%80%81%E6%97%B6%E9%97%B4%E5%90%8C%E6%AD%A5%E4%B8%8E%E6%A0%87%E5%AE%9A/" title="02.07.08 多模态时间同步与标定">多模态时间同步与标定</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.04-%E7%BC%96%E7%A0%81%E5%99%A8%EF%BC%9A%E7%BB%9D%E5%AF%B9%E5%80%BC%E3%80%81%E5%A2%9E%E9%87%8F%E4%B8%8E%E5%88%86%E8%BE%A8%E7%8E%87%E5%99%AA%E5%A3%B0/" title="02.08.04 编码器：绝对值、增量与分辨率噪声">编码器：绝对值、增量与分辨率噪声</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.09-%E7%94%B5%E6%BA%90%E3%80%81%E7%83%AD%E7%AE%A1%E7%90%86%E4%B8%8E-EMI/" title="02.08.09 电源、热管理与 EMI">电源、热管理与 EMI</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.08-%E9%80%9A%E4%BF%A1%E6%80%BB%E7%BA%BF%EF%BC%9ACAN%E3%80%81CAN-FD%E3%80%81EtherCAT-%E4%B8%8E%E5%AE%9E%E6%97%B6%E4%BB%A5%E5%A4%AA%E7%BD%91/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.08-%E9%80%9A%E4%BF%A1%E6%80%BB%E7%BA%BF%EF%BC%9ACAN%E3%80%81CAN-FD%E3%80%81EtherCAT-%E4%B8%8E%E5%AE%9E%E6%97%B6%E4%BB%A5%E5%A4%AA%E7%BD%91/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                                    <span class="chip bg-color">机器人学</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                                    <span class="chip bg-color">运动学</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                                    <span class="chip bg-color">动力学</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                                    <span class="chip bg-color">控制</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/">
+                                    <span class="chip bg-color">机构、驱动与硬件</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.09-%E7%94%B5%E6%BA%90%E3%80%81%E7%83%AD%E7%AE%A1%E7%90%86%E4%B8%8E-EMI/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/10.jpg" class="responsive-img" alt="02.08.09 电源、热管理与 EMI">
+                        
+                        <span class="card-title">02.08.09 电源、热管理与 EMI</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/" class="post-category">
+                                    02 机器人学核心
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/" class="post-category">
+                                    02.08 机构、驱动与硬件
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                        <span class="chip bg-color">机器人学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                        <span class="chip bg-color">运动学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                        <span class="chip bg-color">动力学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                        <span class="chip bg-color">控制</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/">
+                        <span class="chip bg-color">机构、驱动与硬件</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.07-%E8%85%BF%E8%B6%B3%E6%9C%BA%E6%9E%84%EF%BC%9A%E4%B8%B2%E8%81%94%E5%BC%B9%E6%80%A7%E3%80%81%E4%BA%94%E8%BF%9E%E6%9D%86%E4%B8%8E%E5%87%86%E7%9B%B4%E9%A9%B1/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/5.jpg" class="responsive-img" alt="02.08.07 腿足机构：串联弹性、五连杆与准直驱">
+                        
+                        <span class="card-title">02.08.07 腿足机构：串联弹性、五连杆与准直驱</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/" class="post-category">
+                                    02 机器人学核心
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02-08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/" class="post-category">
+                                    02.08 机构、驱动与硬件
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/">
+                        <span class="chip bg-color">机器人学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6/">
+                        <span class="chip bg-color">运动学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6/">
+                        <span class="chip bg-color">动力学</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%8E%A7%E5%88%B6/">
+                        <span class="chip bg-color">控制</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/">
+                        <span class="chip bg-color">机构、驱动与硬件</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

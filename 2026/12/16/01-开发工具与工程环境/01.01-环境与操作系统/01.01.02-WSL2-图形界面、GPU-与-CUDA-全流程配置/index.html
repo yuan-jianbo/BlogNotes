@@ -1,0 +1,1355 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.01.02 WSL2 图形界面、GPU 与 CUDA 全流程配置, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.01.02 WSL2 图形界面、GPU 与 CUDA 全流程配置 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.01.02 WSL2 图形界面、GPU 与 CUDA 全流程配置</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">01.01 环境与操作系统</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                                <span class="chip bg-color">环境与操作系统</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                01.01 环境与操作系统
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.01 环境与操作系统</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Windows + WSL2（Windows Subsystem for Linux 2）是很多人跑机器人仿真的折中方案：Windows 侧保留 SolidWorks、Office、游戏与 NVIDIA 驱动，Linux 侧获得原生 POSIX 环境与 ROS 2。但要同时拿到 GUI（RViz2、MuJoCo 窗口）与 GPU（PyTorch、Isaac Gym），必须理解 WSL2 的两条”共享通道”：<strong>WSLg</strong> 把 Wayland&#x2F;X11 经由 RDP 送到 Windows，<strong><code>/dev/dxg</code> + <code>/usr/lib/wsl/lib/libcuda</code></strong> 把 GPU 的 CUDA 调用转发给 Windows 驱动。本文给出完整配置清单、驱动—工具链—cuDNN 的版本兼容判定算法，并用一个 Python 预算模型回答”给定显存，batch 能开多大”。</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>装在哪一侧</th>
+<th>典型内容</th>
+<th>不装会怎样</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内核驱动</td>
+<td><strong>Windows</strong></td>
+<td>NVIDIA Game Ready &#x2F; Studio 驱动（含 WSL 支持）</td>
+<td><code>nvidia-smi</code> 报命令不存在，<code>/dev/dxg</code> 无设备</td>
+</tr>
+<tr>
+<td>GPU 用户态库</td>
+<td>WSL 自动注入</td>
+<td><code>/usr/lib/wsl/lib/libcuda.so*</code>、<code>nvidia-smi</code></td>
+<td>PyTorch 报 <code>no CUDA-capable device</code></td>
+</tr>
+<tr>
+<td>CUDA Toolkit</td>
+<td><strong>WSL 内部</strong></td>
+<td><code>nvcc</code>、cuBLAS、cuDNN（可选）</td>
+<td>无法编译自定义 CUDA 扩展；PyTorch wheel 自带运行时则不受影响</td>
+</tr>
+<tr>
+<td>图形栈</td>
+<td>Windows 侧 WSLg + WSL 内 X11&#x2F;Wayland 客户端</td>
+<td><code>DISPLAY=:0</code>、<code>WAYLAND_DISPLAY=wayland-0</code></td>
+<td><code>rviz2</code> 报 <code>Qt could not connect to display</code></td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>在 Windows 开发机上做具身智能，最常见的三个诉求是：</p>
+<ol>
+<li><strong>跑 Linux 专属的机器人软件</strong>：ROS 2、Pinocchio、MuJoCo、Isaac Lab 的官方支持以 Ubuntu 为主。</li>
+<li><strong>用上本机的 NVIDIA 显卡</strong>：RTX 卡只在 Windows 侧有驱动，训练、仿真和渲染都要 CUDA 或 Vulkan。</li>
+<li><strong>看到图形界面</strong>：RViz2、Foxglove、MuJoCo viewer、Open3D 需要窗口。</li>
+</ol>
+<p>WSL1 是系统调用翻译层，没有真实 Linux 内核，做不了 GPU 直通；WSL2 是一个轻量虚拟机，由微软维护的裁剪内核启动，通过<strong>半虚拟化设备</strong> <code>dxgkrnl</code> 暴露 GPU，通过 <strong>WSLg</strong> 暴露显示与音频。由此产生了几条反直觉但必须记住的规则：</p>
+<ul>
+<li><strong>驱动只装 Windows 侧</strong>。在 WSL 内再装 Linux 版 NVIDIA 驱动会把 <code>/usr/lib/wsl/lib</code> 里的转发库覆盖掉，导致整个 GPU 栈失效。</li>
+<li><strong>CUDA Toolkit 装在 WSL 内部</strong>，但 <code>torch</code> 官方 wheel 已经自带 CUDA runtime，很多情况下只需要 Windows 驱动足够新，<strong>无需</strong>在 WSL 里装任何 toolkit。</li>
+<li><strong>WSL 默认分到的内存是宿主机的一部分</strong>（官方文档在 Windows 11 上默认为物理内存的 50%），且不会随时间自动归还给 Windows，训练时要通过 <code>~/.wslconfig</code> 显式设上限。</li>
+<li><strong>WSL 与 Windows 的时钟、文件系统、换行符不同</strong>：跨 <code>/mnt/c</code> 读写大量小文件会慢一个数量级，务必把仓库放在 WSL 的 ext4 文件系统内（<code>~/...</code>）。</li>
+</ul>
+<p>这些问题混在一起时，报错信息往往互相矛盾（”命令行能用但 Python 不行”、”GPU 能算但窗口不显示”），所以需要一个<strong>分层排查模型</strong>。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-GPU-转发链路"><a href="#2-1-GPU-转发链路" class="headerlink" title="2.1 GPU 转发链路"></a>2.1 GPU 转发链路</h4><p>设应用调用 <code>cuMemAlloc</code>。调用链可以写成四段复合函数：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.3025em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">App</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1081em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">libcuda</span></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.158em;vertical-align:-0.011em;"></span><span class="mord text"><span class="mord">WSL </span><span class="mord cjk_fallback">用户态</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.147em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">ioctl(/dev/dxg)</span></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3025em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dxgkrnl</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1081em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">vmbus</span></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Windows nvlddmkm</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>任何一段断开，现象分别是：</p>
+<table>
+<thead>
+<tr>
+<th>断点</th>
+<th>现象</th>
+<th>定位命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows 驱动缺失或过旧</td>
+<td><code>nvidia-smi</code> 不存在&#x2F;报错，<code>/dev/dxg</code> 不存在</td>
+<td>Windows <code>dxdiag</code>、<code>nvidia-smi</code></td>
+</tr>
+<tr>
+<td><code>LD_LIBRARY_PATH</code> 覆盖了转发库</td>
+<td><code>libcuda.so.1: cannot open shared object</code> 或加载了错误版本</td>
+<td><code>ldd $(which python)</code>、<code>ldconfig -p | grep cuda</code></td>
+</tr>
+<tr>
+<td>驱动版本低于 CUDA runtime 所需</td>
+<td><code>CUDA driver version is insufficient for CUDA runtime version</code></td>
+<td>见 2.2 节判定</td>
+</tr>
+<tr>
+<td>显存不足或被其他进程占用</td>
+<td><code>CUDA out of memory</code></td>
+<td><code>nvidia-smi</code>、<code>CUDA_VISIBLE_DEVICES</code></td>
+</tr>
+</tbody></table>
+<h4 id="2-2-版本兼容的判定"><a href="#2-2-版本兼容的判定" class="headerlink" title="2.2 版本兼容的判定"></a>2.2 版本兼容的判定</h4><p>GPU 栈的版本约束是一条<strong>偏序</strong>，不是相等：</p>
+<ol>
+<li><strong>驱动 → 最大 CUDA runtime 版本</strong>。每个 Windows 驱动分支（<code>5xx.xx</code>）对应一个它能支持的最高 CUDA 版本，由 NVIDIA 的兼容表给出（”CUDA Toolkit and Corresponding Driver Versions”）。记函数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span> 为驱动版本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 能支持的最高 CUDA 版本。</li>
+<li><strong>工具链 ≤ 驱动能力</strong>：</li>
+</ol>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">compatible</span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 是 CUDA Toolkit（或 PyTorch wheel 内嵌的 CUDA runtime）版本，比较按 <code>(major, minor, patch)</code> 字典序。</p>
+<ol start="3">
+<li><strong>cuDNN 与 CUDA 主版本匹配</strong>：cuDNN 9 对应 CUDA 12.x，cuDNN 8 同时提供 CUDA 11.x 与 12.x 构建；具体 wheel 名里带 <code>+cu12</code> 或 <code>+cu11</code> 后缀。</li>
+<li><strong>PyTorch wheel</strong>：<code>torch==2.x.y+cu12k</code> 要求驱动支持 CUDA 12.<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 或更高的小版本（同主版本内向前兼容）。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>版本示例</th>
+<th>约束对象</th>
+<th>满足条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows NVIDIA 驱动</td>
+<td>画面中 <code>nvidia-smi</code> 的 <code>Driver Version</code></td>
+<td>CUDA runtime</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>CUDA Toolkit（<code>nvcc --version</code>）</td>
+<td>12.4</td>
+<td>编译扩展</td>
+<td>与 torch 的 runtime 主版本相同</td>
+</tr>
+<tr>
+<td>cuDNN</td>
+<td>9.x for CUDA 12</td>
+<td>卷积&#x2F;注意力实现</td>
+<td>主版本 + CUDA 主版本匹配</td>
+</tr>
+<tr>
+<td>PyTorch wheel</td>
+<td><code>2.6.0+cu124</code></td>
+<td>驱动与 cuDNN</td>
+<td>驱动 ≥ 12.4 所需；cuDNN 可缺省用自带</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-显存预算公式"><a href="#2-3-显存预算公式" class="headerlink" title="2.3 显存预算公式"></a>2.3 显存预算公式</h4><p>设模型静态显存为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">static</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（参数、梯度、优化器状态、编译缓存），单样本激活为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">act</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，显存总量为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span>。考虑碎片与保留，设可用比例为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span>（实践取 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.85</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.95</span></span></span></span></span>）。能容纳的最大 batch 为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌊</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">act</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">static</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌋</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span></div>
+<p>其中（以 Adam + 混合精度为例，参数量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>）：fp32 参数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>、fp32 master 副本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>（若用 AMP 则为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>）、梯度 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>（bf16）或 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>、Adam 一二阶动量各 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>。于是</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">static</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord cjk_fallback">（</span><span class="mord">AMP </span><span class="mord cjk_fallback">下）</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">14</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">字节量级</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>这个公式在 01.05.04 会重新推导；此处先把它作为”配置 WSL 显存与 batch”的依据。WSL2 的显存与 Windows 桌面共享同一块物理 VRAM，Windows 侧浏览器、桌面合成器占用的显存要从 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span> 里扣除，这就是 WSL 里 <code>nvidia-smi</code> 显示的总量略小于标称值、且随桌面窗口变化的原因。</p>
+<h4 id="2-4-WSL-资源配额"><a href="#2-4-WSL-资源配额" class="headerlink" title="2.4 WSL 资源配额"></a>2.4 WSL 资源配额</h4><p><code>%USERPROFILE%\.wslconfig</code> 的 <code>[wsl2]</code> 段把虚拟机配置写成键值：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>含义</th>
+<th>建议（机器人开发）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>memory</code></td>
+<td>WSL2 可用内存上限</td>
+<td>物理内存的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">50%</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">60%</span></span></span></span></span>，如 <code>24GB</code></td>
+</tr>
+<tr>
+<td><code>processors</code></td>
+<td>虚拟 CPU 数</td>
+<td>物理核数的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">50%</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">75%</span></span></span></span></span></td>
+</tr>
+<tr>
+<td><code>swap</code></td>
+<td>交换文件大小</td>
+<td><code>0</code>（避免把仿真拖进磁盘交换）或 <code>8GB</code></td>
+</tr>
+<tr>
+<td><code>gpuSupport</code></td>
+<td>历史上显式开关 GPU</td>
+<td>新版本默认开启，无需设置</td>
+</tr>
+<tr>
+<td><code>nestedVirtualization</code></td>
+<td>嵌套虚拟化</td>
+<td>在 WSL 里跑 Docker&#x2F;容器时开启</td>
+</tr>
+<tr>
+<td><code>networkingMode=mirrored</code></td>
+<td>镜像网络</td>
+<td>需要从局域网访问 WSL 内 DDS&#x2F;ROS 2 时用</td>
+</tr>
+</tbody></table>
+<p>WSL 的内存上限在虚拟机启动时生效，修改后需 <code>wsl --shutdown</code>；且内存是<strong>按需增长到上限、不主动归还</strong>的（Linux 的 page cache 会占着不放），所以训练任务结束后 <code>free -h</code> 看起来仍然很满，属于正常现象。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-版本比较与兼容判定算法"><a href="#3-1-版本比较与兼容判定算法" class="headerlink" title="3.1 版本比较与兼容判定算法"></a>3.1 版本比较与兼容判定算法</h4><p>把 <code>(major, minor, patch)</code> 三元组按字典序比较：先比 major，再比 minor，再比 patch。驱动版本形如 <code>535.104.05</code>，工具链版本形如 <code>12.4.1</code>，二者都解析成三元组即可统一比较。驱动到 CUDA 最大版本的映射是一张<strong>阶梯表</strong>（table 2 of CUDA release notes），每次 CUDA 小版本发布时抬高一档。判定流程：</p>
+<ol>
+<li>解析 <code>nvidia-smi --query-gpu=driver_version --format=csv,noheader</code>；</li>
+<li>查阶梯表得 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>；若表里没有（比表新），取表内最新一项；</li>
+<li>解析请求的 CUDA 版本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span>；若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 通过，否则报错并给出最低驱动要求。</li>
+</ol>
+<p>这一步的伪代码是 O(1) 的表查找加一次三元组比较，适合直接写进 <code>preflight</code> 脚本。</p>
+<h4 id="3-2-从显存到最大-batch-的解"><a href="#3-2-从显存到最大-batch-的解" class="headerlink" title="3.2 从显存到最大 batch 的解"></a>3.2 从显存到最大 batch 的解</h4><p>由 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">act</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">static</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span> 直接解出 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">static</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">act</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，取整即得 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>，说明静态部分都已超限，此时无论 batch 多小都跑不起来，必须换模型并行（FSDP）或量化。这是一个<strong>线性不等式</strong>的平凡解，但它解释了三个常见现象：</p>
+<ul>
+<li>为什么 <code>nvidia-smi</code> 中”已用显存”在空闲时非零：Windows 桌面的合成器与浏览器占了 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span> 的一部分，等价于 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span> 变小；</li>
+<li>为什么 batch 开大一倍并不总是让 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">static</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 翻倍：静态部分不随 batch 变；</li>
+<li>为什么”先跑得动、跑一会儿 OOM”：激活与缓存随 batch 线性增加，而 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">act</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 要按峰值估算。</li>
+</ul>
+<h4 id="3-3-示意图：WSL2-的-GPU-与-GUI-两条共享通道"><a href="#3-3-示意图：WSL2-的-GPU-与-GUI-两条共享通道" class="headerlink" title="3.3 示意图：WSL2 的 GPU 与 GUI 两条共享通道"></a>3.3 示意图：WSL2 的 GPU 与 GUI 两条共享通道</h4><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="g1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+    <marker id="g2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <!-- Windows host -->
+  <rect x="16" y="16" width="240" height="268" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="30" y="38" font-size="13" fill="#1e3a8a" font-weight="600">Windows 宿主机</text>
+  <rect x="32" y="54" width="208" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="44" y="72" font-size="12" fill="#1e3a8a">NVIDIA 驱动（nvlddmkm）</text>
+  <text x="44" y="88" font-size="11" fill="#475467">CUDA 转发 + Vulkan/D3D</text>
+  <rect x="32" y="106" width="208" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="44" y="124" font-size="12" fill="#1e3a8a">WSLg：RDP 服务端 + 音频</text>
+  <text x="44" y="140" font-size="11" fill="#475467">Wayland/X11 窗口显示</text>
+  <rect x="32" y="158" width="208" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="44" y="176" font-size="12" fill="#1e3a8a">vmbus（半虚拟化总线）</text>
+  <text x="44" y="192" font-size="11" fill="#475467">与 WSL2 VM 通信</text>
+  <rect x="32" y="210" width="208" height="56" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="44" y="230" font-size="12" fill="#92400e">物理 GPU：RTX 显存 V</text>
+  <text x="44" y="248" font-size="11" fill="#92400e">桌面合成器也占用一部分 V</text>
+
+  <!-- WSL2 VM -->
+  <rect x="330" y="16" width="334" height="268" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="344" y="38" font-size="13" fill="#065f46" font-weight="600">WSL2 Linux VM（ext4 内的 repo）</text>
+  <rect x="346" y="54" width="302" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="358" y="72" font-size="12" fill="#065f46">/dev/dxg（dxgkrnl 设备节点）</text>
+  <text x="358" y="88" font-size="11" fill="#475467">/usr/lib/wsl/lib/libcuda.so* 自动注入</text>
+  <rect x="346" y="106" width="302" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="358" y="124" font-size="12" fill="#065f46">CUDA Toolkit / PyTorch wheel（+cu124）</text>
+  <text x="358" y="140" font-size="11" fill="#475467">nvcc 只在编译扩展时需要</text>
+  <rect x="346" y="158" width="302" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="358" y="176" font-size="12" fill="#065f46">DISPLAY=:0 / WAYLAND_DISPLAY=wayland-0</text>
+  <text x="358" y="192" font-size="11" fill="#475467">RViz2、MuJoCo viewer、Open3D</text>
+  <rect x="346" y="210" width="302" height="56" rx="6" fill="#ecfeff" stroke="#0e7490"/>
+  <text x="358" y="230" font-size="12" fill="#155e75">GPU 路径：App → libcuda → ioctl</text>
+  <text x="358" y="248" font-size="11" fill="#155e75">GUI 路径：Qt/Wayland → WSLg → RDP</text>
+
+  <line x1="240" y1="178" x2="346" y2="74" stroke="#2563eb" stroke-width="2" marker-end="url(#g1)"/>
+  <line x1="240" y1="126" x2="346" y2="178" stroke="#0f766e" stroke-width="2" marker-end="url(#g2)"/>
+  <text x="250" y="120" font-size="11" fill="#0f766e">显示</text>
+  <text x="250" y="150" font-size="11" fill="#2563eb">GPU</text>
+</svg>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的脚本模拟一次 <code>preflight</code> 检查：解析 <code>nvidia-smi</code> 的 CSV 输出（给定示例数据），按兼容表判断驱动能否支撑请求的 CUDA 版本，并按显存预算公式给出最大 batch。它只依赖标准库，任何平台都能跑，输出的结论可以直接搬到 WSL 里的同名脚本。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;WSL2 GPU preflight: driver/CUDA compatibility and VRAM budget.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> math</span><br><span class="line"></span><br><span class="line"><span class="comment"># Table 2 of the CUDA release notes: lowest driver per CUDA minor.</span></span><br><span class="line">DRIVER_FOR_CUDA = &#123;</span><br><span class="line">    (<span class="number">12</span>, <span class="number">0</span>): <span class="number">525</span>, (<span class="number">12</span>, <span class="number">1</span>): <span class="number">530</span>, (<span class="number">12</span>, <span class="number">2</span>): <span class="number">535</span>, (<span class="number">12</span>, <span class="number">3</span>): <span class="number">545</span>,</span><br><span class="line">    (<span class="number">12</span>, <span class="number">4</span>): <span class="number">550</span>, (<span class="number">12</span>, <span class="number">5</span>): <span class="number">555</span>, (<span class="number">12</span>, <span class="number">6</span>): <span class="number">560</span>, (<span class="number">12</span>, <span class="number">7</span>): <span class="number">565</span>,</span><br><span class="line">    (<span class="number">12</span>, <span class="number">8</span>): <span class="number">570</span>, (<span class="number">12</span>, <span class="number">9</span>): <span class="number">575</span>, (<span class="number">13</span>, <span class="number">0</span>): <span class="number">580</span>,</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">SMI_CSV = <span class="string">&quot;&quot;&quot;\</span></span><br><span class="line"><span class="string">NVIDIA GeForce RTX 4090, 24564, 560.94, 12.6</span></span><br><span class="line"><span class="string">NVIDIA GeForce RTX 4090, 24564, 560.94, 12.6</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">parse_version</span>(<span class="params">text: <span class="built_in">str</span></span>) -&gt; <span class="built_in">tuple</span>[<span class="built_in">int</span>, ...]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Parse &#x27;dotted&#x27; numeric versions into a tuple of ints.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">tuple</span>(<span class="built_in">int</span>(p) <span class="keyword">for</span> p <span class="keyword">in</span> text.strip().split(<span class="string">&quot;.&quot;</span>))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">max_cuda_for_driver</span>(<span class="params">driver: <span class="built_in">str</span></span>) -&gt; <span class="built_in">tuple</span>[<span class="built_in">int</span>, <span class="built_in">int</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Highest CUDA (major, minor) the driver branch supports.&quot;&quot;&quot;</span></span><br><span class="line">    major = <span class="built_in">int</span>(driver.split(<span class="string">&quot;.&quot;</span>)[<span class="number">0</span>])</span><br><span class="line">    best = (<span class="number">0</span>, <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">for</span> ver, need <span class="keyword">in</span> DRIVER_FOR_CUDA.items():</span><br><span class="line">        <span class="keyword">if</span> major &gt;= need <span class="keyword">and</span> ver &gt; best:</span><br><span class="line">            best = ver</span><br><span class="line">    <span class="keyword">return</span> best</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">parse_smi</span>(<span class="params">text: <span class="built_in">str</span></span>) -&gt; <span class="built_in">list</span>[<span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">object</span>]]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Parse &#x27;name, memory_total_mib, driver, cuda&#x27; CSV lines.&quot;&quot;&quot;</span></span><br><span class="line">    gpus = []</span><br><span class="line">    <span class="keyword">for</span> line <span class="keyword">in</span> text.strip().splitlines():</span><br><span class="line">        name, mem, drv, cuda = [f.strip() <span class="keyword">for</span> f <span class="keyword">in</span> line.split(<span class="string">&quot;,&quot;</span>)]</span><br><span class="line">        gpus.append(&#123;<span class="string">&quot;name&quot;</span>: name, <span class="string">&quot;vram_mib&quot;</span>: <span class="built_in">int</span>(mem),</span><br><span class="line">                     <span class="string">&quot;driver&quot;</span>: drv, <span class="string">&quot;cuda&quot;</span>: parse_version(cuda)&#125;)</span><br><span class="line">    <span class="keyword">return</span> gpus</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check</span>(<span class="params">driver: <span class="built_in">str</span>, want_cuda: <span class="built_in">tuple</span>[<span class="built_in">int</span>, <span class="built_in">int</span>]</span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return True if driver can run a runtime of want_cuda.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> want_cuda &lt;= max_cuda_for_driver(driver)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">max_batch</span>(<span class="params">vram_mib: <span class="built_in">float</span>, static_mib: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">              act_mib: <span class="built_in">float</span>, alpha: <span class="built_in">float</span> = <span class="number">0.90</span></span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Largest batch b with static + b * act &lt;= alpha * vram.&quot;&quot;&quot;</span></span><br><span class="line">    room = alpha * vram_mib - static_mib</span><br><span class="line">    <span class="keyword">if</span> room &lt;= <span class="number">0</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="number">0</span></span><br><span class="line">    <span class="keyword">return</span> math.floor(room / act_mib)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    gpus = parse_smi(SMI_CSV)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;GPUs: <span class="subst">&#123;<span class="built_in">len</span>(gpus)&#125;</span>  names: <span class="subst">&#123;<span class="built_in">sorted</span>(&#123;g[<span class="string">&#x27;name&#x27;</span>] <span class="keyword">for</span> g <span class="keyword">in</span> gpus&#125;</span>)&#125;&quot;</span>)</span><br><span class="line">    drv = <span class="built_in">str</span>(gpus[<span class="number">0</span>][<span class="string">&quot;driver&quot;</span>])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;driver <span class="subst">&#123;drv&#125;</span> -&gt; max CUDA <span class="subst">&#123;max_cuda_for_driver(drv)&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> want <span class="keyword">in</span> [(<span class="number">12</span>, <span class="number">1</span>), (<span class="number">12</span>, <span class="number">6</span>), (<span class="number">12</span>, <span class="number">8</span>), (<span class="number">13</span>, <span class="number">0</span>)]:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  want CUDA <span class="subst">&#123;want&#125;</span>: compatible=<span class="subst">&#123;check(drv, want)&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    vram = <span class="built_in">float</span>(gpus[<span class="number">0</span>][<span class="string">&quot;vram_mib&quot;</span>])</span><br><span class="line">    params_m = <span class="number">1100.0</span>  <span class="comment"># 1.1e9 params, in MiB</span></span><br><span class="line">    static = <span class="number">14.0</span> * params_m  <span class="comment"># AMP Adam: ~14 bytes/param</span></span><br><span class="line">    act = <span class="number">80.0</span>              <span class="comment"># peer-sample activation, MiB</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;static budget: <span class="subst">&#123;static:<span class="number">.0</span>f&#125;</span> MiB of <span class="subst">&#123;vram:<span class="number">.0</span>f&#125;</span> MiB&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> a <span class="keyword">in</span> [<span class="number">0.90</span>, <span class="number">0.75</span>]:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  alpha=<span class="subst">&#123;a:<span class="number">.2</span>f&#125;</span> -&gt; max batch = &quot;</span></span><br><span class="line">              <span class="string">f&quot;<span class="subst">&#123;max_batch(vram, static, act, a)&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Two GPUs double the usable VRAM when using DDP.</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;with 2 GPUs (local batch x2):&quot;</span>,</span><br><span class="line">          max_batch(vram * <span class="built_in">len</span>(gpus), static, act))</span><br><span class="line">    join = <span class="string">&quot;, &quot;</span>.join(<span class="string">f&quot;<span class="subst">&#123;k&#125;</span>=<span class="subst">&#123;v&#125;</span>&quot;</span> <span class="keyword">for</span> k, v <span class="keyword">in</span></span><br><span class="line">                     <span class="built_in">zip</span>((<span class="string">&quot;a&quot;</span>, <span class="string">&quot;b&quot;</span>), parse_version(<span class="string">&quot;12.4.1&quot;</span>)))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;parsed 12.4.1 -&gt;&quot;</span>, join)</span><br><span class="line">    <span class="keyword">assert</span> check(<span class="string">&quot;550.54.14&quot;</span>, (<span class="number">12</span>, <span class="number">4</span>))</span><br><span class="line">    <span class="keyword">assert</span> <span class="keyword">not</span> check(<span class="string">&quot;550.54.14&quot;</span>, (<span class="number">12</span>, <span class="number">8</span>))</span><br><span class="line">    <span class="keyword">assert</span> max_batch(<span class="number">1000</span>, <span class="number">500</span>, <span class="number">100</span>, <span class="number">0.9</span>) == <span class="number">4</span></span><br><span class="line">    <span class="keyword">assert</span> max_batch(<span class="number">1000</span>, <span class="number">950</span>, <span class="number">100</span>, <span class="number">0.9</span>) == <span class="number">0</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">GPUs: 2  names: [&#x27;NVIDIA GeForce RTX 4090&#x27;]</span><br><span class="line">driver 560.94 -&gt; max CUDA (12, 6)</span><br><span class="line">  want CUDA (12, 1): compatible=True</span><br><span class="line">  want CUDA (12, 6): compatible=True</span><br><span class="line">  want CUDA (12, 8): compatible=False</span><br><span class="line">  want CUDA (13, 0): compatible=False</span><br><span class="line">static budget: 15400 MiB of 24564 MiB</span><br><span class="line">  alpha=0.90 -&gt; max batch = 83</span><br><span class="line">  alpha=0.75 -&gt; max batch = 37</span><br><span class="line">with 2 GPUs (local batch x2): 360</span><br><span class="line">parsed 12.4.1 -&gt; a=12, b=4</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li><code>nvidia-smi</code> 在 WSL 中会把所有可见 GPU 都列出来；这里有两块 4090，24 GiB 显存折合 <code>24564 MiB</code>。示例数据取驱动 <code>560.94</code>，按兼容表落在 <code>12.6</code> 这一档，因此请求 CUDA 12.1&#x2F;12.6 通过、12.8 与 13.0 不通过——这就是报错 <code>CUDA driver version is insufficient for CUDA runtime version</code> 的判定来源。真实排查时把 <code>SMI_CSV</code> 换成 <code>nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader</code> 的输出即可（<code>cuda</code> 列可自行补上）。</li>
+<li>静态预算按 14 bytes&#x2F;param 估算：1.1B 参数约 15.4 GiB，占掉 24 GiB 的六成多，只剩 6.7 GiB 给激活；<code>alpha=0.90</code> 时 batch 上限 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊(</span><span class="mord">0.9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">24564</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">15400</span><span class="mclose">)</span><span class="mord">/80</span><span class="mclose">⌋</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">83</span></span></span></span></span>，而如果同时开着浏览器和桌面合成器、可用比例降到 <code>alpha=0.75</code>，上限直接掉到 37。这解释了”SSH 里能跑、本地开着一堆窗口就 OOM”。</li>
+<li>两块卡用 DDP 后本地 batch 可以翻倍（360 来自同一公式代入 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span>，此处未计跨卡同步与通信缓冲的显存开销），但注意这要求两张卡都在 <code>CUDA_VISIBLE_DEVICES</code> 中可见——<code>nvidia-smi -L</code> 与 <code>echo $CUDA_VISIBLE_DEVICES</code> 是 WSL 下必须会看的两条命令。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>不要在 WSL 内安装 Linux 版 NVIDIA 驱动</strong>。<code>sudo apt install nvidia-driver-*</code> 会把 <code>/usr/lib/wsl/lib/libcuda.so.1</code> 的优先级改掉，出现 <code>CUDA initialization: CUDA unknown error</code>。卸载它、确认 <code>ldd</code> 指向 <code>/usr/lib/wsl/lib</code> 即可恢复。</li>
+<li><strong><code>LD_LIBRARY_PATH</code> 不要手写 CUDA 路径</strong>。WSL 自动把 <code>/usr/lib/wsl/lib</code> 加在 <code>ld.so.conf.d/ld.wsl.conf</code>；手工 <code>export LD_LIBRARY_PATH=/usr/local/cuda/lib64</code> 常常把转发库挤到后面。</li>
+<li><strong><code>nvidia-smi</code> 是 Windows 侧的拷贝</strong>，其显示”驱动版本”是 Windows 驱动版本；在 WSL 里它不能看容器、不能设功耗墙，属于正常限制。</li>
+<li><strong>图形程序需要 <code>DISPLAY</code> 或 <code>WAYLAND_DISPLAY</code></strong>。WSLg 的默认值是 <code>DISPLAY=:0</code> 与 <code>WAYLAND_DISPLAY=wayland-0</code>；在 <code>sudo</code>（会清掉环境）或 <code>systemd</code> 服务里跑 RViz2 时需显式传递（<code>sudo -E</code> 或 <code>systemctl --user</code>）。Qt 的 <code>XDG_RUNTIME_DIR</code> 若为 <code>/run/user/0</code> 也会连不上。</li>
+<li><strong>OpenGL 走的是 D3D12 翻译层</strong>（<code>/usr/lib/wsl/lib/libGL.so.1</code> → mesa d3d12）。MuJoCo、Isaac 这类需要 Vulkan&#x2F;OpenGL 的渲染器若报 <code>GLX</code> 错误，优先试 <code>MUJOCO_GL=egl</code> 或 <code>osmesa</code>，而不是折腾驱动。</li>
+<li><strong>跨 <code>/mnt/c</code> 的工作目录极慢</strong>。ext4 与 NTFS 之间每一次 <code>stat</code> 都要跨 9P 协议；<code>git status</code>、<code>pytest</code> 在 <code>/mnt/c</code> 上可能慢 10 倍以上。仓库、数据集、<code>~/.cache</code> 都应放在 WSL 内部。</li>
+<li><strong><code>.wslconfig</code> 改完要 <code>wsl --shutdown</code></strong>，且会关闭所有发行版窗口。内存给太多（如 80%）会让 Windows 侧显存&#x2F;内存吃紧、页面文件抖动；给太少则训练 DataLoader 的共享内存不够（<code>/dev/shm</code> 默认是内存的一半）。</li>
+<li><strong>systemd 默认开启</strong>（较新版本的 WSL 发行版）但 <code>systemd</code> 服务不会继承登录 shell 的环境变量，也不一定有 <code>DISPLAY</code>；跑后台训练或 <code>ros2 daemon</code> 时把它当普通 Linux 服务对待。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>WSL2 的 GPU 与 GUI 是两条独立通道：GPU 经由 Windows 驱动 → <code>dxgkrnl</code> → <code>/dev/dxg</code> → <code>libcuda</code> 转发，GUI 经由 WSLg 的 RDP。配置只需记住”驱动在 Windows、Toolkit 可选在 WSL、转发库自动注入、桌面要 DISPLAY”；版本问题用”驱动 → 最大 CUDA → 工具链”的阶梯表判定；显存问题用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">static</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">act</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">⌋</span></span></span></span></span> 估算。若 WSL 的图形与 GPU 限制成为瓶颈，下一步是原生双系统或远程 Linux 工作站，见 01.01.05 的排障视角与 01.08.03 的容器固化。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-01-02-专属"><a href="#01-01-02-专属" class="headerlink" title="01.01.02 专属"></a>01.01.02 专属</h3><p><strong>官方文档</strong></p>
+<ul>
+<li>NVIDIA, <em>CUDA on WSL User Guide</em> — <a target="_blank" rel="noopener" href="https://docs.nvidia.com/cuda/wsl-user-guide/index.html">https://docs.nvidia.com/cuda/wsl-user-guide/index.html</a> （驱动安装位置、<code>/dev/dxg</code>、<code>/usr/lib/wsl/lib</code> 组成、<code>nvidia-smi</code> 限制）。</li>
+<li>NVIDIA, <em>CUDA Toolkit Release Notes</em> — <a target="_blank" rel="noopener" href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html">https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html</a> （”Table 2. CUDA Toolkit and Corresponding Driver Versions”）。</li>
+<li>Microsoft Learn, <em>Advanced settings configuration in WSL</em>（<code>.wslconfig</code> 的 <code>memory</code>、<code>processors</code>、<code>swap</code>、<code>networkingMode</code>）— <a target="_blank" rel="noopener" href="https://learn.microsoft.com/windows/wsl/wsl-config">https://learn.microsoft.com/windows/wsl/wsl-config</a></li>
+<li>Microsoft Learn, <em>Run Linux GUI apps on the Windows Subsystem for Linux</em>（WSLg、<code>DISPLAY</code>、<code>WAYLAND_DISPLAY</code>）— <a target="_blank" rel="noopener" href="https://learn.microsoft.com/windows/wsl/tutorials/gui-apps">https://learn.microsoft.com/windows/wsl/tutorials/gui-apps</a></li>
+<li>Microsoft Learn, <em>GPU accelerated ML training in WSL</em> — <a target="_blank" rel="noopener" href="https://learn.microsoft.com/windows/wsl/tutorials/gpu-compute">https://learn.microsoft.com/windows/wsl/tutorials/gpu-compute</a></li>
+</ul>
+<p><strong>工具与代码</strong></p>
+<ul>
+<li>NVIDIA, <em>NVIDIA Container Toolkit</em>（WSL2 下 Docker 用 GPU 的官方路径）— <a target="_blank" rel="noopener" href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html</a></li>
+<li>PyTorch, <em>Get Started — Previous PyTorch Versions</em>（按 CUDA 版本选择 wheel）— <a target="_blank" rel="noopener" href="https://pytorch.org/get-started/previous-versions/">https://pytorch.org/get-started/previous-versions/</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.01-Linux-%E5%BF%85%E5%A4%87%E5%91%BD%E4%BB%A4%E4%B8%8E%E6%9D%83%E9%99%90%E6%A8%A1%E5%9E%8B/" title="01.01.01 Linux 必备命令与权限模型">Linux 必备命令与权限模型</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.03-CUDA-%E4%B8%8E-cuDNN-%E7%89%88%E6%9C%AC%E6%8E%92%E9%94%99%E6%89%8B%E5%86%8C/" title="01.05.03 CUDA 与 cuDNN 版本排错手册">CUDA 与 cuDNN 版本排错手册</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.04-%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E3%80%81%E6%A2%AF%E5%BA%A6%E7%B4%AF%E7%A7%AF%E4%B8%8E%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96/" title="01.05.04 混合精度、梯度累积与显存优化">混合精度、梯度累积与显存优化</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.02-Isaac-Sim-%E4%B8%8E-Isaac-Lab-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/" title="01.07.02 Isaac Sim 与 Isaac Lab 环境搭建">Isaac Sim 与 Isaac Lab 环境搭建</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.02-WSL2-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E3%80%81GPU-%E4%B8%8E-CUDA-%E5%85%A8%E6%B5%81%E7%A8%8B%E9%85%8D%E7%BD%AE/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.02-WSL2-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E3%80%81GPU-%E4%B8%8E-CUDA-%E5%85%A8%E6%B5%81%E7%A8%8B%E9%85%8D%E7%BD%AE/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                                    <span class="chip bg-color">环境与操作系统</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.03-Shell-%E8%84%9A%E6%9C%AC%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E-dotfiles-%E7%AE%A1%E7%90%86/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/8.jpg" class="responsive-img" alt="01.01.03 Shell 脚本、环境变量与 dotfiles 管理">
+                        
+                        <span class="card-title">01.01.03 Shell 脚本、环境变量与 dotfiles 管理</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                    01.01 环境与操作系统
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                        <span class="chip bg-color">环境与操作系统</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.01-Linux-%E5%BF%85%E5%A4%87%E5%91%BD%E4%BB%A4%E4%B8%8E%E6%9D%83%E9%99%90%E6%A8%A1%E5%9E%8B/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/7.jpg" class="responsive-img" alt="01.01.01 Linux 必备命令与权限模型">
+                        
+                        <span class="card-title">01.01.01 Linux 必备命令与权限模型</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                    01.01 环境与操作系统
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                        <span class="chip bg-color">环境与操作系统</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

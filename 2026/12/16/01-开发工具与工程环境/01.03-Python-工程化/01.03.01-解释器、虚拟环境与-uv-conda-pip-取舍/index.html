@@ -1,0 +1,1391 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.03.01 解释器、虚拟环境与 uv/conda/pip 取舍, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.03.01 解释器、虚拟环境与 uv/conda/pip 取舍 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.03.01 解释器、虚拟环境与 uv/conda/pip 取舍</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">01.03 Python 工程化</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                <span class="chip bg-color">Python 工程化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                01.03 Python 工程化
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.03 Python 工程化</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>“<code>pip install</code> 之后跑不起来”的根源往往不是包本身，而是<strong>三个同名但不同版本的解释器、三个 site-packages 目录、以及 PATH 的查找顺序</strong>三者叠在一起。本文把 Python 的模块搜索模型（<code>sys.path</code> 的构造顺序）、虚拟环境的工作机理（<code>pyvenv.cfg</code> + <code>sys.prefix</code> 的切换 + 控制台脚本的 shebang）、以及 <code>pip</code> &#x2F; <code>uv</code> &#x2F; <code>conda</code> 三类工具的分工与取舍讲清楚。核心公式是模块解析顺序 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">sys.path</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord text"><span class="mord">script dir</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">PYTHONPATH</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">stdlib</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">site-packages</span></span><span class="mclose">]</span></span></span></span></span> 与依赖求解的约束满足问题；最后给出一个纯标准库的 “环境体检器” 示例，模拟 <code>sys.path</code> 搜索、找出同名包被多处安装（shadowing）的情况，并计算 <code>pip freeze</code> 与声明依赖之间的漂移。</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>管什么</th>
+<th>解析器</th>
+<th>锁文件</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>venv</code> + <code>pip</code></td>
+<td>单个 Python 版本的虚拟环境</td>
+<td>pip 的 backtracking resolver</td>
+<td><code>requirements.txt</code>（版本用 <code>==</code> 钉）</td>
+<td>标准、保守、无额外依赖</td>
+</tr>
+<tr>
+<td><code>uv</code></td>
+<td>解释器下载、虚拟环境、依赖安装、锁文件、脚本</td>
+<td>Rust 实现，PubGrub 风格</td>
+<td><code>uv.lock</code>（跨平台完整）</td>
+<td>新项目、CI 速度敏感</td>
+</tr>
+<tr>
+<td><code>conda</code> &#x2F; <code>mamba</code> &#x2F; <code>micromamba</code></td>
+<td>包 + 非 Python 依赖（CUDA、MKL、编译器）+ 环境</td>
+<td>libmamba solver</td>
+<td><code>environment.yml</code> &#x2F; <code>conda-lock</code></td>
+<td>科学计算、CUDA、跨语言栈</td>
+</tr>
+<tr>
+<td><code>pipx</code></td>
+<td>全局命令行工具</td>
+<td>独立 venv</td>
+<td>内置</td>
+<td>全局安装 <code>ruff</code>&#x2F;<code>pre-commit</code> 等 CLI</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>一个刚配好的机器人开发机常有这些现象：</p>
+<ol>
+<li><strong><code>python -c &quot;import torch&quot;</code> 成功但 <code>pytest</code> 说没有 torch</strong>：<code>python</code> 与 <code>pytest</code> 各自的 shebang 指向不同的解释器。<code>which python</code>、<code>head -1 $(which pytest)</code>、<code>python -c &quot;import sys; print(sys.executable)&quot;</code> 三者的路径不一致。</li>
+<li><strong>系统 Python 被 pip 污染</strong>：Ubuntu 22.04 起，<code>pip install</code> 到系统 Python 会报 <code>error: externally-managed-environment</code>（PEP 668）；绕过它（<code>--break-system-packages</code>）会把 apt 管理的包版本搞坏。</li>
+<li><strong>conda 环境里装 pip 包后 <code>conda list</code> 看不到</strong>：pip 与 conda 是两套数据库，conda 环境中用 pip 装的包 conda 不追踪，<code>conda env export</code> 会漏掉它。</li>
+<li><strong><code>import numpy</code> 拿到了 <code>/usr/lib/python3/dist-packages</code> 的老版本</strong>：虚拟环境里<strong>没有</strong> numpy，Python 的 <code>sys.path</code> 仍然包含用户 site-packages（<code>~/.local/lib/python3.x/site-packages</code>）——venv 默认不隔离用户 site，<code>--system-site-packages</code> 还会再叠一层。</li>
+<li><strong>CUDA 版本与 PyTorch 不匹配</strong>：conda 装的 <code>pytorch-cuda=12.1</code> 与 pip 装的 <code>torch+cu124</code> 同时存在，<code>torch.version.cuda</code> 是哪个取决于先 import 哪个。</li>
+</ol>
+<p>这些问题都归结为”<strong>谁在搜索路径的哪一层</strong>“。只要把 <code>sys.path</code> 的顺序、虚拟环境的激活机制和包管理器的数据库画出来，答案就是机械的。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-模块搜索：sys-path-是一个有序列表"><a href="#2-1-模块搜索：sys-path-是一个有序列表" class="headerlink" title="2.1 模块搜索：sys.path 是一个有序列表"></a>2.1 模块搜索：<code>sys.path</code> 是一个有序列表</h4><p>运行 <code>python script.py</code> 时，解释器按以下顺序组装模块搜索路径 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0822em;">P</span></span></span></span></span>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0822em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4263em;vertical-align:-1.5763em;"></span><span class="mord"><span class="delimsizing size1">[</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.75em;"><span style="top:-1.4237em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">脚本所在目录</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.75em;"><span class="svg-align" style="top:-2.102em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">dir</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">script</span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.898em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.5763em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6833em;"><span style="top:-1.6737em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">环境变量</span><span class="mord mtight">, </span><span class="mord cjk_fallback mtight">可多个</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6833em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">PYTHONPATH</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4624em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-1.627em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">标准库</span><span class="mord mtight"> zip/</span><span class="mord cjk_fallback mtight">目录</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">stdlib</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.548em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-1.4792em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">site </span><span class="mord cjk_fallback mtight">模块添加</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span class="svg-align" style="top:-2.1576em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">site-packages</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8424em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.5208em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">]</span></span></span></span></span></span></div>
+<p><code>import name</code> 时依次在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0822em;">P</span></span></span></span></span> 中找 <code>name.py</code>、<code>name/__init__.py</code>（或 <code>.pyd/.so</code> 扩展模块），<strong>第一个命中即用</strong>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">resolve</span></span><span class="mopen">(</span><span class="mord mathnormal">nam</span><span class="mord mathnormal">e</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.7304em;vertical-align:-0.8804em;"></span><span class="mop">ar<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mrel mtight">∈</span><span class="mord mathcal mtight" style="margin-right:0.0822em;">P</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">{</span></span><span class="mord text"><span class="mord">idx</span></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord text"><span class="mord">exists</span></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mord">/</span><span class="mord mathnormal">nam</span><span class="mord mathnormal">e</span><span class="mclose">)</span><span class="mord"><span class="delimsizing size1">}</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>几个推论：</p>
+<ul>
+<li>脚本目录排在最前，所以脚本旁边放一个 <code>torch.py</code> 会让 <code>import torch</code> 导入你自己的文件（经典恶名 <code>numpy.py</code>&#x2F;<code>random.py</code> 陷阱）。</li>
+<li><code>python -m pkg.mod</code> 把<strong>当前工作目录</strong>放在首位而不是脚本目录，行为与直接运行脚本不同。</li>
+<li><code>PYTHONPATH</code> 优先级高于 site-packages，所以在 IDE 或 conda 的 “activate 脚本” 里设 <code>PYTHONPATH</code> 会影响所有子进程；<code>pip install -e .</code>（editable）本质也是往 site-packages 放一个指向源码目录的 <code>.pth</code> 文件。</li>
+<li><code>sys.path</code> 是运行时列表，任何代码都可以 <code>sys.path.insert(0, ...)</code> 改变它——ROS 2 的 <code>setup.bash</code> 就通过 <code>PYTHONPATH</code> 把多个 <code>install/.../python3.x/site-packages</code> 前置进来。</li>
+</ul>
+<p>在虚拟环境中，<code>site-packages</code> 指向 <code>$VIRTUAL_ENV/lib/pythonX.Y/site-packages</code>；<strong>但用户目录的 user site（<code>~/.local/lib/.../site-packages</code>）仍会加入</strong>，除非 <code>python -s</code>、<code>PYTHONNOUSERSITE=1</code> 或在 <code>pyvenv.cfg</code> 里设 <code>include-system-site-packages = false</code>（venv 默认就是 false）。<code>--system-site-packages</code> 会把系统 site 加回，常用于复用系统的 CUDA 或大型科学库。</p>
+<h4 id="2-2-虚拟环境的工作机理"><a href="#2-2-虚拟环境的工作机理" class="headerlink" title="2.2 虚拟环境的工作机理"></a>2.2 虚拟环境的工作机理</h4><p><code>python -m venv .venv</code> 生成的最小集合：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bin/python</code>（symlink 到基础解释器）</td>
+<td>启动时读同目录的 <code>pyvenv.cfg</code></td>
+</tr>
+<tr>
+<td><code>pyvenv.cfg</code></td>
+<td><code>home = /usr/bin</code>、<code>include-system-site-packages = false</code>、<code>version = 3.12.x</code></td>
+</tr>
+<tr>
+<td><code>lib/python3.12/site-packages/</code></td>
+<td>本环境的第三方包</td>
+</tr>
+<tr>
+<td><code>bin/activate</code></td>
+<td>shell 脚本：<code>PATH</code> 前置 <code>bin</code>、设 <code>VIRTUAL_ENV</code>、改 <code>PS1</code></td>
+</tr>
+<tr>
+<td><code>bin/pip</code> 等</td>
+<td>带 shebang 的可执行脚本</td>
+</tr>
+</tbody></table>
+<p>启动判定：CPython 的 <code>Modules/getpath.py</code> 发现可执行文件旁有 <code>pyvenv.cfg</code> 就设 <code>sys.prefix = dirname(bin)</code>，于是 <code>site</code> 模块把 <code>sys.prefix/lib/pythonX.Y/site-packages</code> 加入 <code>sys.path</code>。<strong>激活（activate）只是改 shell 的 <code>PATH</code> 让人敲 <code>python</code> 时找到 env 里的那个，Python 本身不依赖 <code>VIRTUAL_ENV</code> 变量</strong>；直接 <code>./.venv/bin/python script.py</code> 不 activate 也完全一样。</p>
+<p>由此得出判据：判断”当前 shell 用的是哪个环境”不能看 <code>CONDA_DEFAULT_ENV</code> 或 <code>VIRTUAL_ENV</code> 的环境变量（IDE 终端、子进程、<code>sudo</code> 都可能没继承），要看</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">env</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">interp</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord text"><span class="mord texttt">sys.executable</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">sys.prefix</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">sys.path</span></span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mord">.</span></span></span></span></span></div>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>根因</th>
+<th>验证命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pip</code> 装到 A，<code>python</code> 是 B</td>
+<td>PATH 里 pip 与 python 来自不同前缀</td>
+<td><code>which -a python pip</code>、<code>pip --version</code>（显示其绑定解释器）</td>
+</tr>
+<tr>
+<td>激活后仍导入旧包</td>
+<td><code>.pth</code> 或 <code>PYTHONPATH</code> 把旧路径前置</td>
+<td><code>python -c &quot;import sys; print(*sys.path, sep=&#39;\n&#39;)&quot;</code></td>
+</tr>
+<tr>
+<td>控制台脚本报 <code>ModuleNotFoundError</code></td>
+<td>脚本 shebang 写死旧路径（移动&#x2F;重命名 venv 后）</td>
+<td><code>head -1 $(which pytest)</code></td>
+</tr>
+<tr>
+<td>不能移动 venv</td>
+<td>控制台脚本与 <code>.pth</code> 里的绝对路径</td>
+<td>重建而非移动</td>
+</tr>
+<tr>
+<td><code>sudo python</code> 找不到包</td>
+<td><code>sudo</code> 清环境、用系统 Python</td>
+<td>用 <code>sudo -E</code> 或不 sudo 装</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-依赖求解：约束满足问题"><a href="#2-3-依赖求解：约束满足问题" class="headerlink" title="2.3 依赖求解：约束满足问题"></a>2.3 依赖求解：约束满足问题</h4><p>安装请求是 (包, 版本约束) 集合 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span>。求解器要找一份赋值 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Pkg</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">Version</span></span></span></span></span></span>，满足：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∀</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∀</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">的依赖</span><span class="mord"> </span></span><span class="mord mathnormal">d</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">也要有</span><span class="mord"> </span></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">满足</span><span class="mord"> </span></span><span class="mord mathnormal">d</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">的约束</span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>并且不得出现同一包的两个不兼容版本。pip 从 20.3 起用的 backtracking resolver 与 <code>uv</code> 的 PubGrub 都是”冲突驱动”的：遇到无解时回溯并输出<strong>冲突原因链</strong>（”因为 foo 2.0 需要 bar&gt;&#x3D;3，而 baz 需要 bar&lt;3，所以无法同时满足”）。求解代价随约束数指数增长，但实践里靠”尽量取最新版 + 版本下界少”控制在毫秒到秒级。</p>
+<p>锁文件的意义：把求解结果<strong>固化</strong>为 <code>(name, version, hash)</code> 的完整表，使”同一份依赖图在任何机器上重建”。<code>pip freeze</code> 只能锁定已装包（<code>==</code> 形式），不含 hash、不含平台条件；<code>uv.lock</code> 记录解析后的全平台版本与 hash；<code>conda-lock</code> 同理。<strong>锁文件不是需求文件</strong>：<code>pyproject.toml</code> 写 range（<code>numpy&gt;=1.24</code>），lock 写精确版本，两者不可互相替代。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th><code>pip</code> + <code>venv</code></th>
+<th><code>uv</code></th>
+<th><code>conda</code> &#x2F; <code>micromamba</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>安装源</td>
+<td>PyPI</td>
+<td>PyPI（默认）&#x2F; 自定义 index</td>
+<td>conda-forge &#x2F; defaults + 可配 pip</td>
+</tr>
+<tr>
+<td>非 Python 依赖</td>
+<td>无</td>
+<td>无（只管 Python 包）</td>
+<td>有：CUDA、cuDNN、MKL、gcc、OpenGL</td>
+</tr>
+<tr>
+<td>解释器管理</td>
+<td>不自带</td>
+<td><code>uv python install 3.12</code></td>
+<td><code>conda create -p ... python=3.12</code></td>
+</tr>
+<tr>
+<td>速度（经验）</td>
+<td>1×</td>
+<td>10× 以上（并行下载 + 硬链接缓存）</td>
+<td>1×（micromamba 更快）</td>
+</tr>
+<tr>
+<td>锁文件</td>
+<td>需 <code>pip-tools</code></td>
+<td><code>uv.lock</code></td>
+<td><code>conda-lock</code>（第三方）</td>
+</tr>
+<tr>
+<td>全局 CLI</td>
+<td><code>pipx</code></td>
+<td><code>uv tool install</code></td>
+<td><code>conda install -n base</code></td>
+</tr>
+<tr>
+<td>环境位置</td>
+<td>项目 <code>.venv</code> 或任意</td>
+<td><code>.venv</code>（默认）</td>
+<td><code>~/.conda/envs/name</code>（命名环境）</td>
+</tr>
+</tbody></table>
+<h4 id="2-4-混合使用时的优先级"><a href="#2-4-混合使用时的优先级" class="headerlink" title="2.4 混合使用时的优先级"></a>2.4 混合使用时的优先级</h4><p>同一台机器上可以同时有 apt 的系统 Python、conda base、命名 conda 环境、项目 <code>.venv</code>、<code>pipx</code> 的 venv。<strong>规则是”先看 <code>sys.executable</code> 再谈别的”</strong>。一个常用的分层：</p>
+<ul>
+<li><strong>项目级</strong>：<code>uv venv</code> 放 <code>.venv</code>，<code>uv sync</code> 按 <code>uv.lock</code> 装；CI 与本地一致。</li>
+<li><strong>工具级</strong>：<code>uv tool install ruff</code> &#x2F; <code>pipx install ruff</code>，与项目隔离。</li>
+<li><strong>重型非 Python 栈</strong>（CUDA toolkit、旧版 MuJoCo、Isaac Gym）：conda&#x2F;micromamba 环境，因为需要 <code>cuda-toolkit</code> 或 <code>libgl</code> 这类系统库。</li>
+<li><strong>同一终端不要”既要 conda 又要 venv 又要 ROS”</strong>：三者都会改 <code>PATH</code> 与 <code>PYTHONPATH</code>，叠加后谁前置谁生效，难以推断。宁可每个终端只激活一个”基础环境”，需要跨环境时用 <code>conda run -n X python ...</code> 或绝对路径。</li>
+</ul>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-shadowing：同名包被多次安装"><a href="#3-1-shadowing：同名包被多次安装" class="headerlink" title="3.1 shadowing：同名包被多次安装"></a>3.1 shadowing：同名包被多次安装</h4><p>设包 <code>foo</code> 同时存在于 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 个搜索目录 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 中，且版本各不相同。则实际被导入的是<strong>第一个</strong>命中的:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">imported</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">foo</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.6304em;vertical-align:-0.8804em;"></span><span class="mord text"><span class="mord">version in </span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ar<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mrel mtight">∈</span><span class="mord mathcal mtight" style="margin-right:0.0822em;">P</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mopen">{</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord text"><span class="mord">foo exists</span></span><span class="mclose">}</span><span class="mord">.</span></span></span></span></span></div>
+<p>对”环境体检”而言，要输出的是这样的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span>-元组及其顺序。多数情况 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>；<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 时就是隐患。可以用 <code>importlib.metadata.distributions()</code> 遍历所有找到的 Distribution，按 <code>dist._path</code> 分组发现重复。</p>
+<h4 id="3-2-依赖漂移度量"><a href="#3-2-依赖漂移度量" class="headerlink" title="3.2 依赖漂移度量"></a>3.2 依赖漂移度量</h4><p>设 <code>pyproject.toml</code> 声明依赖集 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span>（name → 约束），当前环境实际安装了集合 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span></span>（name → version）。定义三类偏差：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">missing</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mord"><span class="mrel">∈</span></span><span class="mord katex-vbox"><span class="katex-thinbox"><span class="llap"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="katex-inner"><span class="mord"><span class="mord">/</span><span class="mspace" style="margin-right:0.0556em;"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mclose">}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">extra</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mord"><span class="mrel">∈</span></span><span class="mord katex-vbox"><span class="katex-thinbox"><span class="llap"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="katex-inner"><span class="mord"><span class="mord">/</span><span class="mspace" style="margin-right:0.0556em;"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mclose">}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">outdated</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">ver</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mord"><span class="mrel">∈</span></span><span class="mord katex-vbox"><span class="katex-thinbox"><span class="llap"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="katex-inner"><span class="mord"><span class="mord">/</span><span class="mspace" style="margin-right:0.0556em;"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">constraint</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)}</span><span class="mord">.</span></span></span></span></span></div>
+<p><code>pip check</code> 只查”已装包之间的依赖是否满足”（相当于检查 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span></span> 的内部一致性），不查”<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span></span> 与 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span> 的差”；<code>uv lock --check</code> 则检查 lock 是否与 <code>pyproject.toml</code> 同步。一个简单的手工对账脚本能算出 <code>missing/extra/outdated</code> 三个集合，在 CI 的 “环境漂移”检查里很有用。</p>
+<h4 id="3-3-示意图：一次-import-torch-的搜索顺序"><a href="#3-3-示意图：一次-import-torch-的搜索顺序" class="headerlink" title="3.3 示意图：一次 import torch 的搜索顺序"></a>3.3 示意图：一次 <code>import torch</code> 的搜索顺序</h4><svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="p1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <text x="20" y="20" font-size="13" fill="#101828" font-weight="600">sys.path 的顺序（越靠上越先被搜索）</text>
+  <rect x="20" y="32" width="380" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="32" y="53" font-size="12" fill="#991b1b">① 脚本所在目录（python script.py） / cwd（python -m）</text>
+  <rect x="20" y="72" width="380" height="34" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="32" y="93" font-size="12" fill="#92400e">② PYTHONPATH（ROS 2 setup.bash 往这里塞）</text>
+  <rect x="20" y="112" width="380" height="34" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="32" y="133" font-size="12" fill="#065f46">③ 标准库 /usr/lib/python3.12</text>
+  <rect x="20" y="152" width="380" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="32" y="173" font-size="12" fill="#1e3a8a">④ 当前环境 site-packages（.venv 或 conda env）</text>
+  <rect x="20" y="192" width="380" height="34" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="32" y="213" font-size="12" fill="#4c1d95">⑤ 用户 site ~/.local/lib/python3.12/site-packages</text>
+  <rect x="20" y="232" width="380" height="34" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="32" y="253" font-size="12" fill="#334155">⑥ 旧版本残留 /usr/lib/python3/dist-packages（apt）</text>
+
+  <rect x="430" y="32" width="236" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="442" y="52" font-size="12" fill="#0f172a">◀ 第 ① 层放个 torch.py</text>
+  <text x="442" y="70" font-size="11" fill="#475467">→ import torch 得到你的文件</text>
+  <text x="442" y="88" font-size="11" fill="#475467">→ 与 PYTHONPATH 里的路径</text>
+  <text x="442" y="106" font-size="11" fill="#475467">   谁先谁后取决于启动方式</text>
+  <rect x="430" y="140" width="236" height="78" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="442" y="160" font-size="12" fill="#065f46">与激活无关的判据</text>
+  <text x="442" y="178" font-size="11" fill="#475467" font-family="monospace">sys.executable</text>
+  <text x="442" y="194" font-size="11" fill="#475467" font-family="monospace">sys.prefix</text>
+  <text x="442" y="210" font-size="11" fill="#475467" font-family="monospace">sys.path</text>
+  <rect x="430" y="236" width="236" height="64" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="442" y="256" font-size="12" fill="#991b1b">④ 未装 torch 时</text>
+  <text x="442" y="274" font-size="11" fill="#991b1b">会继续落到 ⑤⑥ 的旧版本</text>
+  <text x="442" y="290" font-size="11" fill="#991b1b">（venv 不拦 user site）</text>
+  <line x1="400" y1="169" x2="430" y2="169" stroke="#2563eb" stroke-width="1.5" marker-end="url(#p1)"/>
+  <line x1="400" y1="230" x2="430" y2="256" stroke="#2563eb" stroke-width="1.2" marker-end="url(#p1)"/>
+  <text x="20" y="296" font-size="11" fill="#475467">结论：先打印 sys.path 再问"为什么导入的是这个版本"；别先看 CONDA_DEFAULT_ENV。</text>
+</svg>
+
+<h4 id="3-4-体检算法"><a href="#3-4-体检算法" class="headerlink" title="3.4 体检算法"></a>3.4 体检算法</h4><p>对当前解释器（或任意给定解释器）：</p>
+<ol>
+<li>读取 <code>sys.path</code> 与 <code>sys.executable</code>、<code>sys.prefix</code>；</li>
+<li>在每个目录下扫描带 <code>RECORD</code>&#x2F;<code>METADATA</code> 的 <code>.dist-info</code> 目录（或简化：扫描 <code>top_level.txt</code>&#x2F;目录名），得到 <code>name@dir</code> 列表；</li>
+<li>按目录出现顺序对所有 name 排序，若首条与全部存在差异（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>）就打印 shadowing 警告；</li>
+<li>对比”声明依赖 vs 已装”，计算 missing&#x2F;extra&#x2F;outdated。</li>
+</ol>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Audit sys.path shadowing and dependency drift with stdlib only.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> dataclasses <span class="keyword">import</span> dataclass</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="meta">@dataclass(<span class="params">frozen=<span class="literal">True</span></span>)</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Installed</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;One distribution found on one sys.path entry.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    name: <span class="built_in">str</span></span><br><span class="line">    version: <span class="built_in">str</span></span><br><span class="line">    where: <span class="built_in">str</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">shadowing_report</span>(<span class="params">paths: <span class="built_in">list</span>[<span class="built_in">str</span>],</span></span><br><span class="line"><span class="params">                     installed: <span class="built_in">list</span>[Installed]</span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">list</span>[Installed]]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return names that appear on more than one sys.path entry.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        paths: sys.path entries in search order (earliest wins).</span></span><br><span class="line"><span class="string">        installed: All distributions discovered, in any order.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Mapping name -&gt; candidates ordered by path priority.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    order = &#123;p: i <span class="keyword">for</span> i, p <span class="keyword">in</span> <span class="built_in">enumerate</span>(paths)&#125;</span><br><span class="line">    by_name: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">list</span>[Installed]] = &#123;&#125;</span><br><span class="line">    <span class="keyword">for</span> dist <span class="keyword">in</span> installed:</span><br><span class="line">        by_name.setdefault(dist.name, []).append(dist)</span><br><span class="line">    out = &#123;&#125;</span><br><span class="line">    <span class="keyword">for</span> name, cands <span class="keyword">in</span> by_name.items():</span><br><span class="line">        cands.sort(key=<span class="keyword">lambda</span> d: order.get(d.where, <span class="number">10</span> ** <span class="number">6</span>))</span><br><span class="line">        <span class="keyword">if</span> <span class="built_in">len</span>(cands) &gt; <span class="number">1</span>:</span><br><span class="line">            out[name] = cands</span><br><span class="line">    <span class="keyword">return</span> out</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">parse_spec</span>(<span class="params">spec: <span class="built_in">str</span></span>) -&gt; <span class="built_in">tuple</span>[<span class="built_in">str</span>, <span class="built_in">str</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Split &#x27;numpy&gt;=1.24&#x27; into (&#x27;numpy&#x27;, &#x27;&gt;=1.24&#x27;); &#x27;&#x27; op means any.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">for</span> i, ch <span class="keyword">in</span> <span class="built_in">enumerate</span>(spec):</span><br><span class="line">        <span class="keyword">if</span> ch <span class="keyword">in</span> <span class="string">&quot;&lt;&gt;=!~&quot;</span>:</span><br><span class="line">            <span class="keyword">return</span> spec[:i].strip(), spec[i:].strip()</span><br><span class="line">        <span class="keyword">if</span> ch == <span class="string">&quot;[&quot;</span>:</span><br><span class="line">            <span class="keyword">return</span> spec[:i].strip(), <span class="string">&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> spec.strip(), <span class="string">&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">ver_key</span>(<span class="params">version: <span class="built_in">str</span></span>) -&gt; <span class="built_in">tuple</span>[<span class="built_in">int</span>, ...]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Tiny numeric version key: &#x27;1.24.1&#x27; -&gt; (1, 24, 1).&quot;&quot;&quot;</span></span><br><span class="line">    parts = version.split(<span class="string">&quot;+&quot;</span>)[<span class="number">0</span>].split(<span class="string">&quot;.&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">tuple</span>(<span class="built_in">int</span>(<span class="string">&quot;&quot;</span>.join(c <span class="keyword">for</span> c <span class="keyword">in</span> p <span class="keyword">if</span> c.isdigit()) <span class="keyword">or</span> <span class="number">0</span>)</span><br><span class="line">                 <span class="keyword">for</span> p <span class="keyword">in</span> parts)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">satisfies</span>(<span class="params">version: <span class="built_in">str</span>, constraint: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Check &#x27;&gt;=&#x27; &#x27;&lt;= &#x27; &#x27;==&#x27; &#x27;!=&#x27; &#x27;&lt;&#x27; &#x27;&gt;&#x27; constraints, comma-joined.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">for</span> part <span class="keyword">in</span> constraint.split(<span class="string">&quot;,&quot;</span>):</span><br><span class="line">        part = part.strip()</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> part:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        op = part[:<span class="number">2</span>] <span class="keyword">if</span> part[:<span class="number">2</span>] <span class="keyword">in</span> (<span class="string">&quot;&gt;=&quot;</span>, <span class="string">&quot;&lt;=&quot;</span>, <span class="string">&quot;==&quot;</span>, <span class="string">&quot;!=&quot;</span>) <span class="keyword">else</span> part[:<span class="number">1</span>]</span><br><span class="line">        v, w = ver_key(version), ver_key(part[<span class="built_in">len</span>(op):].strip())</span><br><span class="line">        ok = &#123;<span class="string">&quot;&gt;=&quot;</span>: v &gt;= w, <span class="string">&quot;&lt;=&quot;</span>: v &lt;= w, <span class="string">&quot;==&quot;</span>: v == w, <span class="string">&quot;&lt;&quot;</span>: v &lt; w,</span><br><span class="line">              <span class="string">&quot;&gt;&quot;</span>: v &gt; w, <span class="string">&quot;!=&quot;</span>: v != w&#125;[op]</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> ok:</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line">    <span class="keyword">return</span> <span class="literal">True</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">drift</span>(<span class="params">declared: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">str</span>],</span></span><br><span class="line"><span class="params">          installed: <span class="built_in">list</span>[Installed]</span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">list</span>[<span class="built_in">str</span>]]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Compare declared requirements against the installed set.&quot;&quot;&quot;</span></span><br><span class="line">    have = &#123;d.name: d.version <span class="keyword">for</span> d <span class="keyword">in</span> installed&#125;</span><br><span class="line">    out = <span class="built_in">sorted</span>(<span class="string">f&quot;<span class="subst">&#123;k&#125;</span>==<span class="subst">&#123;have[k]&#125;</span> (want <span class="subst">&#123;c&#125;</span>)&quot;</span> <span class="keyword">for</span> k, c <span class="keyword">in</span> declared.items()</span><br><span class="line">                 <span class="keyword">if</span> k <span class="keyword">in</span> have <span class="keyword">and</span> c <span class="keyword">and</span> <span class="keyword">not</span> satisfies(have[k], c))</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;missing&quot;</span>: <span class="built_in">sorted</span>(k <span class="keyword">for</span> k <span class="keyword">in</span> declared <span class="keyword">if</span> k <span class="keyword">not</span> <span class="keyword">in</span> have),</span><br><span class="line">            <span class="string">&quot;extra&quot;</span>: <span class="built_in">sorted</span>(k <span class="keyword">for</span> k <span class="keyword">in</span> have <span class="keyword">if</span> k <span class="keyword">not</span> <span class="keyword">in</span> declared),</span><br><span class="line">            <span class="string">&quot;outdated&quot;</span>: out&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">PATHS = [<span class="string">&quot;/ws/proj&quot;</span>, <span class="string">&quot;/opt/venv/lib/python3.12/site-packages&quot;</span>,</span><br><span class="line">         <span class="string">&quot;/home/u/.local/lib/python3.12/site-packages&quot;</span>,</span><br><span class="line">         <span class="string">&quot;/usr/lib/python3/dist-packages&quot;</span>]</span><br><span class="line">OPT = <span class="string">&quot;/opt/venv/lib/python3.12/site-packages&quot;</span></span><br><span class="line">HOME = <span class="string">&quot;/home/u/.local/lib/python3.12/site-packages&quot;</span></span><br><span class="line">USR = <span class="string">&quot;/usr/lib/python3/dist-packages&quot;</span></span><br><span class="line">INSTALLED = [</span><br><span class="line">    Installed(<span class="string">&quot;numpy&quot;</span>, <span class="string">&quot;1.26.4&quot;</span>, OPT), Installed(<span class="string">&quot;numpy&quot;</span>, <span class="string">&quot;1.21.5&quot;</span>, USR),</span><br><span class="line">    Installed(<span class="string">&quot;torch&quot;</span>, <span class="string">&quot;2.6.0&quot;</span>, OPT), Installed(<span class="string">&quot;torch&quot;</span>, <span class="string">&quot;2.1.0&quot;</span>, HOME),</span><br><span class="line">    Installed(<span class="string">&quot;pytest&quot;</span>, <span class="string">&quot;8.3.4&quot;</span>, OPT), Installed(<span class="string">&quot;rich&quot;</span>, <span class="string">&quot;13.9.4&quot;</span>, HOME),</span><br><span class="line">]</span><br><span class="line">DECLARED = &#123;<span class="string">&quot;numpy&quot;</span>: <span class="string">&quot;&gt;=1.24,&lt;2&quot;</span>, <span class="string">&quot;torch&quot;</span>: <span class="string">&quot;&gt;=2.4&quot;</span>, <span class="string">&quot;pytest&quot;</span>: <span class="string">&quot;&gt;=8.0&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;-- shadowing --&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> name, cands <span class="keyword">in</span> shadowing_report(PATHS, INSTALLED).items():</span><br><span class="line">        <span class="built_in">print</span>(name + <span class="string">&quot;: &quot;</span> + <span class="string">&quot;  &gt;  &quot;</span>.join(</span><br><span class="line">            <span class="string">f&quot;<span class="subst">&#123;c.version&#125;</span>@<span class="subst">&#123;c.where.split(<span class="string">&#x27;/&#x27;</span>)[<span class="number">1</span>]&#125;</span>&quot;</span> <span class="keyword">for</span> c <span class="keyword">in</span> cands))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;-- drift --&quot;</span>)</span><br><span class="line">    active = [INSTALLED[<span class="number">0</span>], INSTALLED[<span class="number">2</span>], INSTALLED[<span class="number">4</span>], INSTALLED[<span class="number">5</span>]]</span><br><span class="line">    <span class="keyword">for</span> k, v <span class="keyword">in</span> drift(DECLARED, active).items():</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;k&#125;</span>: <span class="subst">&#123;v&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> ver, con <span class="keyword">in</span> [(<span class="string">&quot;1.26.4&quot;</span>, <span class="string">&quot;&gt;=1.24,&lt;2&quot;</span>), (<span class="string">&quot;2.0.0&quot;</span>, <span class="string">&quot;&gt;=1.24,&lt;2&quot;</span>),</span><br><span class="line">                     (<span class="string">&quot;2.6.0&quot;</span>, <span class="string">&quot;&gt;=2.4&quot;</span>), (<span class="string">&quot;1.9&quot;</span>, <span class="string">&quot;==1.8&quot;</span>)]:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;ver:7s&#125;</span> <span class="subst">&#123;con:10s&#125;</span> -&gt; <span class="subst">&#123;satisfies(ver, con)&#125;</span>&quot;</span>)</span><br><span class="line">    rep = drift(DECLARED, active)</span><br><span class="line">    <span class="keyword">assert</span> shadowing_report(PATHS, INSTALLED)[<span class="string">&quot;torch&quot;</span>][<span class="number">0</span>].version == <span class="string">&quot;2.6.0&quot;</span></span><br><span class="line">    <span class="keyword">assert</span> parse_spec(<span class="string">&quot;numpy&gt;=1.24,&lt;2&quot;</span>) == (<span class="string">&quot;numpy&quot;</span>, <span class="string">&quot;&gt;=1.24,&lt;2&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> <span class="keyword">not</span> satisfies(<span class="string">&quot;2.0.0&quot;</span>, <span class="string">&quot;&gt;=1.24,&lt;2&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> rep[<span class="string">&quot;missing&quot;</span>] == [] <span class="keyword">and</span> rep[<span class="string">&quot;extra&quot;</span>] == [<span class="string">&quot;rich&quot;</span>]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">-- shadowing --</span><br><span class="line">numpy: 1.26.4@opt  &gt;  1.21.5@usr</span><br><span class="line">torch: 2.6.0@opt  &gt;  2.1.0@home</span><br><span class="line">-- drift --</span><br><span class="line">missing: []</span><br><span class="line">extra: [&#x27;rich&#x27;]</span><br><span class="line">outdated: []</span><br><span class="line">1.26.4  &gt;=1.24,&lt;2  -&gt; True</span><br><span class="line">2.0.0   &gt;=1.24,&lt;2  -&gt; False</span><br><span class="line">2.6.0   &gt;=2.4      -&gt; True</span><br><span class="line">1.9     ==1.8      -&gt; False</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>shadowing 报告列出 <code>numpy</code> 与 <code>torch</code> 都有两份：<code>opt</code> 的路径在 <code>PATHS</code> 里排第 2，比 <code>home</code>（第 3）与 <code>usr</code>（第 4）早，所以最终导入的是 <code>numpy 1.26.4</code> 与 <code>torch 2.6.0</code>。若你的 venv 里<strong>没有</strong>装 numpy，<code>numpy</code> 就会从 <code>/usr/lib/python3/dist-packages</code> 的 1.21.5 被导入——这就是”venv 不拦 user site 与 apt 包”的机制，也是环境体检要打印这份排序的原因。</li>
+<li><code>drift</code> 比较的是”声明”与”实际”两个集合：<code>missing: []</code> 说明声明的三个包都装了；<code>extra: [&#39;rich&#39;]</code> 是被传递依赖或手工装进来但没声明的包；<code>outdated</code> 检查已装版本是否满足声明的范围（此处都满足）。如果 <code>torch</code> 装的是 2.1.0，<code>outdated</code> 会给出 <code>torch==2.1.0 (want &gt;=2.4)</code>。</li>
+<li><code>satisfies</code> 的四行验证了多约束解析：<code>&gt;=1.24,&lt;2</code> 接受 <code>1.26.4</code> 但拒绝 <code>2.0.0</code>，<code>==1.8</code> 拒绝 <code>1.9</code>（按版本段比较而不是字符串比较——<code>&quot;1.9&quot; &gt; &quot;1.8&quot;</code> 字符串比较可能给错答案）。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>直接看 <code>sys.executable</code></strong>：<code>python -c &quot;import sys; print(sys.executable)&quot;</code> 比 <code>which python</code> 更准（alias、shell function、<code>uv run</code> 都可能绕过 PATH）；<code>pip --version</code> 的输出第一行也写着它绑定的 python 路径。</li>
+<li><strong>不要 <code>sudo pip install</code></strong>：装到 <code>/usr/local</code> 的包会与 apt 冲突，且 <code>sudo</code> 下的 <code>PATH</code> 可能没有你的 venv。系统级工具用 apt 或 <code>pipx</code>；项目依赖一律在 venv 内。</li>
+<li><strong>PEP 668（externally-managed-environment）不是要你 <code>--break-system-packages</code></strong>：它是在提醒你创建 venv。Debian&#x2F;Ubuntu 的系统 Python 被标记为”由 apt 管理”，pip 拒绝写入；<code>python3 -m venv .venv</code> 或 <code>uv venv</code> 即可绕过。</li>
+<li><strong>锁文件与需求文件分开</strong>：<code>pyproject.toml</code> 的 <code>dependencies</code> 写范围，<code>uv.lock</code>&#x2F;<code>requirements.lock</code> 写精确版本+hash；<code>pip install -r requirements.lock</code> 在 CI 里得到可复现环境，<code>pip install -e .</code> 用于开发。不要手改 lock。</li>
+<li><strong>ved 环境不可移动、不可跨路径复制</strong>：<code>bin/</code> 里的控制台脚本 shebang 是绝对路径，<code>.pth</code> 也是绝对路径。要”拷到别的机器”就 <code>pip freeze</code> 出来重建，或 <code>uv sync</code> 从 lock 重建。</li>
+<li><strong>conda 环境中的 pip 要声明</strong>：<code>conda env export --from-history</code> 只导出 conda 装的包；在 <code>environment.yml</code> 里显式列出 <code>pip:</code> 小节与 <code>-r requirements.txt</code>，否则复现时 pip 包丢失。优先用 <code>conda-forge</code> 渠道并统一 <code>channel_priority=strict</code>。</li>
+<li><strong><code>PYTHONPATH</code> 是核武器</strong>：它影响所有子进程并<strong>前置</strong>于 site-packages，覆盖一切；把 <code>PYTHONPATH</code> 设在 <code>~/.bashrc</code> 里是”为什么在我机器上能跑”的头号来源。需要把源码目录加入导入时，用 <code>pip install -e .</code>（可审计的 <code>.pth</code>）而不是 <code>export PYTHONPATH=~/ws/src</code>。</li>
+<li><strong>ROS 2 与 Python 的协作要隔离</strong>：ROS 2 的 <code>setup.bash</code> 会往 <code>PYTHONPATH</code> 加 <code>install/.../site-packages</code>；如果同时 <code>conda activate</code>，conda 的 Python 可能缺 <code>rclpy</code> 的编译扩展（ABI 不同），或反之用系统 Python 装不了 torch。经验做法是用系统 Python + <code>colcon</code> 构建，另开终端用 conda 训练；需要同进程则用 <code>ros2_venv</code> 或确认 Python 小版本与 ABI 完全一致。</li>
+<li><strong>用 <code>uv</code> 时的习惯差异</strong>：<code>uv pip install</code> 行为类似 pip 但更快；<code>uv add</code> 会同时改 <code>pyproject.toml</code> 与 <code>uv.lock</code>；<code>uv run python x.py</code> 自动同步环境。<code>uv</code> 默认不把 <code>.venv</code> 放进 <code>PATH</code>，在脚本里请写 <code>uv run</code> 或 <code>.venv/bin/python</code>。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>Python 的”环境问题”可还原为三个排序：模块搜索顺序（<code>sys.path</code>，脚本目录与 <code>PYTHONPATH</code> 前置、site-packages 在后）、进程的 <code>PATH</code> 顺序（决定 <code>python</code>&#x2F;<code>pip</code>&#x2F;<code>pytest</code> 指向哪个解释器）、以及依赖求解时的版本约束优先级。虚拟环境并不是”隔离一切”的沙盒——它只是换了一个 <code>sys.prefix</code>，用户 site 与系统 dist-packages 仍可能被搜到；判断当前环境必须看 <code>sys.executable</code>&#x2F;<code>sys.prefix</code>&#x2F;<code>sys.path</code>。工具选择上，<code>uv</code> 适合纯 Python 项目与 CI 速度、<code>conda</code>&#x2F;<code>micromamba</code> 适合需要 CUDA 等非 Python 依赖的机器人栈、<code>pip+venv</code> 是零额外依赖的底线。下一篇把”运行时正确”进一步变成”编译期可证”：类型注解与 mypy。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-03-01-专属"><a href="#01-03-01-专属" class="headerlink" title="01.03.01 专属"></a>01.03.01 专属</h3><p><strong>官方文档</strong></p>
+<ul>
+<li>Python Documentation, <em>The <code>venv</code> module</em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/venv.html">https://docs.python.org/3/library/venv.html</a></li>
+<li>Python Documentation, <em><code>site</code> — Site-specific configuration hook</em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/site.html">https://docs.python.org/3/library/site.html</a></li>
+<li>Python Documentation, <em>The initialization of the <code>sys.path</code> module search path</em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/sys_path_init.html">https://docs.python.org/3/library/sys_path_init.html</a></li>
+<li>Python Packaging User Guide, <em>Virtual Environments and Packages</em> — <a target="_blank" rel="noopener" href="https://packaging.python.org/en/latest/tutorials/installing-packages/">https://packaging.python.org/en/latest/tutorials/installing-packages/</a></li>
+<li>Python Packaging User Guide, <em>Installing packages in the presence of other software</em>（PEP 668 背景）— <a target="_blank" rel="noopener" href="https://packaging.python.org/en/latest/specifications/externally-managed-environments/">https://packaging.python.org/en/latest/specifications/externally-managed-environments/</a></li>
+<li>PEP 668 — <em>Marking Python base environments as “externally managed”</em> — <a target="_blank" rel="noopener" href="https://peps.python.org/pep-0668/">https://peps.python.org/pep-0668/</a></li>
+<li>PEP 405 — <em>Python Virtual Environments</em> — <a target="_blank" rel="noopener" href="https://peps.python.org/pep-0405/">https://peps.python.org/pep-0405/</a></li>
+<li>uv, <em>Documentation</em> — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a> （「Python versions」「Projects」「Locking」）。</li>
+<li>conda, <em>Conda documentation</em> — <a target="_blank" rel="noopener" href="https://docs.conda.io/projects/conda/en/latest/">https://docs.conda.io/projects/conda/en/latest/</a></li>
+<li>pip, <em>Dependency resolution</em> — <a target="_blank" rel="noopener" href="https://pip.pypa.io/en/stable/topics/dependency-resolution/">https://pip.pypa.io/en/stable/topics/dependency-resolution/</a></li>
+</ul>
+<p><strong>工具</strong></p>
+<ul>
+<li>pipx — <a target="_blank" rel="noopener" href="https://pipx.pypa.io/">https://pipx.pypa.io</a></li>
+<li>micromamba — <a target="_blank" rel="noopener" href="https://micro.mamba.pm/">https://micro.mamba.pm</a></li>
+<li>pip-tools — <a target="_blank" rel="noopener" href="https://github.com/jazzband/pip-tools">https://github.com/jazzband/pip-tools</a></li>
+<li>conda-lock — <a target="_blank" rel="noopener" href="https://github.com/conda/conda-lock">https://github.com/conda/conda-lock</a></li>
+<li><code>importlib.metadata</code> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/importlib.metadata.html">https://docs.python.org/3/library/importlib.metadata.html</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.05-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83%E4%B8%8E-pyproject.toml/" title="01.03.05 打包发布与 pyproject.toml">打包发布与 pyproject.toml</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.02-%E7%B1%BB%E5%9E%8B%E6%B3%A8%E8%A7%A3%E4%B8%8E-mypy-%E9%9D%99%E6%80%81%E6%A3%80%E6%9F%A5/" title="01.03.02 类型注解与 mypy 静态检查">类型注解与 mypy 静态检查</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.03-Shell-%E8%84%9A%E6%9C%AC%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E-dotfiles-%E7%AE%A1%E7%90%86/" title="01.01.03 Shell 脚本、环境变量与 dotfiles 管理">Shell 脚本、环境变量与 dotfiles 管理</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.08-%E5%AE%9E%E9%AA%8C%E7%AE%A1%E7%90%86%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0/01.08.03-Docker-%E4%B8%8E-devcontainer-%E5%9B%BA%E5%8C%96%E7%8E%AF%E5%A2%83/" title="01.08.03 Docker 与 devcontainer 固化环境">Docker 与 devcontainer 固化环境</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.01-%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E4%B8%8E-uv-conda-pip-%E5%8F%96%E8%88%8D/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.01-%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E4%B8%8E-uv-conda-pip-%E5%8F%96%E8%88%8D/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                    <span class="chip bg-color">Python 工程化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.02-%E7%B1%BB%E5%9E%8B%E6%B3%A8%E8%A7%A3%E4%B8%8E-mypy-%E9%9D%99%E6%80%81%E6%A3%80%E6%9F%A5/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/3.jpg" class="responsive-img" alt="01.03.02 类型注解与 mypy 静态检查">
+                        
+                        <span class="card-title">01.03.02 类型注解与 mypy 静态检查</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.05-GitHub-Actions-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E6%B0%B4%E7%BA%BF/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/16.jpg" class="responsive-img" alt="01.02.05 GitHub Actions 自动化流水线">
+                        
+                        <span class="card-title">01.02.05 GitHub Actions 自动化流水线</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/" class="post-category">
+                                    01.02 版本控制与协作
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/">
+                        <span class="chip bg-color">版本控制与协作</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>
