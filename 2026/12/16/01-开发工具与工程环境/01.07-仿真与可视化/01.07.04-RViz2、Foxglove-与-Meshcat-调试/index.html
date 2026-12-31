@@ -1,0 +1,1315 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.07.04 RViz2、Foxglove 与 Meshcat 调试, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.07.04 RViz2、Foxglove 与 Meshcat 调试 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.07.04 RViz2、Foxglove 与 Meshcat 调试</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/">01.07 仿真与可视化</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/">
+                                <span class="chip bg-color">仿真与可视化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/" class="post-category">
+                                01.07 仿真与可视化
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.07 仿真与可视化</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>机器人调试离不开可视化：看 TF 树对不对、看规划路径有没有穿墙、看点云和模型是否对齐、看控制指令是否生效。ROS 2 生态里有三类主流工具：<strong>RViz2</strong>（ROS 原生，插件多、3D 交互强、只在 ROS 2 计算图内）、<strong>Foxglove Studio</strong>（跨平台 Web&#x2F;桌面，支持 MCAP&#x2F;rosbag 回放、多布局、可远程连接）、<strong>Meshcat</strong>（Web 端轻量 3D，Python 一行 <code>set_object</code>，适合从脚本&#x2F;Notebook 里快速画几何体与轨迹）。</p>
+<p>本文的核心结论：</p>
+<ol>
+<li><strong>按场景选</strong>：ROS 2 实时调试与交互（点选、发布目标位姿）用 RViz2；离线回放、多传感器同步、团队共享布局用 Foxglove；算法原型（运动学&#x2F;轨迹&#x2F;点云）用 Meshcat 或 Open3D&#x2F;Rerun。</li>
+<li><strong>可视化本身就是一条数据流</strong>：点云 10 万点 @10 Hz 是 16 MB&#x2F;s，1280×720 RGB @15 Hz 是 41.5 MB&#x2F;s——超过 20 MB&#x2F;s 的预算就要抽稀（decimation）或降频，否则可视化节点会反过来拖慢控制。</li>
+<li><strong>“看不到东西”先查三处</strong>：<code>Fixed Frame</code> 是否在 TF 树里、消息的 <code>frame_id</code> 是否存在、QoS 是否匹配（01.06.01）。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>平台</th>
+<th>输入</th>
+<th>强项</th>
+<th>弱项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RViz2</td>
+<td>Linux（ROS 2）</td>
+<td>ROS 2 话题、TF</td>
+<td>交互工具、插件、与 MoveIt&#x2F;Nav2 集成</td>
+<td>仅 ROS 2、远程需 X 转发&#x2F;VNC</td>
+</tr>
+<tr>
+<td>Foxglove Studio</td>
+<td>Web &#x2F; 桌面</td>
+<td>ROS 2、MCAP、rosbag2</td>
+<td>多面板布局、时间轴、远程、团队共享</td>
+<td>3D 交互工具较少、部分插件闭源</td>
+</tr>
+<tr>
+<td>Meshcat</td>
+<td>浏览器（WebGL）</td>
+<td>Python&#x2F;Julia 调用</td>
+<td>零安装、脚本内嵌、Jupyter 友好</td>
+<td>无 ROS 集成、无 TF 树</td>
+</tr>
+<tr>
+<td>Rerun</td>
+<td>桌面&#x2F;Web</td>
+<td>多语言 SDK、ROS 2 桥</td>
+<td>时间轴 + 空间视图同屏</td>
+<td>生态较新（见 01.07.05）</td>
+</tr>
+<tr>
+<td>Open3D</td>
+<td>桌面（Python）</td>
+<td>numpy 点云&#x2F;网格</td>
+<td>点云算法 + 可视化一体</td>
+<td>无 ROS 集成（见 01.07.06）</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>一个典型的排障场景：机械臂末端”看起来”在杯子旁边，但抓取总是偏 3 cm。可能的原因有：URDF 的 <code>&lt;origin&gt;</code> 写错（01.06.04）、TF 发布顺序或时间戳错、相机外参标定错、可视化工具的 <code>Fixed Frame</code> 设错。<strong>如果可视化工具本身显示的就是错的，排障方向会被带偏。</strong></p>
+<p>三类工具各有各的”坑”：</p>
+<ul>
+<li><strong>RViz2</strong>：<code>Fixed Frame</code> 默认 <code>map</code>，但你的机器人只在 <code>base_link</code> 下有 TF 时，整个模型会显示为”消失”；<code>RobotModel</code> 插件要订阅 <code>/robot_description</code>（<code>transient_local</code> QoS，晚启动的 RViz2 拿不到时需重发）。</li>
+<li><strong>Foxglove</strong>：Web 版连接 ROS 2 需要 <code>foxglove_bridge</code>（WebSocket），连接 rosbag2 需要 MCAP 格式或通过 <code>ros2 bag play</code>；时间轴上的”跳转”在 ROS 2 实时流里不可用（只能对离线数据用）。</li>
+<li><strong>Meshcat</strong>：没有 TF 概念，所有物体都在世界系；画轨迹要自己把各 link 的位姿算好再 <code>set_object</code>，适合验证运动学公式而不是验证 ROS 2 系统。</li>
+</ul>
+<p>所以”选哪个工具”取决于你要回答的问题：是”ROS 2 系统里数据对不对”（RViz2&#x2F;Foxglove），还是”我的算法算出来的几何对不对”（Meshcat&#x2F;Open3D&#x2F;Rerun）。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-可视化的坐标链"><a href="#2-1-可视化的坐标链" class="headerlink" title="2.1 可视化的坐标链"></a>2.1 可视化的坐标链</h4><p>任何 3D 可视化工具都做同一件事：把消息里的几何体从它的 <code>frame_id</code> 变换到显示坐标系（Fixed Frame &#x2F; World）：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">view</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">view</span></span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">local</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">view</span></span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 由 TF 树查询得到。<strong>如果查询失败</strong>（frame 不存在、时间戳超出缓存、TF 未发布），几何体不显示或显示在原点——这是”看不到”的第一大原因。RViz2 的 <code>TF</code> 插件会画坐标轴并显示警告；Foxglove 的 3D 面板在 <code>Frame</code> 下拉里列出所有已知 frame。</p>
+<h4 id="2-2-消息带宽"><a href="#2-2-消息带宽" class="headerlink" title="2.2 消息带宽"></a>2.2 消息带宽</h4><p>一个话题的可视化带宽为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">[</span><span class="mord text"><span class="mord">bytes/s</span></span><span class="mclose">]</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span> 是频率，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 是单条消息大小。常见消息：</p>
+<table>
+<thead>
+<tr>
+<th>消息</th>
+<th>典型大小</th>
+<th>频率</th>
+<th>带宽</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PointCloud2</code>（10 万点，4 字段 float32）</td>
+<td>1.6 MB</td>
+<td>10 Hz</td>
+<td>16.0 MB&#x2F;s</td>
+</tr>
+<tr>
+<td><code>PointCloud2</code>（2 万点）</td>
+<td>0.32 MB</td>
+<td>10 Hz</td>
+<td>3.2 MB&#x2F;s</td>
+</tr>
+<tr>
+<td><code>Image</code>（1280×720 RGB）</td>
+<td>2.76 MB</td>
+<td>15 Hz</td>
+<td>41.5 MB&#x2F;s</td>
+</tr>
+<tr>
+<td><code>MarkerArray</code>（1000 个立方体）</td>
+<td>0.12 MB</td>
+<td>20 Hz</td>
+<td>2.4 MB&#x2F;s</td>
+</tr>
+<tr>
+<td><code>Path</code>（1000 个位姿）</td>
+<td>56 KB</td>
+<td>5 Hz</td>
+<td>0.28 MB&#x2F;s</td>
+</tr>
+</tbody></table>
+<p><strong>抽稀（decimation）</strong>：若预算为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">budget</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>，抽稀因子</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4221em;vertical-align:-0.9721em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌈</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">budget</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌉</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>即每 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 个点保留 1 个。<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span> 点 @10 Hz 是 320 MB&#x2F;s，20 MB&#x2F;s 预算下需抽稀 16 倍（保留 12.5 万点）。</p>
+<h4 id="2-3-渲染负载"><a href="#2-3-渲染负载" class="headerlink" title="2.3 渲染负载"></a>2.3 渲染负载</h4><p>对网格模型，渲染器每秒处理的三角形数为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tri</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.1304em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是 link <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></span> 的三角形数，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是其位姿更新频率。12 个 link、每个 5 万三角形、TF 50 Hz 就是 3000 万三角形&#x2F;秒——对集成显卡是明显负担。<strong>视觉网格用 5 万面，碰撞网格用几百面</strong>（01.06.04），可视化时关掉不需要的插件（如 <code>PointCloud2</code> 的 “Decay Time” 会累积历史点）。</p>
+<h4 id="2-4-Foxglove-的布局与数据源"><a href="#2-4-Foxglove-的布局与数据源" class="headerlink" title="2.4 Foxglove 的布局与数据源"></a>2.4 Foxglove 的布局与数据源</h4><p>Foxglove 的核心抽象是 <strong>layout</strong>（面板布局，可保存为 JSON 分享）与 <strong>data source</strong>（实时连接 <code>foxglove_bridge</code> 的 WebSocket、离线 MCAP、或 rosbag2 的 SQLite3）。它支持：</p>
+<ul>
+<li><strong>时间轴</strong>：离线数据可拖动、可逐帧；实时流只能跟随。</li>
+<li><strong>多面板</strong>：3D、Raw Messages、Plot、Image、Log、Table 等。</li>
+<li><strong>变换</strong>：3D 面板可指定 <code>Frame</code>，查询 TF 或使用消息自带位姿。</li>
+</ul>
+<p>与 RViz2 相比，Foxglove 的优势是”离线 + 多传感器 + 远程”，劣势是没有 RViz2 的交互工具（<code>2D Goal Pose</code>、<code>Interact</code>、<code>Publish Point</code>）与 MoveIt&#x2F;Nav2 的专用插件。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-TF-查询失败的三类原因"><a href="#3-1-TF-查询失败的三类原因" class="headerlink" title="3.1 TF 查询失败的三类原因"></a>3.1 TF 查询失败的三类原因</h4><p>RViz2&#x2F;Foxglove 显示一个物体需要 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">view</span></span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span>。查询失败的判据：</p>
+<ol>
+<li><strong>frame 不存在</strong>：消息的 <code>header.frame_id</code> 不在 TF 树的任何节点上。查 <code>ros2 run tf2_tools view_frames</code>。</li>
+<li><strong>时间戳越界</strong>：查询时刻早于 TF 缓存最早时刻或晚于最新时刻 + 容忍量。RViz2 用 <code>tf2</code> 的 <code>lookupTransform(..., time)</code>，默认容忍 0.1 s；回放时若 <code>use_sim_time</code> 不一致就会越界。</li>
+<li><strong>链路断裂</strong>：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">view</span></span><span class="mpunct mtight">,</span><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 需要从 <code>Fixed Frame</code> 到 <code>frame</code> 的完整路径，树上缺一环（例如 <code>map→odom</code> 未由 AMCL 发布）就查不到。</li>
+</ol>
+<p><strong>三类故障的排查入口</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>故障现象</th>
+<th>最常见原因</th>
+<th>检查命令 &#x2F; 动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>机器人模型不显示</td>
+<td><code>Fixed Frame</code> 不在 TF 树 &#x2F; <code>/robot_description</code> QoS 不匹配</td>
+<td><code>view_frames</code>；<code>ros2 topic info /robot_description --verbose</code></td>
+</tr>
+<tr>
+<td>点云显示在原点</td>
+<td>消息 <code>frame_id</code> 不存在（如 <code>camera_optical_frame</code> 未发布）</td>
+<td><code>ros2 run tf2_ros tf2_echo camera_link camera_optical_frame</code></td>
+</tr>
+<tr>
+<td>模型位置飘</td>
+<td>TF 时间戳与 <code>use_sim_time</code> 不一致，或外参错</td>
+<td><code>ros2 topic delay /tf</code>；回放加 <code>--clock</code></td>
+</tr>
+<tr>
+<td>界面卡顿</td>
+<td>点云 Decay Time 累积、网格面数过高、带宽超限</td>
+<td>关 Decay Time；抽稀&#x2F;降频；Foxglove 用 Raw Messages 看消息大小</td>
+</tr>
+<tr>
+<td>远程连不上</td>
+<td>多播发现被防火墙拦截</td>
+<td>改用 <code>foxglove_bridge</code> 或设置 <code>ROS_LOCALHOST_ONLY=0</code> 与 <code>ROS_STATIC_PEERS</code></td>
+</tr>
+</tbody></table>
+<p><strong>诊断命令</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ros2 run tf2_tools view_frames          <span class="comment"># 生成 frames_*.pdf</span></span><br><span class="line">ros2 run tf2_ros tf2_echo map base_link <span class="comment"># 持续打印变换</span></span><br><span class="line">ros2 topic <span class="built_in">echo</span> /tf --once              <span class="comment"># 看 TF 消息</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="3-2-抽稀与降频的选择"><a href="#3-2-抽稀与降频的选择" class="headerlink" title="3.2 抽稀与降频的选择"></a>3.2 抽稀与降频的选择</h4><p>给定预算 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">budget</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>，有两种等价做法：抽稀 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 倍（保留 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mord mathnormal">d</span></span></span></span></span> 个点）或降频 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 倍（每秒发 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/</span><span class="mord mathnormal">d</span></span></span></span></span> 帧）。对<strong>静态场景</strong>（地图、重建），降频更好——每帧完整、信息不丢；对<strong>动态场景</strong>（实时点云），抽稀更好——每帧仍是”当前时刻”的采样。RViz2 的 <code>PointCloud2</code> 插件有 <code>Decay Time</code>（累积历史）与 <code>Position Transformer</code>；Foxglove 的 3D 面板有 <code>Point size</code>、<code>Decay time</code>，但没有内置抽稀——抽稀要在发布端做（<code>pcl::VoxelGrid</code> 或 numpy 步长切片 <code>pts[::d]</code>）。</p>
+<h4 id="3-3-算法：排障流程"><a href="#3-3-算法：排障流程" class="headerlink" title="3.3 算法：排障流程"></a>3.3 算法：排障流程</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">1. 打开工具，确认 Fixed Frame 在 TF 树中 (view_frames)</span><br><span class="line">2. 添加对应插件 (RobotModel / PointCloud2 / Path / MarkerArray)</span><br><span class="line">3. 检查话题名与 QoS (ros2 topic info --verbose)</span><br><span class="line">      - RobotModel: /robot_description 必须 transient_local</span><br><span class="line">      - PointCloud2: 传感器通常是 best_effort</span><br><span class="line">4. 看消息的 header.frame_id 是否在 TF 树中 (tf2_echo)</span><br><span class="line">5. 看时间戳: ros2 topic delay /topic; 回放时确认 use_sim_time</span><br><span class="line">6. 若带宽过高: 发布端抽稀/降频; RViz 关 Decay Time</span><br><span class="line">7. 远程: foxglove_bridge 或 rosbridge; 别用 X11 转发大窗口</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-4-示意图：三类工具的数据路径"><a href="#3-4-示意图：三类工具的数据路径" class="headerlink" title="3.4 示意图：三类工具的数据路径"></a>3.4 示意图：三类工具的数据路径</h4><svg viewBox="0 0 660 270" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="va" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+    <marker id="vb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect x="20" y="90" width="130" height="60" rx="8" fill="#eef4ff" stroke="#2563eb"/>
+  <text x="85" y="114" font-size="13" text-anchor="middle" fill="#101828">ROS 2 计算图</text>
+  <text x="85" y="132" font-size="11" text-anchor="middle" fill="#475467">话题 + TF</text>
+
+  <rect x="210" y="20" width="140" height="50" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="280" y="42" font-size="13" text-anchor="middle" fill="#101828">RViz2</text>
+  <text x="280" y="58" font-size="11" text-anchor="middle" fill="#475467">原生 DDS</text>
+  <rect x="210" y="95" width="140" height="50" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="280" y="117" font-size="13" text-anchor="middle" fill="#101828">foxglove_bridge</text>
+  <text x="280" y="133" font-size="11" text-anchor="middle" fill="#475467">WebSocket</text>
+  <rect x="210" y="170" width="140" height="50" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="280" y="192" font-size="13" text-anchor="middle" fill="#101828">Meshcat (Python)</text>
+  <text x="280" y="208" font-size="11" text-anchor="middle" fill="#475467">zmq / WebSocket</text>
+
+  <rect x="420" y="20" width="170" height="50" rx="8" fill="#fff7ed" stroke="#c8102e"/>
+  <text x="505" y="42" font-size="13" text-anchor="middle" fill="#101828">RViz2 窗口</text>
+  <text x="505" y="58" font-size="11" text-anchor="middle" fill="#475467">本地 X11 / Wayland</text>
+  <rect x="420" y="95" width="170" height="50" rx="8" fill="#fff7ed" stroke="#c8102e"/>
+  <text x="505" y="117" font-size="13" text-anchor="middle" fill="#101828">Foxglove (浏览器)</text>
+  <text x="505" y="133" font-size="11" text-anchor="middle" fill="#475467">ws://host:8765</text>
+  <rect x="420" y="170" width="170" height="50" rx="8" fill="#fff7ed" stroke="#c8102e"/>
+  <text x="505" y="192" font-size="13" text-anchor="middle" fill="#101828">浏览器 WebGL</text>
+  <text x="505" y="208" font-size="11" text-anchor="middle" fill="#475467">http://localhost:7000</text>
+
+  <line x1="150" y1="105" x2="208" y2="50" stroke="#2563eb" stroke-width="2" marker-end="url(#va)"/>
+  <line x1="150" y1="120" x2="208" y2="120" stroke="#2563eb" stroke-width="2" marker-end="url(#va)"/>
+  <line x1="280" y1="70" x2="280" y2="93" stroke="#0f766e" stroke-width="2" marker-end="url(#vb)"/>
+  <line x1="350" y1="45" x2="418" y2="45" stroke="#2563eb" stroke-width="2" marker-end="url(#va)"/>
+  <line x1="350" y1="120" x2="418" y2="120" stroke="#2563eb" stroke-width="2" marker-end="url(#va)"/>
+  <line x1="350" y1="195" x2="418" y2="195" stroke="#2563eb" stroke-width="2" marker-end="url(#va)"/>
+  <text x="20" y="252" font-size="12" fill="#475467">三者都依赖"frame → 显示坐标系"的变换；RViz2 直接连 DDS，Foxglove 经 bridge，Meshcat 由脚本自行变换</text>
+</svg>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的脚本不依赖任何可视化工具，只量化可视化数据流的带宽与渲染负载：常见话题的 MB&#x2F;s、给定预算下的抽稀因子、以及网格模型每秒三角形数。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Display-list geometry cost and transport budget for robot visualization.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">pointcloud_payload</span>(<span class="params"></span></span><br><span class="line"><span class="params">    num_points: <span class="built_in">int</span>, fields: <span class="built_in">int</span> = <span class="number">4</span>, dtype_bytes: <span class="built_in">int</span> = <span class="number">4</span></span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the byte size of a PointCloud2 payload.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        num_points: Number of points.</span></span><br><span class="line"><span class="string">        fields: Floats per point (x, y, z, intensity = 4).</span></span><br><span class="line"><span class="string">        dtype_bytes: Bytes per float.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Payload size in bytes.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> num_points * fields * dtype_bytes</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">bandwidth_mb_s</span>(<span class="params">rate_hz: <span class="built_in">float</span>, payload_bytes: <span class="built_in">int</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the bandwidth needed to stream a topic.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        rate_hz: Publication rate in Hz.</span></span><br><span class="line"><span class="string">        payload_bytes: Message size in bytes.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Bandwidth in MB/s.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> rate_hz * payload_bytes / <span class="number">1e6</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">decimation_for_budget</span>(<span class="params"></span></span><br><span class="line"><span class="params">    num_points: <span class="built_in">int</span>, rate_hz: <span class="built_in">float</span>, budget_mb_s: <span class="built_in">float</span>, fields: <span class="built_in">int</span> = <span class="number">4</span></span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the minimum decimation factor to fit a bandwidth budget.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        num_points: Original point count.</span></span><br><span class="line"><span class="string">        rate_hz: Publication rate in Hz.</span></span><br><span class="line"><span class="string">        budget_mb_s: Allowed bandwidth in MB/s.</span></span><br><span class="line"><span class="string">        fields: Floats per point.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Smallest integer d &gt;= 1 such that the decimated stream fits.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    raw = bandwidth_mb_s(rate_hz, pointcloud_payload(num_points, fields))</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">max</span>(<span class="number">1</span>, <span class="built_in">int</span>(np.ceil(raw / budget_mb_s)))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">mesh_display_cost</span>(<span class="params"></span></span><br><span class="line"><span class="params">    num_links: <span class="built_in">int</span>,</span></span><br><span class="line"><span class="params">    triangles_per_link: <span class="built_in">int</span>,</span></span><br><span class="line"><span class="params">    publishes_per_s: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Estimate display-list triangles per second pushed to the renderer.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        num_links: Number of robot links with visual meshes.</span></span><br><span class="line"><span class="string">        triangles_per_link: Average triangles per link mesh.</span></span><br><span class="line"><span class="string">        publishes_per_s: Rate at which /robot_description or TF updates.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Triangles per second to process in the viewer.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> num_links * triangles_per_link * publishes_per_s</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Compare payloads for common visualization topics.&quot;&quot;&quot;</span></span><br><span class="line">    topics = &#123;</span><br><span class="line">        <span class="string">&quot;PointCloud2 100k pts @10 Hz&quot;</span>: (<span class="number">10.0</span>, pointcloud_payload(<span class="number">100_000</span>)),</span><br><span class="line">        <span class="string">&quot;PointCloud2 20k pts @10 Hz&quot;</span>: (<span class="number">10.0</span>, pointcloud_payload(<span class="number">20_000</span>)),</span><br><span class="line">        <span class="string">&quot;Image 1280x720 RGB @15 Hz&quot;</span>: (</span><br><span class="line">            <span class="number">15.0</span>, <span class="number">1280</span> * <span class="number">720</span> * <span class="number">3</span>),</span><br><span class="line">        <span class="string">&quot;MarkerArray 1000 cubes @20 Hz&quot;</span>: (</span><br><span class="line">            <span class="number">20.0</span>, <span class="number">1000</span> * <span class="number">120</span>),</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;topic bandwidth:&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> name, (rate, size) <span class="keyword">in</span> topics.items():</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  <span class="subst">&#123;name:&lt;34s&#125;</span> <span class="subst">&#123;size / <span class="number">1e6</span>:<span class="number">7.2</span>f&#125;</span> MB/msg &quot;</span></span><br><span class="line">              <span class="string">f&quot;<span class="subst">&#123;bandwidth_mb_s(rate, size):<span class="number">8.2</span>f&#125;</span> MB/s&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\ndecimation for a 20 MB/s visualization budget:&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> pts <span class="keyword">in</span> (<span class="number">100_000</span>, <span class="number">500_000</span>, <span class="number">2_000_000</span>):</span><br><span class="line">        d = decimation_for_budget(pts, <span class="number">10.0</span>, <span class="number">20.0</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  <span class="subst">&#123;pts:&gt;9d&#125;</span> pts @10 Hz -&gt; keep every <span class="subst">&#123;d:3d&#125;</span>th point&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># A 12-link robot with 50k triangles each, TF at 50 Hz.</span></span><br><span class="line">    tri = mesh_display_cost(<span class="number">12</span>, <span class="number">50_000</span>, <span class="number">50.0</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;\nmesh triangles/s at 50 Hz: <span class="subst">&#123;tri / <span class="number">1e6</span>:<span class="number">.1</span>f&#125;</span> M&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> decimation_for_budget(<span class="number">2_000_000</span>, <span class="number">10.0</span>, <span class="number">20.0</span>) == <span class="number">16</span></span><br><span class="line">    <span class="keyword">assert</span> bandwidth_mb_s(<span class="number">10.0</span>, pointcloud_payload(<span class="number">100_000</span>)) &gt; <span class="number">15.0</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;assert: 100k-point clouds exceed a 15 MB/s link; decimate 2M by 16&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">topic bandwidth:</span><br><span class="line">  PointCloud2 100k pts @10 Hz           1.60 MB/msg    16.00 MB/s</span><br><span class="line">  PointCloud2 20k pts @10 Hz            0.32 MB/msg     3.20 MB/s</span><br><span class="line">  Image 1280x720 RGB @15 Hz             2.76 MB/msg    41.47 MB/s</span><br><span class="line">  MarkerArray 1000 cubes @20 Hz         0.12 MB/msg     2.40 MB/s</span><br><span class="line"></span><br><span class="line">decimation for a 20 MB/s visualization budget:</span><br><span class="line">     100000 pts @10 Hz -&gt; keep every   1th point</span><br><span class="line">     500000 pts @10 Hz -&gt; keep every   4th point</span><br><span class="line">     2000000 pts @10 Hz -&gt; keep every  16th point</span><br><span class="line"></span><br><span class="line">mesh triangles/s at 50 Hz: 30.0 M</span><br><span class="line">assert: 100k-point clouds exceed a 15 MB/s link; decimate 2M by 16</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：10 万点 @10 Hz 的点云占 16 MB&#x2F;s，20 MB&#x2F;s 预算下刚好能放（抽稀因子 1）；50 万点需要每 4 个点留 1 个；200 万点需要 16 倍抽稀。1280×720 RGB @15 Hz 是 41.5 MB&#x2F;s，是点云的两倍多——<strong>如果 RViz2 同时订阅了相机原图与点云，带宽很快超过千兆网或 Wi-Fi 的余量</strong>，应该用 <code>image_transport</code> 的 <code>compressed</code> 或降频。12 个 link × 5 万三角形 × 50 Hz 的网格更新是 3000 万三角形&#x2F;秒，对集成显卡是负担；把视觉网格简化到 1–2 万面或降低 TF 发布频率都能缓解。</p>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong><code>Fixed Frame</code> 是第一个要检查的</strong>：RViz2 默认 <code>map</code>，如果你的 TF 树根是 <code>base_link</code>，改成 <code>base_link</code> 或 <code>odom</code>；Foxglove 的 3D 面板 <code>Frame</code> 同样。</li>
+<li><strong><code>/robot_description</code> 是 <code>transient_local</code></strong>：RViz2 的 <code>RobotModel</code> 插件晚于 <code>robot_state_publisher</code> 启动时，订阅端要 <code>durability: transient_local</code> 才能收到历史消息（01.06.01）。</li>
+<li><strong>RViz2 的 <code>Decay Time</code> 会把点云越攒越多</strong>：默认 0（只显示最新）；设成 10 s 会累积 100 帧，内存与渲染暴涨。</li>
+<li><strong>Foxglove 远程连接用 <code>foxglove_bridge</code></strong>：<code>ros2 run foxglove_bridge foxglove_bridge</code>，浏览器打开 <code>ws://&lt;host&gt;:8765</code>；需要 TLS 时加 <code>--tls</code>；注意防火墙与 <code>ROS_DOMAIN_ID</code>。</li>
+<li><strong>回放可视化别用 X11 转发</strong>：RViz2 在 SSH 上跑 X11 转发，每帧几十 MB 的 OpenGL 调用会卡到无法用；用 Foxglove（WebSocket）或 <code>ros2 bag play --clock</code> + 本地 RViz2。</li>
+<li><strong>Meshcat 没有 TF</strong>：<code>vis.set_object(geometry, node_name, T)</code> 里的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 是世界系位姿，要自己把 URDF 的关节链算出来；适合验证 01.06.04 的 FK&#x2F;IK，不适合验证 ROS 2 话题。</li>
+<li><strong>Foxglove 的布局可版本化</strong>：把 layout 导出成 JSON 放进仓库，团队用同一个布局看同一组话题；这与 01.09 的文档化实践一致。</li>
+<li><strong>颜色映射的一致性</strong>：同一组点云在不同工具里用不同 colormap（RViz2 的 <code>Intensity</code>、Foxglove 的 <code>Color mode</code>、Rerun 的 <code>Points3D</code>），比较时先确认取值范围与 colormap 一致。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>RViz2 是 ROS 2 原生、交互最全的调试工具；Foxglove 适合离线回放、多传感器与团队共享；Meshcat 适合脚本内的快速几何可视化。三者的共同前提是”frame → 显示坐标系”的 TF 查询成功，失败的三类原因是 frame 不存在、时间戳越界、链路断裂。可视化本身是一条数据流：10 万点 @10 Hz 是 16 MB&#x2F;s、720p RGB @15 Hz 是 41.5 MB&#x2F;s，超过预算就要抽稀或降频。下一步：用 Rerun 把时间序列与空间数据画在同一时间轴上（01.07.05）。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-07-04-专属"><a href="#01-07-04-专属" class="headerlink" title="01.07.04 专属"></a>01.07.04 专属</h3><p><strong>官方文档</strong></p>
+<ul>
+<li>RViz2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/RViz-Main.html">https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/RViz-Main.html</a></li>
+<li>Foxglove Documentation — <a target="_blank" rel="noopener" href="https://docs.foxglove.dev/">https://docs.foxglove.dev</a></li>
+<li>Foxglove Bridge — <a target="_blank" rel="noopener" href="https://github.com/foxglove/ros-foxglove-bridge">https://github.com/foxglove/ros-foxglove-bridge</a></li>
+<li>Meshcat Documentation — <a target="_blank" rel="noopener" href="https://github.com/rdeits/meshcat">https://github.com/rdeits/meshcat</a></li>
+<li><code>tf2_tools</code> — <a target="_blank" rel="noopener" href="https://docs.ros.org/en/jazzy/p/tf2_tools/">https://docs.ros.org/en/jazzy/p/tf2_tools/</a></li>
+</ul>
+<p><strong>教材</strong></p>
+<ul>
+<li>Sebastian Thrun, Wolfram Burgard, Dieter Fox, <em>Probabilistic Robotics</em>, MIT Press, 2005 — 坐标系与变换的基础。</li>
+<li>Kevin M. Lynch &amp; Frank C. Park, <em>Modern Robotics</em>, Cambridge University Press, 2017 — 刚体变换与可视化中的位姿。</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>RViz2 — <a target="_blank" rel="noopener" href="https://github.com/ros2/rviz">https://github.com/ros2/rviz</a></li>
+<li>Foxglove Studio — <a target="_blank" rel="noopener" href="https://github.com/foxglove/studio">https://github.com/foxglove/studio</a></li>
+<li><code>ros_gz</code>（Gazebo 可视化）— <a target="_blank" rel="noopener" href="https://github.com/gazebosim/ros_gz">https://github.com/gazebosim/ros_gz</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.05-Rerun-%E7%AE%97%E6%B3%95%E5%8F%AF%E8%A7%86%E5%8C%96/" title="01.07.05 Rerun 算法可视化">Rerun 算法可视化</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.06-Open3D-%E7%82%B9%E4%BA%91%E5%A4%84%E7%90%86%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/" title="01.07.06 Open3D 点云处理与可视化">Open3D 点云处理与可视化</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.07-rosbag-%E5%BD%95%E5%88%B6%E5%9B%9E%E6%94%BE%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93/" title="01.06.07 rosbag 录制回放与数据管道">rosbag 录制回放与数据管道</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.01-%E7%A9%BA%E9%97%B4%E6%8F%8F%E8%BF%B0%E4%B8%8E%E5%9D%90%E6%A0%87%E5%8F%98%E6%8D%A2/02.01.03-%E5%B8%B8%E7%94%A8%E5%9D%90%E6%A0%87%E7%B3%BB%E7%BA%A6%E5%AE%9A/" title="02.01.03 常用坐标系约定">常用坐标系约定</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.04-RViz2%E3%80%81Foxglove-%E4%B8%8E-Meshcat-%E8%B0%83%E8%AF%95/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.04-RViz2%E3%80%81Foxglove-%E4%B8%8E-Meshcat-%E8%B0%83%E8%AF%95/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/">
+                                    <span class="chip bg-color">仿真与可视化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.05-Rerun-%E7%AE%97%E6%B3%95%E5%8F%AF%E8%A7%86%E5%8C%96/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/16.jpg" class="responsive-img" alt="01.07.05 Rerun 算法可视化">
+                        
+                        <span class="card-title">01.07.05 Rerun 算法可视化</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/" class="post-category">
+                                    01.07 仿真与可视化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/">
+                        <span class="chip bg-color">仿真与可视化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.03-Gazebo%E3%80%81RaiSim-%E4%B8%8E-PyBullet-%E5%AF%B9%E6%AF%94/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/1.jpg" class="responsive-img" alt="01.07.03 Gazebo、RaiSim 与 PyBullet 对比">
+                        
+                        <span class="card-title">01.07.03 Gazebo、RaiSim 与 PyBullet 对比</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/" class="post-category">
+                                    01.07 仿真与可视化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/">
+                        <span class="chip bg-color">仿真与可视化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

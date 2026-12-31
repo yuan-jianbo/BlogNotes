@@ -1,0 +1,1260 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.06.09 micro-ROS 与嵌入式接入, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.06.09 micro-ROS 与嵌入式接入 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.06.09 micro-ROS 与嵌入式接入</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/">01.06 机器人软件栈</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/">
+                                <span class="chip bg-color">机器人软件栈</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/" class="post-category">
+                                01.06 机器人软件栈
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.06 机器人软件栈</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p><strong>micro-ROS</strong> 是把 ROS 2 的客户端库（<code>rcl</code>）裁剪到微控制器（MCU）上的项目：它让一块只有几十 KB RAM、没有操作系统（或只有 FreeRTOS&#x2F;Zephyr）的 STM32、ESP32、RP2040 也能作为<strong>原生 ROS 2 节点</strong>发布 <code>/joint_states</code>、订阅 <code>/cmd_vel</code>、提供参数与服务，而不必在 MCU 上跑一个 Linux。它的核心是 <strong>XRCE-DDS</strong> 协议：MCU 上的客户端库（<code>micro_ros_client_lib</code>）通过串口、UDP 或 CAN 连接主机上的 <strong>micro-ROS Agent</strong>，由 Agent 代理 DDS 参与者，从而接入完整的 ROS 2 计算图。</p>
+<p>本文的核心结论：</p>
+<ol>
+<li><strong>带宽先于一切</strong>：115200 baud 的 UART 上，一条 48 字节的关节命令含 24 字节 XRCE 开销要 6.25 ms，最大 160 Hz；想 1 kHz 发反馈，要么提波特率（921600 下 1280 Hz），要么降频率&#x2F;缩消息。图像这类大消息根本不该走 MCU 链路。</li>
+<li><strong>发送必须非阻塞</strong>：把 7.6 ms 的 UART 发送放进 1 ms 的控制循环，每 10 个周期发一次反馈就会让 90% 的周期超时；用 DMA 或中断发送把 TX 移出控制循环，超时率降为 0。</li>
+<li><strong>MCU 只做”实时的那一小段”</strong>：采样、PID、看门狗、限幅在 MCU 上；规划、感知、学习在主机上。两者之间用 <code>/joint_states</code>、<code>/cmd_vel</code>、<code>/imu/data</code> 这类小消息耦合，而不是把 MCU 当”远程过程调用”的从机。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>传输</th>
+<th>典型场景</th>
+<th>带宽</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>串口（UART&#x2F;USB-CDC）</td>
+<td>STM32 ↔ 主机</td>
+<td>115200–2 Mbaud</td>
+<td>最简单，需 <code>micro_ros_agent serial</code></td>
+</tr>
+<tr>
+<td>UDP（以太网&#x2F;Wi-Fi）</td>
+<td>ESP32、树莓派 Pico W</td>
+<td>10–100 Mbps</td>
+<td>需 <code>micro_ros_agent udp4</code>，注意发现</td>
+</tr>
+<tr>
+<td>CAN &#x2F; CAN-FD</td>
+<td>关节模组、车载</td>
+<td>1–8 Mbps</td>
+<td>需 <code>micro_ros_agent can</code>，确定性好</td>
+</tr>
+<tr>
+<td>自定义传输</td>
+<td>共享内存、SPI</td>
+<td>视实现</td>
+<td>需实现 <code>rmw_microxrcedds</code> 传输接口</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>一个典型的腿足或机械臂系统有两层：<strong>实时层</strong>在 MCU 上，以 1–10 kHz 跑电流环&#x2F;位置环，直接驱动电机、读编码器与 IMU；<strong>决策层</strong>在主机（x86 或 Jetson）上，跑 ROS 2 节点、状态估计、规划与学习策略。两层之间如果各说各话（MCU 用自定义串口协议，主机用 ROS 2），就需要在主机上写一个”协议转换节点”：把串口字节流解析成 <code>sensor_msgs/JointState</code>，再把 <code>trajectory_msgs</code> 拆成字节写回串口。这个转换节点是 bug 的温床：时间戳怎么打、丢帧怎么办、QoS 怎么映射、固件升级后协议变了要改两处。</p>
+<p>micro-ROS 的思路是<strong>让 MCU 直接说 ROS 2 的”语言”</strong>：在 MCU 上编译 <code>rcl</code> 的裁剪版与 <code>rmw_microxrcedds</code>，它把 ROS 2 的发布&#x2F;订阅调用序列化为 XRCE-DDS 的 <code>WRITE_DATA</code> 等请求，通过串口&#x2F;UDP&#x2F;CAN 发给主机上的 Agent；Agent 在主机上创建对应的 DDS 参与者与端点，把数据发布到真正的 ROS 2 话题上。对主机上的其他节点而言，MCU 就是一个普通的 ROS 2 节点（节点名、话题名、QoS 都一致），无需知道它跑在什么硬件上。</p>
+<p>代价是<strong>资源与带宽约束</strong>：MCU 的 RAM 通常只有 64–512 KB，XRCE-DDS 的静态内存池（<code>rmw_microxrcedds</code> 的 <code>max_topics</code>、<code>max_nodes</code>、<code>history</code> 等）必须在编译期配置；串口带宽是瓶颈，消息大小、频率与分片（fragmentation）要精心设计。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-架构：客户端库、Agent-与-XRCE-DDS"><a href="#2-1-架构：客户端库、Agent-与-XRCE-DDS" class="headerlink" title="2.1 架构：客户端库、Agent 与 XRCE-DDS"></a>2.1 架构：客户端库、Agent 与 XRCE-DDS</h4><p>micro-ROS 的栈自底向上：</p>
+<ol>
+<li><strong>传输层</strong>：UART&#x2F;USB-CDC、UDP、CAN 或自定义；实现 <code>uxr_transport</code> 的读写回调。</li>
+<li><strong>XRCE-DDS 客户端库</strong>（<code>Micro XRCE-DDS Client</code>）：把操作编码成 XRCE 消息（<code>CREATE_CLIENT</code>、<code>CREATE_OBJECT</code>、<code>WRITE_DATA</code>、<code>READ_DATA</code>），处理分片与重传。</li>
+<li><strong><code>rmw_microxrcedds</code></strong>：ROS 2 的 RMW 接口实现，把 <code>rcl_publish</code> 映射为 <code>WRITE_DATA</code>，把订阅映射为 <code>READ_DATA</code> 的轮询&#x2F;回调。</li>
+<li><strong><code>rcl</code> + <code>rclc</code></strong>：ROS 2 的 C 客户端库与”带执行器”的便利层（<code>rclc_executor</code>、<code>rclc_lifecycle</code>）。</li>
+<li><strong><code>micro_ros_agent</code></strong>（主机端）：一个 C++ 程序，接收 XRCE 连接、代理 DDS 参与者；它本身是一个普通的 DDS 参与者，所以 MCU 节点与主机节点在同一个 DDS 域内。</li>
+</ol>
+<p>在 DDS 域内，MCU 节点的数据发布到与主机节点完全相同的话题名（如 <code>/joint_states</code>），QoS 也由 MCU 端的 <code>rclc_publisher_init_*</code> 指定。<strong>关键限制</strong>：MCU 端不支持全部 QoS，<code>reliable</code> 的重传窗口与 <code>transient_local</code> 的历史深度受限于静态内存池。</p>
+<h4 id="2-2-串口带宽模型"><a href="#2-2-串口带宽模型" class="headerlink" title="2.2 串口带宽模型"></a>2.2 串口带宽模型</h4><p>UART 的 8N1 帧每字节 10 位（1 起始 + 8 数据 + 1 停止）。一帧含负载 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 字节、传输开销 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">o</span></span></span></span></span> 字节（XRCE 头、序列化、可能的 <code>SUBMESSAGE</code> 头），传输时间为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.263em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">baud</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">o</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">[</span><span class="mord text"><span class="mord">s</span></span><span class="mclose">]</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>最大消息频率 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。若消息超过单帧最大长度（<code>CONFIG_MICRO_XRCEDDS_MAX_FRAGMENT_SIZE</code> 或串口 MTU），会被分成 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord mathnormal">s</span><span class="mord">/</span><span class="mord text"><span class="mord">MTU</span></span><span class="mclose">⌉</span></span></span></span></span> 个分片，每片加 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span> 字节头，线上字节数变为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">wire</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">h</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>传输时间 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">wire</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">baud</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。<strong>分片是性能杀手</strong>：6.22 MB 的图像按 512 字节分片需要 12150 片、6.42 MB 线上数据，2 Mbaud 下要 32 秒——所以图像、点云、大轨迹永远不应经 MCU 链路。</p>
+<table>
+<thead>
+<tr>
+<th>波特率</th>
+<th>48 B + 24 B 开销的帧时</th>
+<th>最大频率</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>115200</td>
+<td>6.25 ms</td>
+<td>160 Hz</td>
+<td>低速遥测、调试</td>
+</tr>
+<tr>
+<td>460800</td>
+<td>1.56 ms</td>
+<td>640 Hz</td>
+<td>100–500 Hz 关节状态</td>
+</tr>
+<tr>
+<td>921600</td>
+<td>0.78 ms</td>
+<td>1280 Hz</td>
+<td>1 kHz 关节状态（小消息）</td>
+</tr>
+<tr>
+<td>2000000</td>
+<td>0.36 ms</td>
+<td>2778 Hz</td>
+<td>1–2 kHz，需 USB-CDC 或高质量 UART</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-MCU-控制循环的时间预算"><a href="#2-3-MCU-控制循环的时间预算" class="headerlink" title="2.3 MCU 控制循环的时间预算"></a>2.3 MCU 控制循环的时间预算</h4><p>设控制周期 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>（如 1 ms），每周期的计算时间 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>（带抖动，建模为对数正态 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9913em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">σ</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.0715em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>），发送时间 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。若发送是<strong>阻塞</strong>的且每 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 个周期发一次，则第 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 个周期的完成时间为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.2499em;vertical-align:-1.4138em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8361em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord">0</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>相对于截止时刻 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 的迟到量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>。只要 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>，该周期就必然超时；若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≫</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>，一个周期会把后续多个周期一起拖垮（”追赶”无法在协作式循环中发生）。<strong>非阻塞发送</strong>（DMA 或中断驱动的环形缓冲）把 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 从关键路径移走，代价是发送完成中断与缓冲管理；对 1 kHz 回路这是唯一可行的做法。</p>
+<h4 id="2-4-时间同步"><a href="#2-4-时间同步" class="headerlink" title="2.4 时间同步"></a>2.4 时间同步</h4><p>MCU 通常没有高精度 RTC，且上电时间从 0 开始。micro-ROS 提供 <code>rmw_uros_sync_session(timeout_ms)</code>：客户端向 Agent 发 <code>TIMESTAMP_REPLY</code> 请求，Agent 用主机时间回复，客户端据此计算偏移 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">host</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">mcu</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 并维护 <code>rmw_uros_epoch_millis()</code>。之后 MCU 发布的消息头时间戳用”同步后的 epoch 时间”，主机上的 <code>tf2</code>、<code>message_filters</code> 才能与相机&#x2F;激光时间戳对齐。<strong>同步精度</strong>取决于往返延迟 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>：假设往返对称，误差上界为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/2</span></span></span></span></span>；串口 115200 下一条 32 字节消息往返约 5.6 ms，同步误差可达 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord">2.8</span></span></span></span></span> ms——对 100 Hz 以上对齐要求，需要提波特率或用 PTP（以太网）。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-串口帧时与最大频率"><a href="#3-1-串口帧时与最大频率" class="headerlink" title="3.1 串口帧时与最大频率"></a>3.1 串口帧时与最大频率</h4><p>由 8N1 的 10 位&#x2F;字节，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>。以 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">48</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">o</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">24</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">115200</span></span></span></span></span> 为例：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">72/115200</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6.25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span> s，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">160</span></span></span></span></span> Hz。若关节状态有 12 个关节、每关节位置+速度+力矩 3 个 <code>float</code>（12 字节），负载 144 字节加关节名等，实际消息 300–400 字节；在 115200 下帧时 30–37 ms，只能 27–33 Hz——<strong>这就是”MCU 上发 <code>/joint_states</code> 频率上不去”的定量原因</strong>。要么提波特率到 921600（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 提升 8 倍），要么只发紧凑的自定义消息。</p>
+<h4 id="3-2-非阻塞发送的环形缓冲"><a href="#3-2-非阻塞发送的环形缓冲" class="headerlink" title="3.2 非阻塞发送的环形缓冲"></a>3.2 非阻塞发送的环形缓冲</h4><p>设缓冲容量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 帧，生产者是控制循环（每 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 个周期写一帧），消费者是 UART DMA（每帧耗时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>）。若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>，队列会持续增长，最终溢出；稳态可承受的条件是</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.9781em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2921em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6684em;vertical-align:-0.024em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.9781em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2921em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>例如 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> ms、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7.64</span></span></span></span></span> ms（64 字节 @115200），<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span>，即最多每 8 ms 发一帧（125 Hz）。<strong>这是发送频率的物理上限</strong>，与 CPU 多快无关。缓冲满时的策略：丢最旧（保留最新状态，适合状态反馈）或丢最新（保留事件，适合日志）。</p>
+<h4 id="3-3-算法：micro-ROS-节点的最小结构"><a href="#3-3-算法：micro-ROS-节点的最小结构" class="headerlink" title="3.3 算法：micro-ROS 节点的最小结构"></a>3.3 算法：micro-ROS 节点的最小结构</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">// 1. 传输与初始化</span><br><span class="line">uxrInitSerialTransport(&amp;transport, UART_DEV, BAUD);</span><br><span class="line">rmw_uros_set_custom_transport(true, &amp;transport, open_cb, close_cb,</span><br><span class="line">                              write_cb, read_cb);</span><br><span class="line">rcl_allocator_t alloc = rcl_get_default_allocator();</span><br><span class="line">rclc_support_init(&amp;support, 0, NULL, &amp;alloc);   // 内部完成 XRCE 会话</span><br><span class="line">rclc_node_init_default(&amp;node, &quot;mcu_controller&quot;, &quot;&quot;, &amp;support);</span><br><span class="line"></span><br><span class="line">// 2. 发布者 / 订阅者（QoS 受限）</span><br><span class="line">rclc_publisher_init_best_effort(&amp;pub, &amp;node,</span><br><span class="line">    ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, JointState),</span><br><span class="line">    &quot;/joint_states&quot;);</span><br><span class="line">rclc_subscription_init_default(&amp;sub, &amp;node,</span><br><span class="line">    ROSIDL_GET_MSG_TYPE_SUPPORT(geometry_msgs, msg, Twist),</span><br><span class="line">    &quot;/cmd_vel&quot;);</span><br><span class="line"></span><br><span class="line">// 3. 执行器（定时器驱动）</span><br><span class="line">rclc_executor_init(&amp;exec, &amp;support.context, 2, &amp;alloc);</span><br><span class="line">rclc_executor_add_timer(&amp;exec, &amp;timer_1khz);</span><br><span class="line">rclc_executor_add_subscription(&amp;exec, &amp;sub, &amp;cmd, cmd_cb, ON_NEW_DATA);</span><br><span class="line">// timer_cb 中: 读编码器 -&gt; PID -&gt; 写 PWM -&gt; 非阻塞排队发布</span><br><span class="line">rmw_uros_sync_session(100);   // 时间同步</span><br><span class="line">rclc_executor_spin(&amp;exec);</span><br></pre></td></tr></table></figure>
+
+<p><strong>关键约束</strong>：<code>rclc_executor_spin</code> 本身不是硬实时循环；若需要严格 1 kHz，应让定时器回调只做”置标志”，控制计算放在硬件定时器中断或 RTOS 任务里，执行器负责通信。</p>
+<h4 id="3-4-示意图：micro-ROS-架构"><a href="#3-4-示意图：micro-ROS-架构" class="headerlink" title="3.4 示意图：micro-ROS 架构"></a>3.4 示意图：micro-ROS 架构</h4><svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="ea" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+    <marker id="eb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="170" height="230" rx="10" fill="#eef4ff" stroke="#2563eb"/>
+  <text x="95" y="42" font-size="13" text-anchor="middle" fill="#101828" font-weight="600">MCU (STM32 / ESP32)</text>
+  <rect x="25" y="55" width="140" height="36" rx="6" fill="#fff" stroke="#2563eb"/>
+  <text x="95" y="78" font-size="12" text-anchor="middle" fill="#101828">应用: PID / 采样</text>
+  <rect x="25" y="100" width="140" height="36" rx="6" fill="#fff" stroke="#2563eb"/>
+  <text x="95" y="123" font-size="12" text-anchor="middle" fill="#101828">rclc + rcl</text>
+  <rect x="25" y="145" width="140" height="36" rx="6" fill="#fff" stroke="#2563eb"/>
+  <text x="95" y="168" font-size="12" text-anchor="middle" fill="#101828">rmw_microxrcedds</text>
+  <rect x="25" y="190" width="140" height="36" rx="6" fill="#fff" stroke="#2563eb"/>
+  <text x="95" y="213" font-size="12" text-anchor="middle" fill="#101828">XRCE Client + UART</text>
+
+  <rect x="250" y="100" width="150" height="70" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="325" y="126" font-size="13" text-anchor="middle" fill="#101828">micro_ros_agent</text>
+  <text x="325" y="146" font-size="11" text-anchor="middle" fill="#475467">串口 / UDP / CAN 桥接</text>
+  <text x="325" y="160" font-size="11" text-anchor="middle" fill="#475467">代理 DDS 参与者</text>
+
+  <rect x="470" y="40" width="170" height="50" rx="8" fill="#fff7ed" stroke="#c8102e"/>
+  <text x="555" y="62" font-size="13" text-anchor="middle" fill="#101828">主机 ROS 2 节点</text>
+  <text x="555" y="78" font-size="11" text-anchor="middle" fill="#475467">规划 / 学习 / 感知</text>
+  <rect x="470" y="120" width="170" height="50" rx="8" fill="#fff7ed" stroke="#c8102e"/>
+  <text x="555" y="142" font-size="13" text-anchor="middle" fill="#101828">/joint_states</text>
+  <text x="555" y="158" font-size="11" text-anchor="middle" fill="#475467">100–1000 Hz 小消息</text>
+  <rect x="470" y="200" width="170" height="50" rx="8" fill="#f3f4f6" stroke="#475467"/>
+  <text x="555" y="222" font-size="13" text-anchor="middle" fill="#101828">DDS 域</text>
+  <text x="555" y="238" font-size="11" text-anchor="middle" fill="#475467">同一 domain_id</text>
+
+  <line x1="165" y1="208" x2="248" y2="145" stroke="#2563eb" stroke-width="2" marker-end="url(#ea)"/>
+  <text x="170" y="185" font-size="11" fill="#2563eb">XRCE 帧</text>
+  <line x1="248" y1="125" x2="167" y2="180" stroke="#0f766e" stroke-width="2" marker-end="url(#eb)"/>
+  <line x1="400" y1="120" x2="468" y2="68" stroke="#0f766e" stroke-width="2" marker-end="url(#eb)"/>
+  <line x1="400" y1="140" x2="468" y2="145" stroke="#0f766e" stroke-width="2" marker-end="url(#eb)"/>
+  <text x="20" y="272" font-size="12" fill="#475467">MCU 端只暴露小消息；Agent 把 XRCE 操作翻译成 DDS 读写，主机节点无需感知 MCU</text>
+</svg>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的脚本用 numpy 做三件事：（1）计算不同波特率下 48 字节关节命令（含 24 字节 XRCE 开销）的帧时与最大频率；（2）计算 6.22 MB 图像分片后经 2 Mbaud 串口的传输时间；（3）仿真 1 ms 控制循环在阻塞与非阻塞发送下的截止期超时率。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;micro-ROS serial transport budget and MCU control-loop jitter analysis.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: numpy&gt;=1.24</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">uart_frame_time</span>(<span class="params"></span></span><br><span class="line"><span class="params">    payload_bytes: <span class="built_in">int</span>, baud: <span class="built_in">int</span>, overhead_bytes: <span class="built_in">int</span> = <span class="number">0</span></span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the transmission time of one frame over 8N1 UART.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        payload_bytes: Message payload size in bytes.</span></span><br><span class="line"><span class="string">        baud: UART baud rate in bits per second.</span></span><br><span class="line"><span class="string">        overhead_bytes: Framing bytes added by the transport (XRCE-DDS).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Transmission time in seconds (10 bits per byte for 8N1).</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> baud &lt;= <span class="number">0</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;baud must be positive&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> (payload_bytes + overhead_bytes) * <span class="number">10.0</span> / baud</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">max_publish_rate</span>(<span class="params"></span></span><br><span class="line"><span class="params">    payload_bytes: <span class="built_in">int</span>, baud: <span class="built_in">int</span>, overhead_bytes: <span class="built_in">int</span> = <span class="number">0</span></span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the maximum message rate the link can sustain.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        payload_bytes: Message payload size in bytes.</span></span><br><span class="line"><span class="string">        baud: UART baud rate in bits per second.</span></span><br><span class="line"><span class="string">        overhead_bytes: Per-message transport overhead in bytes.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Maximum rate in Hz.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">1.0</span> / uart_frame_time(payload_bytes, baud, overhead_bytes)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">xrce_fragments</span>(<span class="params"></span></span><br><span class="line"><span class="params">    payload_bytes: <span class="built_in">int</span>, mtu: <span class="built_in">int</span>, fragment_overhead: <span class="built_in">int</span></span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">tuple</span>[<span class="built_in">int</span>, <span class="built_in">int</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Split a payload into XRCE-DDS style fragments.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        payload_bytes: Total payload size in bytes.</span></span><br><span class="line"><span class="string">        mtu: Maximum fragment payload size in bytes.</span></span><br><span class="line"><span class="string">        fragment_overhead: Header bytes per fragment.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        A tuple (num_fragments, wire_bytes) including all headers.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> mtu &lt;= <span class="number">0</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;mtu must be positive&quot;</span>)</span><br><span class="line">    n = <span class="built_in">max</span>(<span class="number">1</span>, -(-payload_bytes // mtu))</span><br><span class="line">    <span class="keyword">return</span> n, payload_bytes + n * fragment_overhead</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">simulate_mcu_loop</span>(<span class="params"></span></span><br><span class="line"><span class="params">    period: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">    work_time: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">    tx_time: <span class="built_in">float</span>,</span></span><br><span class="line"><span class="params">    blocking: <span class="built_in">bool</span>,</span></span><br><span class="line"><span class="params">    tx_every: <span class="built_in">int</span>,</span></span><br><span class="line"><span class="params">    steps: <span class="built_in">int</span>,</span></span><br><span class="line"><span class="params">    rng: np.random.Generator,</span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">float</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Simulate a cooperative MCU loop with optional blocking UART TX.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        period: Nominal control period in seconds.</span></span><br><span class="line"><span class="string">        work_time: Nominal computation time per cycle in seconds.</span></span><br><span class="line"><span class="string">        tx_time: UART transmission time for one feedback message.</span></span><br><span class="line"><span class="string">        blocking: If True, TX blocks the loop for ``tx_time``.</span></span><br><span class="line"><span class="string">        tx_every: Send feedback every ``tx_every`` cycles.</span></span><br><span class="line"><span class="string">        steps: Number of cycles to simulate.</span></span><br><span class="line"><span class="string">        rng: Seeded NumPy random generator.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        A dict with &#x27;jitter_rms&#x27;, &#x27;max_lateness&#x27; and &#x27;missed_ratio&#x27;.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    lateness = np.zeros(steps)</span><br><span class="line">    now = <span class="number">0.0</span></span><br><span class="line">    deadline = <span class="number">0.0</span></span><br><span class="line">    <span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(steps):</span><br><span class="line">        <span class="comment"># Log-normal computation noise around the nominal work time.</span></span><br><span class="line">        work = work_time * rng.lognormal(<span class="number">0.0</span>, <span class="number">0.2</span>)</span><br><span class="line">        <span class="keyword">if</span> blocking <span class="keyword">and</span> k % tx_every == <span class="number">0</span>:</span><br><span class="line">            work += tx_time</span><br><span class="line">        now += work</span><br><span class="line">        deadline += period</span><br><span class="line">        lateness[k] = <span class="built_in">max</span>(<span class="number">0.0</span>, now - deadline)</span><br><span class="line">        <span class="comment"># If overrun, the next cycle starts from now (no catch-up).</span></span><br><span class="line">        <span class="keyword">if</span> now &lt; deadline:</span><br><span class="line">            now = deadline</span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        <span class="string">&quot;jitter_rms&quot;</span>: <span class="built_in">float</span>(np.sqrt(np.mean(lateness**<span class="number">2</span>))),</span><br><span class="line">        <span class="string">&quot;max_lateness&quot;</span>: <span class="built_in">float</span>(lateness.<span class="built_in">max</span>()),</span><br><span class="line">        <span class="string">&quot;missed_ratio&quot;</span>: <span class="built_in">float</span>(np.mean(lateness &gt; <span class="number">0</span>)),</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Show UART feasibility limits and the cost of blocking TX.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;8N1 UART frame time for a 48-byte joint command:&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> baud <span class="keyword">in</span> (<span class="number">115200</span>, <span class="number">460800</span>, <span class="number">921600</span>, <span class="number">2000000</span>):</span><br><span class="line">        t = uart_frame_time(<span class="number">48</span>, baud, overhead_bytes=<span class="number">24</span>)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  baud=<span class="subst">&#123;baud:&gt;8d&#125;</span>: <span class="subst">&#123;t * <span class="number">1e3</span>:<span class="number">6.3</span>f&#125;</span> ms/frame&quot;</span></span><br><span class="line">              <span class="string">f&quot;  max <span class="subst">&#123;max_publish_rate(<span class="number">48</span>, baud, <span class="number">24</span>):<span class="number">7.0</span>f&#125;</span> Hz&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># A 1080p RGB image (6.22 MB) over 2 Mbaud in 512-byte fragments.</span></span><br><span class="line">    n_frag, wire = xrce_fragments(<span class="number">1920</span> * <span class="number">1080</span> * <span class="number">3</span>, <span class="number">512</span>, <span class="number">16</span>)</span><br><span class="line">    t_img = uart_frame_time(wire, <span class="number">2_000_000</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;\n6.22 MB image -&gt; <span class="subst">&#123;n_frag&#125;</span> fragments,&quot;</span></span><br><span class="line">          <span class="string">f&quot; <span class="subst">&#123;wire / <span class="number">1e6</span>:<span class="number">.2</span>f&#125;</span> MB wire, <span class="subst">&#123;t_img:<span class="number">.1</span>f&#125;</span> s at 2 Mbaud&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> t_img &gt; <span class="number">30.0</span></span><br><span class="line"></span><br><span class="line">    rng = np.random.default_rng(<span class="number">0</span>)</span><br><span class="line">    period, work = <span class="number">0.001</span>, <span class="number">0.0002</span></span><br><span class="line">    tx = uart_frame_time(<span class="number">64</span>, <span class="number">115200</span>, overhead_bytes=<span class="number">24</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;\nMCU loop period=1 ms, work=0.2 ms, feedback TX=<span class="subst">&#123;tx * <span class="number">1e3</span>:<span class="number">.2</span>f&#125;</span> ms&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> every <span class="keyword">in</span> (<span class="number">10</span>, <span class="number">20</span>, <span class="number">50</span>):</span><br><span class="line">        stats = simulate_mcu_loop(</span><br><span class="line">            period, work, tx, <span class="literal">True</span>, every, <span class="number">5000</span>, rng</span><br><span class="line">        )</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  blocking every <span class="subst">&#123;every:3d&#125;</span> cycles: missed=&quot;</span></span><br><span class="line">              <span class="string">f&quot;<span class="subst">&#123;stats[<span class="string">&#x27;missed_ratio&#x27;</span>]:<span class="number">.3</span>f&#125;</span>&quot;</span></span><br><span class="line">              <span class="string">f&quot;  max_late=<span class="subst">&#123;stats[<span class="string">&#x27;max_lateness&#x27;</span>] * <span class="number">1e3</span>:<span class="number">.3</span>f&#125;</span> ms&quot;</span>)</span><br><span class="line">    dma = simulate_mcu_loop(period, work, tx, <span class="literal">False</span>, <span class="number">10</span>, <span class="number">5000</span>, rng)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;  DMA (non-blocking):          missed=&quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;dma[<span class="string">&#x27;missed_ratio&#x27;</span>]:<span class="number">.3</span>f&#125;</span>&quot;</span></span><br><span class="line">          <span class="string">f&quot;  max_late=<span class="subst">&#123;dma[<span class="string">&#x27;max_lateness&#x27;</span>] * <span class="number">1e3</span>:<span class="number">.3</span>f&#125;</span> ms&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> dma[<span class="string">&quot;missed_ratio&quot;</span>] == <span class="number">0.0</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;assert: non-blocking TX avoids deadline misses at 1 kHz&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">8N1 UART frame time for a 48-byte joint command:</span><br><span class="line">  baud=  115200:  6.250 ms/frame  max     160 Hz</span><br><span class="line">  baud=  460800:  1.562 ms/frame  max     640 Hz</span><br><span class="line">  baud=  921600:  0.781 ms/frame  max    1280 Hz</span><br><span class="line">  baud= 2000000:  0.360 ms/frame  max    2778 Hz</span><br><span class="line"></span><br><span class="line">6.22 MB image -&gt; 12150 fragments, 6.42 MB wire, 32.1 s at 2 Mbaud</span><br><span class="line"></span><br><span class="line">MCU loop period=1 ms, work=0.2 ms, feedback TX=7.64 ms</span><br><span class="line">  blocking every  10 cycles: missed=0.901  max_late=6.992 ms</span><br><span class="line">  blocking every  20 cycles: missed=0.450  max_late=7.011 ms</span><br><span class="line">  blocking every  50 cycles: missed=0.180  max_late=6.968 ms</span><br><span class="line">  DMA (non-blocking):          missed=0.000  max_late=0.000 ms</span><br><span class="line">assert: non-blocking TX avoids deadline misses at 1 kHz</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：115200 baud 下 72 字节的帧要 6.25 ms，最多 160 Hz；要 1 kHz 就得 921600（0.78 ms，1280 Hz）。6.22 MB 的图像分片后 6.42 MB 线上数据，2 Mbaud 要 32 秒——大消息不能走 MCU 链路。下半部分：1 ms 周期、0.2 ms 计算时间，阻塞发送 7.64 ms 的反馈时，每 10 个周期发一次会有 90.1% 的周期超时，最大迟到约 7 ms；每 50 个周期发一次也有 18% 超时；改用 DMA 后全部按时完成。<code>missed_ratio</code> 的规律与 3.2 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tx</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7.64</span></span></span></span></span> 一致：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span></span> 刚过阈值，但 0.2 ms 的计算抖动与 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 不对齐时仍会踩线。</p>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>先用 <code>micro_ros_agent</code> 的 verbose 日志确认握手</strong>：<code>ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -v6</code>；连不上时先查波特率、流控（RTS&#x2F;CTS）与 <code>ROS_DOMAIN_ID</code> 是否与 Agent 一致。</li>
+<li><strong>静态内存池在编译期配置</strong>：<code>colcon.meta</code> 或 <code>libmicroros.meta</code> 里设 <code>rmw_microxrcedds.max_nodes</code>、<code>max_publishers</code>、<code>max_subscribers</code>、<code>history</code>；池太小会在创建实体时返回 <code>RMW_RET_ERROR</code>，且往往没有清晰日志。</li>
+<li><strong>QoS 别用默认的 <code>reliable</code> 大历史</strong>：MCU 端 <code>reliable</code> 的重传缓冲按 <code>history</code> 分配；状态类话题用 <code>best_effort</code> + <code>keep_last(1)</code>，既省内存又省带宽。</li>
+<li><strong>时间戳同步必须做</strong>：<code>rmw_uros_sync_session()</code> 要在发布前调用，并定期重同步（晶振漂移约 20–50 ppm，1 小时后偏移 72–180 ms）；对时间对齐要求高的场景用 <code>rmw_uros_epoch_millis()</code> 而不是 <code>millis()</code>。</li>
+<li><strong>别在 MCU 上做动态内存分配</strong>：<code>rclc</code> 的 <code>rcl_allocator_t</code> 可以用 <code>rcl_get_default_allocator()</code>，但更稳妥的是自定义的静态分配器；<code>malloc</code> 在嵌入式堆上会碎片化。</li>
+<li><strong>看门狗与通信解耦</strong>：MCU 看门狗应在控制循环里喂，而不是在 <code>rclc_executor_spin</code> 里；主机失联时 MCU 应进入安全状态（零力矩&#x2F;保持位置），而不是继续执行最后一条速度命令。</li>
+<li><strong>串口 DMA 缓冲大小</strong>：至少能装下 2–3 帧；<code>write_cb</code> 必须立即返回已写字节数，不能阻塞等待发送完成；<code>read_cb</code> 用环形缓冲。</li>
+<li><strong>调试优先用 USB-CDC</strong>：STM32 的 USB-CDC 比 UART 桥接稳定且免去波特率问题；ESP32 用 Wi-Fi + UDP 时注意 <code>ROS_LOCALHOST_ONLY</code> 与多播发现。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>micro-ROS 让 MCU 成为原生 ROS 2 节点：<code>rclc/rcl</code> + <code>rmw_microxrcedds</code> + XRCE 客户端经串口&#x2F;UDP&#x2F;CAN 连接主机 Agent，由 Agent 代理 DDS 参与者。串口带宽决定了一切：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">frame</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>，115200 下 48 字节消息最多 160 Hz；大消息分片传输时间不可接受。发送必须非阻塞，否则 7.6 ms 的 UART 帧会让 1 ms 控制循环大量超时。MCU 只做采样、PID、看门狗等实时小段，主机做规划与学习，两层用 <code>/joint_states</code>、<code>/cmd_vel</code> 这类小消息耦合。下一步：在仿真中验证这套控制栈（01.07）。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-06-09-专属"><a href="#01-06-09-专属" class="headerlink" title="01.06.09 专属"></a>01.06.09 专属</h3><p><strong>官方文档</strong></p>
+<ul>
+<li>micro-ROS Documentation — <a target="_blank" rel="noopener" href="https://micro.ros.org/docs/overview/rtos/">https://micro.ros.org/docs/overview/rtos/</a></li>
+<li>micro-ROS Tutorials, <em>First micro-ROS Application on an RTOS</em> — <a target="_blank" rel="noopener" href="https://micro.ros.org/docs/tutorials/core/rtos_first_application/">https://micro.ros.org/docs/tutorials/core/rtos_first_application/</a></li>
+<li>micro-ROS Tutorials, <em>Setting up the micro-ROS Agent</em> — <a target="_blank" rel="noopener" href="https://micro.ros.org/docs/tutorials/core/agent/">https://micro.ros.org/docs/tutorials/core/agent/</a></li>
+<li>eProsima Micro XRCE-DDS — <a target="_blank" rel="noopener" href="https://micro-xrce-dds.docs.eprosima.com/">https://micro-xrce-dds.docs.eprosima.com</a></li>
+<li>micro-ROS GitHub — <a target="_blank" rel="noopener" href="https://github.com/micro-ROS/micro_ros_setup">https://github.com/micro-ROS/micro_ros_setup</a></li>
+</ul>
+<p><strong>论文与项目报告</strong></p>
+<ul>
+<li>micro-ROS 项目主页（论文与演讲列表）— <a target="_blank" rel="noopener" href="https://micro.ros.org/">https://micro.ros.org</a></li>
+<li>eProsima, <em>Micro XRCE-DDS: User Guide and Specification</em> — <a target="_blank" rel="noopener" href="https://micro-xrce-dds.docs.eprosima.com/">https://micro-xrce-dds.docs.eprosima.com</a></li>
+<li>S. Macenski, T. Foote, B. Gerkey, C. Lalancette, W. Woodall, “Robot Operating System 2: Design, architecture, and uses in the wild”, <em>Science Robotics</em>, 7(66), 2022.</li>
+</ul>
+<p><strong>教材</strong></p>
+<ul>
+<li>Giorgio C. Buttazzo, <em>Hard Real-Time Computing Systems</em>, 3rd ed., Springer, 2011 — 截止期、抖动与调度。</li>
+<li>Jane W. S. Liu, <em>Real-Time Systems</em>, Prentice Hall, 2000 — 周期性任务的时间分析。</li>
+<li>Kevin M. Lynch &amp; Frank C. Park, <em>Modern Robotics</em>, Cambridge University Press, 2017 — 数字控制与采样周期。</li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>micro-ROS Agent — <a target="_blank" rel="noopener" href="https://github.com/micro-ROS/micro-ROS-Agent">https://github.com/micro-ROS/micro-ROS-Agent</a></li>
+<li><code>rclc</code> — <a target="_blank" rel="noopener" href="https://github.com/ros2/rclc">https://github.com/ros2/rclc</a></li>
+<li><code>rmw_microxrcedds</code> — <a target="_blank" rel="noopener" href="https://github.com/micro-ROS/rmw-microxrcedds">https://github.com/micro-ROS/rmw-microxrcedds</a></li>
+<li>micro-ROS 示例（STM32 &#x2F; ESP32 &#x2F; Zephyr）— <a target="_blank" rel="noopener" href="https://github.com/micro-ROS/micro_ros_stm32cubemx_utils">https://github.com/micro-ROS/micro_ros_stm32cubemx_utils</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.01-ROS-2-%E6%9E%B6%E6%9E%84%EF%BC%9A%E8%8A%82%E7%82%B9%E3%80%81%E8%AF%9D%E9%A2%98%E3%80%81%E6%9C%8D%E5%8A%A1%E4%B8%8E-Action/" title="01.06.01 ROS 2 架构：节点、话题、服务与 Action">ROS 2 架构：节点、话题、服务与 Action</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.03-ros2_control-%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%8E%A7%E5%88%B6%E5%99%A8/" title="01.06.03 ros2_control 硬件接口与控制器">ros2_control 硬件接口与控制器</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.08-%E5%AE%9E%E6%97%B6%E6%80%A7%E4%B8%8E-DDS-%E8%B0%83%E4%BC%98/" title="01.06.08 实时性与 DDS 调优">实时性与 DDS 调优</a></li>
+<li><a href="/BlogNotes/2026/12/16/02-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6%E6%A0%B8%E5%BF%83/02.08-%E6%9C%BA%E6%9E%84%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8E%E7%A1%AC%E4%BB%B6/02.08.08-%E9%80%9A%E4%BF%A1%E6%80%BB%E7%BA%BF%EF%BC%9ACAN%E3%80%81CAN-FD%E3%80%81EtherCAT-%E4%B8%8E%E5%AE%9E%E6%97%B6%E4%BB%A5%E5%A4%AA%E7%BD%91/" title="02.08.08 通信总线：CAN、CAN-FD、EtherCAT 与实时以太网">通信总线：CAN、CAN-FD、EtherCAT 与实时以太网</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.09-micro-ROS-%E4%B8%8E%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8E%A5%E5%85%A5/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.09-micro-ROS-%E4%B8%8E%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8E%A5%E5%85%A5/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/">
+                                    <span class="chip bg-color">机器人软件栈</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/01.07.01-MuJoCo-%E6%A8%A1%E5%9E%8B-XML-%E4%B8%8E%E6%8E%A5%E8%A7%A6%E5%8F%82%E6%95%B0%E8%AF%A6%E8%A7%A3/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/5.jpg" class="responsive-img" alt="01.07.01 MuJoCo 模型 XML 与接触参数详解">
+                        
+                        <span class="card-title">01.07.01 MuJoCo 模型 XML 与接触参数详解</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-07-%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/" class="post-category">
+                                    01.07 仿真与可视化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E4%BB%BF%E7%9C%9F%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96/">
+                        <span class="chip bg-color">仿真与可视化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.08-%E5%AE%9E%E6%97%B6%E6%80%A7%E4%B8%8E-DDS-%E8%B0%83%E4%BC%98/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/10.jpg" class="responsive-img" alt="01.06.08 实时性与 DDS 调优">
+                        
+                        <span class="card-title">01.06.08 实时性与 DDS 调优</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/" class="post-category">
+                                    01.06 机器人软件栈
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/">
+                        <span class="chip bg-color">机器人软件栈</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,1324 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.01.03 Shell 脚本、环境变量与 dotfiles 管理, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.01.03 Shell 脚本、环境变量与 dotfiles 管理 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.01.03 Shell 脚本、环境变量与 dotfiles 管理</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">01.01 环境与操作系统</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                                <span class="chip bg-color">环境与操作系统</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                01.01 环境与操作系统
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.01 环境与操作系统</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>机器人项目的入口几乎总是一个 shell 脚本：<code>source /opt/ros/humble/setup.bash</code>、激活 conda、设 <code>ROS_DOMAIN_ID</code>、启动 <code>ros2 launch</code>。脚本写不对，就会出现”终端里能跑、CI 上不行、换个用户又不行”的幽灵问题。本文把三件事讲成一套可推理的模型：<strong>环境变量的来源优先级</strong>（系统 → 登录 shell → 交互 shell → 脚本内联）、<strong>PATH 查找的顺序语义</strong>、以及 <strong>dotfiles 的模块化加载</strong>。并用一个 90 行的纯标准库 Python 模拟器验证 <code>$&#123;VAR:-default&#125;</code>、<code>$&#123;VAR#prefix&#125;</code>、<code>PATH</code> 查找与加载顺序。</p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>决定什么</th>
+<th>典型失败现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>环境继承</td>
+<td>子进程看到哪些变量</td>
+<td><code>cron</code>&#x2F;systemd 下找不到 <code>conda</code></td>
+</tr>
+<tr>
+<td><code>PATH</code> 顺序</td>
+<td>同名命令取哪一个</td>
+<td>系统 <code>python3</code> 抢在 conda 前面</td>
+</tr>
+<tr>
+<td>dotfiles 顺序</td>
+<td>后加载覆盖先加载</td>
+<td><code>.bashrc</code> 在非交互 shell 不执行</td>
+</tr>
+<tr>
+<td><code>source</code> vs 执行</td>
+<td>子 shell 是否回传变量</td>
+<td>脚本里 <code>export</code> 后父 shell 没变</td>
+</tr>
+<tr>
+<td><code>set -euo pipefail</code></td>
+<td>出错是否继续</td>
+<td>失败被吞掉、变量为空导致 <code>rm -rf</code></td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>一个典型的人形机器人开发仓库会有这样的启动流程：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 终端 A：仿真</span></span><br><span class="line"><span class="built_in">source</span> /opt/ros/humble/setup.bash</span><br><span class="line">conda activate rl_env</span><br><span class="line"><span class="built_in">export</span> ROS_DOMAIN_ID=42</span><br><span class="line">python -m sim.launch --cfg configs/walk.yaml</span><br></pre></td></tr></table></figure>
+
+<p>这五行涉及四个独立机制，任何一环错位就会出现”玄学 bug”：</p>
+<ol>
+<li><strong><code>source</code> 与子 shell</strong>：<code>bash script.sh</code> 里 <code>export PATH=...</code> 只影响那个子 shell，父终端看不到；而 <code>source setup.bash</code> 就在当前 shell 里改环境。ROS 2 的 <code>setup.bash</code> 必须 <code>source</code>，原因就在这里。</li>
+<li><strong>登录 shell 与交互 shell</strong>：<code>ssh host &#39;cmd&#39;</code> 启动的是非交互、非登录 shell，Bash 只读 <code>$BASH_ENV</code>（若设置），<strong>不读</strong> <code>~/.bashrc</code>；而 Ubuntu 的 <code>~/.bashrc</code> 开头又有”非交互直接 return”的保护。于是”SSH 进去手动跑没问题，<code>ssh host python ...</code> 说 <code>conda: command not found</code>“。</li>
+<li><strong>PATH 顺序</strong>：<code>which python3</code> 的结果取决于 <code>PATH</code> 里目录的先后。人在终端里手动 <code>conda activate</code> 后一切正常，CI 里环境变量没按同样顺序拼接就翻车。</li>
+<li><strong>dotfiles 的层级</strong>：<code>.bash_profile</code> &#x2F; <code>.profile</code> &#x2F; <code>.bashrc</code> &#x2F; <code>.bash_aliases</code> &#x2F; <code>.inputrc</code> 各自负责什么、谁 source 谁，各个发行版的默认骨架不同，手改时很容易把加载链弄断。</li>
+</ol>
+<p>本文的目标是给出一条可以<strong>手工验证</strong>的规则：在给定一组环境变量与一份 PATH 的情况下，能预测某个命令会落到哪个文件、某条 <code>$&#123;X:-y&#125;</code> 会展开成什么。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-环境块（environment-block）"><a href="#2-1-环境块（environment-block）" class="headerlink" title="2.1 环境块（environment block）"></a>2.1 环境块（environment block）</h4><p>每个进程持有一张从名字到字符串的映射 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6887em;"></span><span class="mord"><span class="mord">Σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇀</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6887em;"></span><span class="mord"><span class="mord">Σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span>（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6887em;"></span><span class="mord"><span class="mord">Σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span> 为所有字符串；名字一般限制为 <code>[A-Za-z_][A-Za-z0-9_]*</code>）。进程创建子进程时，内核复制一份 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span> 给子进程；子进程对 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span> 的修改<strong>不影响父进程</strong>。这可以写成：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">child</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">parent</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord cjk_fallback">的副本</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">child </span><span class="mord cjk_fallback">的修改</span><span class="mord"> </span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">parent</span></span><span class="mord">.</span></span></span></span></span></div>
+<p><code>export</code> 只决定”变量是否进入 <code>execve</code> 的参数列表（即环境块）”，<code>X=1</code> 不带 <code>export</code> 只是 shell 内部变量，二者有本质区别：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord text"><span class="mord cjk_fallback">环境变量</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊂</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">shell </span><span class="mord cjk_fallback">变量</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">未</span><span class="mord"> export</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mord"><span class="mrel">∈</span></span><span class="mord katex-vbox"><span class="katex-thinbox"><span class="llap"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="katex-inner"><span class="mord"><span class="mord">/</span><span class="mspace" style="margin-right:0.0556em;"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">child</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p><code>source file</code> 等价于把 <code>file</code> 的文本在当前 shell 解析执行，即 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord text"><span class="mord">exec</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">shell</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord text"><span class="mord">file</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span></span>；而 <code>bash file</code> 是 fork 一个新 shell 执行后再退出，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span> 不变。</p>
+<h4 id="2-2-PATH-查找"><a href="#2-2-PATH-查找" class="headerlink" title="2.2 PATH 查找"></a>2.2 PATH 查找</h4><p><code>PATH</code> 是冒号分隔的目录列表 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。执行命令 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span> 时，shell 依次在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 中查找可执行文件 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal">c</span></span></span></span></span>。若找到，则取<strong>第一个</strong>满足”普通文件 + 有 <code>x</code> 位”的那个：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">resolve</span></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.4777em;vertical-align:-0.7277em;"></span><span class="mop">ar<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3723em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7277em;"><span></span></span></span></span></span><span class="mopen">{</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.06em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">is_exec</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal">c</span><span class="mclose">)}</span><span class="mord">.</span></span></span></span></span></div>
+<p>空项（<code>::</code>）按 POSIX 语义表示当前目录 <code>.</code>，这是安全隐患，因此现代 shell 在 <code>PATH</code> 空项处通常忽略或报错。<code>hash</code> 表（bash 的 <code>hash</code> 命令）缓存了上次解析结果：在 PATH 中间插入新目录后，已 hash 过的命令仍指向旧路径，必须 <code>hash -r</code> 或重开 shell——这正是”conda 装了新工具却 <code>which</code> 到旧路径”的原因。</p>
+<h4 id="2-3-参数展开语法"><a href="#2-3-参数展开语法" class="headerlink" title="2.3 参数展开语法"></a>2.3 参数展开语法</h4><p>shell 的参数展开是一组<strong>模式匹配函数</strong>，LaTeX 记号可以写得很紧凑。</p>
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>语义（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> 为变量值，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span> 为词）</th>
+<th>例子（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9167em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">/opt/ros/humble</span></span></span></span></span></span>）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>$&#123;v&#125;</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> 本身</td>
+<td><code>/opt/ros/humble</code></td>
+</tr>
+<tr>
+<td><code>$&#123;v:-w&#125;</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> 非空则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span>，否则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span></td>
+<td>定值</td>
+</tr>
+<tr>
+<td><code>$&#123;v-w&#125;</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> <strong>未设置</strong>则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span>（空串仍用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span>）</td>
+<td>定值</td>
+</tr>
+<tr>
+<td><code>$&#123;v:=w&#125;</code></td>
+<td>同 <code>:-</code>，且未设置时<strong>赋值</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span></td>
+<td>定值</td>
+</tr>
+<tr>
+<td><code>$&#123;v:+w&#125;</code></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> 非空则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span>，否则空</td>
+<td><code>extra</code></td>
+</tr>
+<tr>
+<td><code>$&#123;v#w&#125;</code> &#x2F; <code>$&#123;v##w&#125;</code></td>
+<td>删除最短 &#x2F; 最长<strong>前缀</strong>匹配 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span></td>
+<td><code>humble</code></td>
+</tr>
+<tr>
+<td><code>$&#123;v%w&#125;</code> &#x2F; <code>$&#123;v%%w&#125;</code></td>
+<td>删除最短 &#x2F; 最长<strong>后缀</strong>匹配 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span></td>
+<td><code>/opt/ros</code></td>
+</tr>
+<tr>
+<td><code>$&#123;v/a/b&#125;</code>（bash）</td>
+<td>替换第一处 &#x2F; 全部（<code>//</code>）</td>
+<td>bash 扩展</td>
+</tr>
+<tr>
+<td><code>$&#123;#v&#125;</code></td>
+<td>字符串长度</td>
+<td><code>14</code></td>
+</tr>
+</tbody></table>
+<p>前缀&#x2F;后缀删除的形式化定义：令 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span> 是 glob 模式，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">pm</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span></span></span></span></span> 为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> 的所有在其开头匹配 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span> 的前缀集合、<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">sm</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span></span></span></span></span> 为所有结尾匹配 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span> 的后缀集合，则</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord texttt">${v#w}</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0247em;vertical-align:-0.8747em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord"><span class="mord"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.15em;"><span style="top:-3.15em;"><span class="pstrut" style="height:3.8em;"></span><span style="width:0.333em;height:1.8em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.8em" viewBox="0 0 333 1800"><path d="M145 15 v585 v600 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-600 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.65em;"><span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:-0.1747em;"><span style="top:-2.0003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∣</span><span class="mord text mtight"><span class="mord mtight">shortest </span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mord mathrm mtight">pm</span></span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mclose mtight">)</span><span class="mord mtight">∣</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8747em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">${v%w}</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0247em;vertical-align:-0.8747em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord"><span class="mord"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.15em;"><span style="top:-3.15em;"><span class="pstrut" style="height:3.8em;"></span><span style="width:0.333em;height:1.8em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.8em" viewBox="0 0 333 1800"><path d="M145 15 v585 v600 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-600 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.65em;"><span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:-0.1747em;"><span style="top:-2.0003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∣</span><span class="mord text mtight"><span class="mord mtight">shortest </span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mord mathrm mtight">sm</span></span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mclose mtight">)</span><span class="mord mtight">∣</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8747em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>这一组展开在脚本里用来写”稳健的默认值”：<code>$&#123;ROS_DISTRO:-humble&#125;</code>、<code>$&#123;CUDA_HOME:-/usr/local/cuda&#125;</code>、<code>$&#123;WS:?WS must be set&#125;</code>（<code>$&#123;v:?msg&#125;</code> 未设置时直接报错退出）。</p>
+<h4 id="2-4-dotfiles-的加载次序"><a href="#2-4-dotfiles-的加载次序" class="headerlink" title="2.4 dotfiles 的加载次序"></a>2.4 dotfiles 的加载次序</h4><p>不同 shell 启动类型读取不同文件（以 Bash 的默认骨架为准）：</p>
+<table>
+<thead>
+<tr>
+<th>启动类型</th>
+<th>读哪些文件</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登录 shell（login）</td>
+<td><code>/etc/profile</code> → <code>~/.bash_profile</code>（若不存在则 <code>~/.bash_login</code> → <code>~/.profile</code>）</td>
+<td>图形登录、<code>ssh -l</code> 交互登录</td>
+</tr>
+<tr>
+<td>交互非登录 shell</td>
+<td><code>~/.bashrc</code></td>
+<td>打开终端标签页</td>
+</tr>
+<tr>
+<td>非交互、非登录</td>
+<td><strong>只读</strong> <code>$BASH_ENV</code> 指向的文件（若设置）</td>
+<td><code>ssh host &#39;cmd&#39;</code>、CI</td>
+</tr>
+<tr>
+<td>非交互、登录</td>
+<td><code>~/.bash_profile</code></td>
+<td><code>ssh host &#39;bash -l -c cmd&#39;</code></td>
+</tr>
+<tr>
+<td>以 <code>sh</code> 调用</td>
+<td><code>/etc/profile</code>、<code>~/.profile</code></td>
+<td>部分容器的 <code>sh -c</code></td>
+</tr>
+</tbody></table>
+<p>因此推荐骨架是：</p>
+<ul>
+<li><code>~/.bash_profile</code> <strong>只做一件事</strong>：<code>if [ -f ~/.bashrc ]; then . ~/.bashrc; fi</code>（并把登录专有内容如 <code>PATH</code> 拼接放在它的前后）。</li>
+<li><code>~/.bashrc</code> 的交互保护放在最前面：<code>case $- in *i*) ;; *) return;; esac</code>。</li>
+<li>非交互需要时显式设 <code>BASH_ENV=$HOME/.bash_env</code>，里面只放 <code>PATH</code>、<code>conda</code> 初始化等<strong>非交互也需要的</strong>变量，不放 alias&#x2F;prompt。</li>
+<li>机器特定内容拆到 <code>~/.bashrc.local</code>（被 <code>.gitignore</code>），dotfiles 仓库只追踪通用部分；用 GNU Stow 以符号链接把 <code>dotfiles/bash/.bashrc</code> 链到 <code>~/.bashrc</code>。</li>
+</ul>
+<h4 id="2-5-严格模式与退出码"><a href="#2-5-严格模式与退出码" class="headerlink" title="2.5 严格模式与退出码"></a>2.5 严格模式与退出码</h4><p><code>set -euo pipefail</code> 的组合语义：</p>
+<ul>
+<li><code>-e</code>：任何命令返回非零（除非在 <code>if</code>&#x2F;<code>while</code> 条件、<code>&amp;&amp;</code>&#x2F;<code>||</code> 左操作数、<code>!</code> 取反中）立即退出；</li>
+<li><code>-u</code>：展开未设置变量时报错退出（<code>$&#123;v:-x&#125;</code> 可豁免）；</li>
+<li><code>pipefail</code>：管道 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 的退出码为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord text"><span class="mord">exit</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span> 中<strong>最后一个非零</strong>，而不是只取 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 的。即<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">status</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">last nonzero</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">status</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">status</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mord">.</span></span></span></span></span></div>
+</li>
+</ul>
+<p>注意 <code>-e</code> 在函数、命令替换、<code>||</code> 右侧里有各种例外，不能把它当作语言的异常机制；关键步骤仍应显式 <code>|| exit 1</code>。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-变量展开的求值顺序"><a href="#3-1-变量展开的求值顺序" class="headerlink" title="3.1 变量展开的求值顺序"></a>3.1 变量展开的求值顺序</h4><p>对一条简单命令，Bash 的展开顺序固定为：花括号展开 → 波浪号展开 → 参数&#x2F;变量展开 → 命令替换 → 算术展开 → 分词（word splitting）→ 路径名展开（glob）→ 引号移除。与我们相关的是中间两步，写成复合：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">result</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord text"><span class="mord">glob</span></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord text"><span class="mord">split</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">expand</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">vars</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">text</span></span><span class="mclose">)))</span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>次序的含义是：参数展开发生在分词<strong>之前</strong>，所以一个值里含空格会在分词时裂成多个词——<code>$var</code> 不带引号会被拆，<code>&quot;$var&quot;</code> 不会。这解释了脚本里为什么必须 <code>&quot;$var&quot;</code>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord texttt">for f in $files</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">split</span></span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">值</span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">for f in &quot;$files&quot;</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord text"><span class="mord cjk_fallback">值</span></span><span class="mclose">]</span><span class="mord">.</span></span></span></span></span></div>
+<p>同理，<code>$&#123;v#w&#125;</code> 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span> 本身在模式位置还会再做波浪号与参数展开，而 <strong>不做</strong> 分词。</p>
+<h4 id="3-2-PATH-查找算法"><a href="#3-2-PATH-查找算法" class="headerlink" title="3.2 PATH 查找算法"></a>3.2 PATH 查找算法</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">resolve(cmd):</span><br><span class="line">  if cmd contains &#x27;/&#x27;: return cmd if is_exec(cmd) else NOT_FOUND</span><br><span class="line">  for dir in split(PATH, &#x27;:&#x27;):</span><br><span class="line">      p = dir + &#x27;/&#x27; + cmd</span><br><span class="line">      if is_exec(p): return p</span><br><span class="line">  return NOT_FOUND</span><br></pre></td></tr></table></figure>
+
+<p><code>safe_path()</code> 的绝活动作：<code>PATH=&quot;$HOME/bin:$PATH&quot;</code> 是”前置”，<code>export PATH=&quot;$PATH:$HOME/bin&quot;</code> 是”后置”。前者会<strong>遮蔽</strong>系统命令（比如你放了一个 <code>python</code> 脚本在 <code>~/bin</code>，所有 <code>python</code> 调用都变成它）；团队脚本里应该用绝对路径调用解释器（<code>&quot;$CONDA_PREFIX/bin/python&quot;</code>），而不是依赖 PATH。</p>
+<h4 id="3-3-示意图：一次非交互-SSH-命令的环境来源"><a href="#3-3-示意图：一次非交互-SSH-命令的环境来源" class="headerlink" title="3.3 示意图：一次非交互 SSH 命令的环境来源"></a>3.3 示意图：一次非交互 SSH 命令的环境来源</h4><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="e1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+    <marker id="e2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect x="16" y="20" width="150" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="28" y="42" font-size="12" fill="#1e3a8a">sshd 启动时的 E</text>
+  <text x="28" y="58" font-size="11" fill="#475467">系统默认 PATH</text>
+  <rect x="200" y="20" width="180" height="48" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="212" y="40" font-size="12" fill="#92400e">ssh host 'python -m sim'</text>
+  <text x="212" y="56" font-size="11" fill="#92400e">非交互 · 非登录 · 不读 .bashrc</text>
+  <rect x="200" y="92" width="180" height="48" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="212" y="114" font-size="12" fill="#065f46">若设置 BASH_ENV：读它</text>
+  <text x="212" y="130" font-size="11" fill="#475467">只保留 export，不写 alias</text>
+  <rect x="200" y="164" width="180" height="48" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="212" y="186" font-size="12" fill="#065f46">bash -l -c 'python -m sim'</text>
+  <text x="212" y="202" font-size="11" fill="#475467">读 .bash_profile → .bashrc</text>
+  <rect x="430" y="20" width="230" height="48" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="442" y="42" font-size="12" fill="#1e3a8a">PATH = /usr/local/sbin:/usr/bin:…</text>
+  <text x="442" y="58" font-size="11" fill="#475467">不含 conda，python 指向 /usr/bin</text>
+  <rect x="430" y="92" width="230" height="48" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="442" y="114" font-size="12" fill="#1e3a8a">PATH 前置 $HOME/miniconda3/bin</text>
+  <text x="442" y="130" font-size="11" fill="#475467">+ conda activate 的内容</text>
+  <rect x="430" y="164" width="230" height="48" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="442" y="186" font-size="12" fill="#1e3a8a">source setup.bash 改 PATH</text>
+  <text x="442" y="202" font-size="11" fill="#475467">后加载者优先：后置则被遮蔽</text>
+  <line x1="166" y1="44" x2="200" y2="44" stroke="#2563eb" stroke-width="1.5" marker-end="url(#e1)"/>
+  <line x1="380" y1="44" x2="430" y2="44" stroke="#2563eb" stroke-width="1.5" marker-end="url(#e1)"/>
+  <line x1="380" y1="116" x2="430" y2="116" stroke="#0f766e" stroke-width="1.5" marker-end="url(#e2)"/>
+  <line x1="380" y1="188" x2="430" y2="188" stroke="#0f766e" stroke-width="1.5" marker-end="url(#e2)"/>
+  <text x="16" y="250" font-size="12" fill="#475467">结论：ssh 非交互命令默认只拿到 sshd 的环境；要拿到与登录一致的环境，</text>
+  <text x="16" y="270" font-size="12" fill="#475467">用 bash -l -c，或显式设置 BASH_ENV / 在脚本里 source 所需文件。</text>
+</svg>
+
+<h4 id="3-4-最小解析器的设计"><a href="#3-4-最小解析器的设计" class="headerlink" title="3.4 最小解析器的设计"></a>3.4 最小解析器的设计</h4><p>为了自己验证这些规则，写一个只覆盖”参数展开 + PATH 查找”的子集解释器：输入一行含 <code>$VAR</code>、<code>$&#123;VAR:-w&#125;</code>、<code>$&#123;VAR#p&#125;</code>、<code>$&#123;VAR##p&#125;</code>、<code>&quot;...&quot;</code> 的文本与一个变量字典，输出展开后的词列表；再给一份 <code>PATH</code> 与一个”目录→文件集”的映射，输出解析到的绝对路径。这已足够把 2.2、2.3 两节的公式与 shell 行为对齐。</p>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;A tiny shell-expander simulator: $&#123;VAR:-w&#125;, $&#123;VAR#p&#125;, PATH lookup.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> fnmatch</span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"></span><br><span class="line">VAR_RE = re.<span class="built_in">compile</span>(</span><br><span class="line">    <span class="string">r&quot;\$\&#123;([A-Za-z_][A-Za-z0-9_]*)(?:(:?)(##|%%|#|%|\+|\-))?([^&#125;]*)\&#125;&quot;</span>)</span><br><span class="line">NAME_RE = re.<span class="built_in">compile</span>(<span class="string">r&quot;[A-Za-z_][A-Za-z0-9_]*&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">apply_op</span>(<span class="params">val: <span class="built_in">str</span> | <span class="literal">None</span>, op: <span class="built_in">str</span> | <span class="literal">None</span>, word: <span class="built_in">str</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Apply one parameter-expansion operator to a possibly unset value.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> op <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">return</span> val <span class="keyword">or</span> <span class="string">&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> op <span class="keyword">in</span> (<span class="string">&quot;-&quot;</span>, <span class="string">&quot;:-&quot;</span>):</span><br><span class="line">        <span class="keyword">if</span> op == <span class="string">&quot;:-&quot;</span>:</span><br><span class="line">            <span class="keyword">return</span> val <span class="keyword">if</span> val <span class="keyword">else</span> word</span><br><span class="line">        <span class="keyword">return</span> word <span class="keyword">if</span> val <span class="keyword">is</span> <span class="literal">None</span> <span class="keyword">else</span> val</span><br><span class="line">    <span class="keyword">if</span> op <span class="keyword">in</span> (<span class="string">&quot;+&quot;</span>, <span class="string">&quot;:+&quot;</span>):</span><br><span class="line">        ok = <span class="built_in">bool</span>(val) <span class="keyword">if</span> op == <span class="string">&quot;:+&quot;</span> <span class="keyword">else</span> val <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">        <span class="keyword">return</span> word <span class="keyword">if</span> ok <span class="keyword">else</span> <span class="string">&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> val <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> op <span class="keyword">in</span> (<span class="string">&quot;#&quot;</span>, <span class="string">&quot;##&quot;</span>):</span><br><span class="line">        sizes = [k <span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(<span class="built_in">len</span>(val) + <span class="number">1</span>)</span><br><span class="line">                 <span class="keyword">if</span> fnmatch.fnmatchcase(val[:k], word)]</span><br><span class="line">        cut = <span class="built_in">min</span>(sizes) <span class="keyword">if</span> op == <span class="string">&quot;#&quot;</span> <span class="keyword">else</span> <span class="built_in">max</span>(sizes)</span><br><span class="line">        <span class="keyword">return</span> val[cut:]</span><br><span class="line">    <span class="keyword">if</span> op <span class="keyword">in</span> (<span class="string">&quot;%&quot;</span>, <span class="string">&quot;%%&quot;</span>):</span><br><span class="line">        sizes = [k <span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(<span class="built_in">len</span>(val) + <span class="number">1</span>)</span><br><span class="line">                 <span class="keyword">if</span> fnmatch.fnmatchcase(val[<span class="built_in">len</span>(val) - k:], word)]</span><br><span class="line">        cut = <span class="built_in">min</span>(sizes) <span class="keyword">if</span> op == <span class="string">&quot;%&quot;</span> <span class="keyword">else</span> <span class="built_in">max</span>(sizes)</span><br><span class="line">        <span class="keyword">return</span> val[:<span class="built_in">len</span>(val) - cut]</span><br><span class="line">    <span class="keyword">raise</span> ValueError(<span class="string">f&quot;unsupported operator: <span class="subst">&#123;op&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">expand_word</span>(<span class="params">text: <span class="built_in">str</span>, env: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">str</span>]</span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Expand $VAR and the supported $&#123;VAR&lt;op&gt;&lt;word&gt;&#125; forms in text.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        text: Input fragment, e.g. &#x27;$&#123;WS:-/tmp&#125;/file&#x27;.</span></span><br><span class="line"><span class="string">        env: Mapping from variable name to value.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        The expanded string (no word splitting, no globbing).</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    out, i = [], <span class="number">0</span></span><br><span class="line">    <span class="keyword">while</span> i &lt; <span class="built_in">len</span>(text):</span><br><span class="line">        <span class="keyword">if</span> text.startswith(<span class="string">&quot;$&#123;&quot;</span>, i):</span><br><span class="line">            m = VAR_RE.<span class="keyword">match</span>(text, i)</span><br><span class="line">            <span class="keyword">if</span> m:</span><br><span class="line">                name, colon, sym, word = m.groups()</span><br><span class="line">                op = <span class="literal">None</span> <span class="keyword">if</span> sym <span class="keyword">is</span> <span class="literal">None</span> <span class="keyword">else</span> <span class="string">f&quot;<span class="subst">&#123;colon&#125;</span><span class="subst">&#123;sym&#125;</span>&quot;</span></span><br><span class="line">                out.append(apply_op(env.get(name), op, word))</span><br><span class="line">                i = m.end()</span><br><span class="line">                <span class="keyword">continue</span></span><br><span class="line">        <span class="keyword">if</span> text[i] == <span class="string">&quot;$&quot;</span>:</span><br><span class="line">            m = NAME_RE.<span class="keyword">match</span>(text, i + <span class="number">1</span>)</span><br><span class="line">            <span class="keyword">if</span> m:</span><br><span class="line">                out.append(env.get(m.group(<span class="number">0</span>), <span class="string">&quot;&quot;</span>))</span><br><span class="line">                i = <span class="number">1</span> + m.end()</span><br><span class="line">                <span class="keyword">continue</span></span><br><span class="line">        out.append(text[i])</span><br><span class="line">        i += <span class="number">1</span></span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;&quot;</span>.join(out)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">resolve</span>(<span class="params">cmd: <span class="built_in">str</span>, path: <span class="built_in">str</span>,</span></span><br><span class="line"><span class="params">            fs: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">set</span>[<span class="built_in">str</span>]]</span>) -&gt; <span class="built_in">str</span> | <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the first PATH entry containing cmd, or None.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">for</span> d <span class="keyword">in</span> path.split(<span class="string">&quot;:&quot;</span>):</span><br><span class="line">        <span class="keyword">if</span> d <span class="keyword">and</span> cmd <span class="keyword">in</span> fs.get(d, <span class="built_in">set</span>()):</span><br><span class="line">            <span class="keyword">return</span> <span class="string">f&quot;<span class="subst">&#123;d&#125;</span>/<span class="subst">&#123;cmd&#125;</span>&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    env = &#123;<span class="string">&quot;ROS_DISTRO&quot;</span>: <span class="string">&quot;humble&quot;</span>, <span class="string">&quot;WS&quot;</span>: <span class="string">&quot;/home/pi/ws&quot;</span>, <span class="string">&quot;EMPTY&quot;</span>: <span class="string">&quot;&quot;</span>&#125;</span><br><span class="line">    cases = [<span class="string">&quot;$ROS_DISTRO&quot;</span>, <span class="string">&quot;$&#123;ROS_DISTRO:-foxy&#125;&quot;</span>, <span class="string">&quot;$&#123;MISSING:-foxy&#125;&quot;</span>,</span><br><span class="line">             <span class="string">&quot;$&#123;MISSING-foxy&#125;&quot;</span>, <span class="string">&quot;$&#123;EMPTY:-foxy&#125;&quot;</span>, <span class="string">&quot;$&#123;EMPTY-foxy&#125;&quot;</span>,</span><br><span class="line">             <span class="string">&quot;$&#123;WS:+extra&#125;&quot;</span>, <span class="string">&quot;$&#123;MISSING:+extra&#125;&quot;</span>,</span><br><span class="line">             <span class="string">&quot;$&#123;WS%/ws&#125;&quot;</span>, <span class="string">&quot;$&#123;WS##*/&#125;&quot;</span>, <span class="string">&quot;$&#123;ROS_DISTRO%?&#125;&quot;</span>,</span><br><span class="line">             <span class="string">&quot;$&#123;WS%/ws&#125;/src&quot;</span>]</span><br><span class="line">    <span class="keyword">for</span> c <span class="keyword">in</span> cases:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;c:24s&#125;</span> -&gt; <span class="subst">&#123;expand_word(c, env)!r&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    path = <span class="string">&quot;/usr/local/bin:/usr/bin:/home/pi/miniconda3/bin&quot;</span></span><br><span class="line">    fs = &#123;<span class="string">&quot;/usr/local/bin&quot;</span>: &#123;<span class="string">&quot;pip&quot;</span>&#125;,</span><br><span class="line">          <span class="string">&quot;/usr/bin&quot;</span>: &#123;<span class="string">&quot;python3&quot;</span>, <span class="string">&quot;git&quot;</span>&#125;,</span><br><span class="line">          <span class="string">&quot;/home/pi/miniconda3/bin&quot;</span>: &#123;<span class="string">&quot;python&quot;</span>, <span class="string">&quot;therm&quot;</span>, <span class="string">&quot;pip&quot;</span>&#125;&#125;</span><br><span class="line">    <span class="keyword">for</span> cmd <span class="keyword">in</span> [<span class="string">&quot;python3&quot;</span>, <span class="string">&quot;python&quot;</span>, <span class="string">&quot;pip&quot;</span>, <span class="string">&quot;therm&quot;</span>, <span class="string">&quot;nvcc&quot;</span>]:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;which <span class="subst">&#123;cmd:7s&#125;</span> -&gt; <span class="subst">&#123;resolve(cmd, path, fs)&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Word splitting: unquoted $var with spaces becomes 3 words.</span></span><br><span class="line">    raw = expand_word(<span class="string">&quot;$SPLIT&quot;</span>, &#123;<span class="string">&quot;SPLIT&quot;</span>: <span class="string">&quot;a b c&quot;</span>&#125;)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;unquoted split -&gt;&quot;</span>, raw.split(), <span class="string">&quot; quoted -&gt;&quot;</span>, [raw])</span><br><span class="line"></span><br><span class="line">    <span class="comment"># An unsupported operator must fail loudly, not silently pass through.</span></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        expand_word(<span class="string">&quot;$&#123;WS:0:3&#125;&quot;</span>, env)</span><br><span class="line">    <span class="keyword">except</span> ValueError <span class="keyword">as</span> err:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;unsupported op -&gt;&quot;</span>, err)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">$ROS_DISTRO              -&gt; &#x27;humble&#x27;</span><br><span class="line">$&#123;ROS_DISTRO:-foxy&#125;      -&gt; &#x27;humble&#x27;</span><br><span class="line">$&#123;MISSING:-foxy&#125;         -&gt; &#x27;foxy&#x27;</span><br><span class="line">$&#123;MISSING-foxy&#125;          -&gt; &#x27;foxy&#x27;</span><br><span class="line">$&#123;EMPTY:-foxy&#125;           -&gt; &#x27;foxy&#x27;</span><br><span class="line">$&#123;EMPTY-foxy&#125;            -&gt; &#x27;&#x27;</span><br><span class="line">$&#123;WS:+extra&#125;             -&gt; &#x27;extra&#x27;</span><br><span class="line">$&#123;MISSING:+extra&#125;        -&gt; &#x27;&#x27;</span><br><span class="line">$&#123;WS%/ws&#125;                -&gt; &#x27;/home/pi&#x27;</span><br><span class="line">$&#123;WS##*/&#125;                -&gt; &#x27;ws&#x27;</span><br><span class="line">$&#123;ROS_DISTRO%?&#125;          -&gt; &#x27;humbl&#x27;</span><br><span class="line">$&#123;WS%/ws&#125;/src            -&gt; &#x27;/home/pi/src&#x27;</span><br><span class="line">which python3 -&gt; /usr/bin/python3</span><br><span class="line">which python  -&gt; /home/pi/miniconda3/bin/python</span><br><span class="line">which pip     -&gt; /usr/local/bin/pip</span><br><span class="line">which therm   -&gt; /home/pi/miniconda3/bin/therm</span><br><span class="line">which nvcc    -&gt; None</span><br><span class="line">unquoted split -&gt; [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]  quoted -&gt; [&#x27;a b c&#x27;]</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li><code>$&#123;EMPTY:-foxy&#125;</code> 与 <code>$&#123;EMPTY-foxy&#125;</code> 的差别验证了 2.3 节的定义：<code>:-</code> 把<strong>空串</strong>也视为”没有”并回退到默认值，而 <code>-</code> 只在变量<strong>未设置</strong>时才回退。<code>$&#123;MISSING:+extra&#125;</code> 返回空串、<code>$&#123;WS:+extra&#125;</code> 返回 <code>extra</code>，与”非空才替换为 word”一致。</li>
+<li><code>$&#123;WS##*/&#125;</code> 删除最长前缀 <code>*/</code> 得到 <code>ws</code>（basename 的写法），<code>$&#123;WS%/ws&#125;</code> 删除后缀 <code>/ws</code> 得到 <code>/home/pi</code>，<code>$&#123;ROS_DISTRO%?&#125;</code> 删掉末尾单个字符得到 <code>humbl</code>；<code>$&#123;WS%/ws&#125;/src</code> 说明展开结果还能和字面量拼接。<code>$&#123;WS:0:3&#125;</code> 是 bash 的子串语法，不在本模拟器支持的算子里，按设计抛 <code>ValueError</code> 而不是原样通过——这给脚本作者一个提醒：<strong>POSIX sh 没有这个语法</strong>，<code>#!/bin/sh</code> 脚本里不能用。</li>
+<li>PATH 查找结果：虽然 <code>dict</code> 里 <code>/usr/local/bin</code> 排在第一位，但那里只有 <code>pip</code>，所以 <code>pip</code> 解析到 <code>/usr/local/bin/pip</code>——<strong>前置目录里只要有一个同名文件就会遮蔽后面的</strong>；<code>python3</code> 落在 <code>/usr/bin</code>（conda 里只有 <code>python</code>，没有 <code>python3</code> 这个文件名），这正是”<code>python3</code> 跑的是系统的、<code>python</code> 跑的是 conda 的”这类混乱的根源；<code>therm</code> 只存在于 conda 目录所以正确命中；<code>nvcc</code> 返回 <code>None</code> 即 <code>command not found</code>。</li>
+<li>最后两行演示分词：展开后的字符串 <code>a b c</code> 若不加引号会裂成 3 个词，加双引号保持 1 个——脚本里的 <code>&quot;$var&quot;</code> 不是风格问题而是正确性问题。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>脚本第一行写 <code>#!/usr/bin/env bash</code> 而不是 <code>#!/bin/sh</code></strong>，并在 <code>set -euo pipefail</code> 之后先打印自身信息到 stderr（<code>echo &quot;running $0 in $PWD&quot; &gt;&amp;2</code>）。Ubuntu 的 <code>/bin/sh</code> 是 dash，不支持 <code>[[</code>、<code>pipefail</code>、数组、<code>$&#123;v/a/b&#125;</code>。</li>
+<li><strong>不要在脚本里依赖 <code>~/.bashrc</code></strong>：非交互 shell 不读它。需要什么就 <code>source &quot;$CONDA_SH&quot;</code> 或直接用绝对路径解释器；<code>conda run -n rl_env python ...</code> 是 CI 里最稳的写法。</li>
+<li><strong><code>source</code> 的顺序决定 PATH 优先级</strong>：先 source <code>setup.bash</code> 再 <code>conda activate</code>，conda 的 <code>bin</code> 会被前置从而遮蔽 ROS 2 的 Python；反过来 ROS 2 的 <code>setup.bash</code> 可能会把系统 Python 加到前面（取决于 <code>AMENT_PREFIX_PATH</code> 与 shell 钩子）。最稳妥的是让 ROS 2 与 Python 都把用户放到 <code>PYTHONPATH</code>，或用 <code>conda deactivate</code> 明确切换，不要在同一终端里”两个都要”。</li>
+<li><strong><code>export A=$B</code> 对含空格的值会分词</strong>：写 <code>export A=&quot;$B&quot;</code>；<code>export A=$(cmd)</code> 的返回值若带换行也会被保留，必要时 <code>tr -d &#39;\n&#39;</code>。</li>
+<li><strong><code>set -e</code> 有大量例外</strong>（<code>if</code>、<code>&amp;&amp;</code> 左、<code>||</code> 右、<code>!</code>、函数返回值、命令替换在赋值里等），不要把它当 try&#x2F;catch。需要失败即退的关键步骤用 <code>cmd || &#123; echo fail &gt;&amp;2; exit 1; &#125;</code>。</li>
+<li><strong>dotfiles 用符号链接而不是复制</strong>：GNU Stow（<code>stow bash</code>）或 <code>chezmoi</code> 把仓库里的文件链到 <code>$HOME</code>，改仓库即改生效文件；机器专属内容放 <code>.bashrc.local</code> 并在 <code>.gitignore</code> 里排除。别把 SSH 私钥以外的任何密钥 token 放进 dotfiles 仓库。</li>
+<li><strong><code>BASH_ENV</code> 不要指向 <code>~/.bashrc</code></strong>：那会让所有非交互脚本都执行 alias 与 prompt 逻辑，可能触发交互保护提前 <code>return</code> 导致后续变量全丢。单独写一个只含 <code>PATH</code> 与必要 <code>export</code> 的 <code>.bash_env</code>。</li>
+<li><strong>不要往 <code>PATH</code> 末尾追加自制脚本目录</strong>：查找时先到先得，追加只会让”系统版本”胜出；要覆盖就在脚本里写绝对路径，而不是靠 <code>PATH</code> 玩优先级。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>环境变量是进程创建时复制的映射，<code>export</code> 决定它是否跨越进程边界，<code>source</code> 决定它是否改变当前 shell。<code>PATH</code> 查找是”第一个命中的可执行文件”，因此目录顺序就是优先级；参数展开 <code>$&#123;v:-w&#125;</code>&#x2F;<code>$&#123;v#p&#125;</code>&#x2F;<code>$&#123;v%p&#125;</code> 是模式匹配函数，<code>&quot;$v&quot;</code> 是保持分词正确的必要条件。dotfiles 按”登录&#x2F;交互&#x2F;非交互”三类启动路径分流加载，脚本应当对启动类型免疫：显式 <code>source</code>、绝对路径解释器、<code>set -euo pipefail</code> 加显式错误处理。下一节进入交互效率层：tmux、zsh 与 fzf 如何把这些环境固化成可复用的会话。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-01-03-专属"><a href="#01-01-03-专属" class="headerlink" title="01.01.03 专属"></a>01.01.03 专属</h3><p><strong>规范与手册</strong></p>
+<ul>
+<li>IEEE Std 1003.1-2017 (POSIX.1-2017), <em>Shell Command Language</em> — <a target="_blank" rel="noopener" href="https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html">https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html</a> （”2.6 Word Expansions”、”2.5.3 Shell Variables”）。</li>
+<li>GNU Bash Reference Manual — <a target="_blank" rel="noopener" href="https://www.gnu.org/software/bash/manual/bash.html">https://www.gnu.org/software/bash/manual/bash.html</a> （”Shell Parameter Expansion”、”Bash Startup Files”、”The Set Builtin”）。</li>
+<li><code>man 7 environ</code>、<code>man 5 passwd</code>、<code>man 8 pam_env</code>。</li>
+</ul>
+<p><strong>教材与书</strong></p>
+<ul>
+<li>Daniel J. Barrett, <em>Efficient Linux at the Command Line</em>, O’Reilly, 2022 — Chapter 1–3（命令行工作原理、<code>PATH</code> 查找、别名与函数）、Chapter 8（环境变量与配置）。</li>
+<li>W. Richard Stevens &amp; Stephen A. Rago, <em>Advanced Programming in the UNIX Environment</em>, 3rd ed., Addison-Wesley, 2013 — Chapter 7 “Process Environment”（<code>environ</code>、<code>execve</code>、<code>putenv</code>）。</li>
+<li>Tom Christiansen &amp; Nathan Torkington, <em>Perl Cookbook</em> 的年代之后，shell 领域更常引用的是 Arnold Robbins &amp; Nelson Beebe 编的 <em>Classic Shell Scripting</em>, O’Reilly, 2005 — Chapter 3 “Searching and Substitutions”、Chapter 4 “Text Processing Tools”。</li>
+</ul>
+<p><strong>工具</strong></p>
+<ul>
+<li>GNU Stow — <a target="_blank" rel="noopener" href="https://www.gnu.org/software/stow/">https://www.gnu.org/software/stow/</a> （dotfiles 符号链接管理）</li>
+<li>chezmoi — <a target="_blank" rel="noopener" href="https://www.chezmoi.io/">https://www.chezmoi.io</a> （跨机器的 dotfiles 管理器）</li>
+<li>shellcheck — <a target="_blank" rel="noopener" href="https://www.shellcheck.net/">https://www.shellcheck.net</a> （静态检查 shell 脚本）</li>
+<li>ROS 2, <em>Configuring environment</em> — <a target="_blank" rel="noopener" href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html">https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html</a> （<code>setup.bash</code> 与 <code>ROS_DOMAIN_ID</code> 的官方说明）</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.01-Linux-%E5%BF%85%E5%A4%87%E5%91%BD%E4%BB%A4%E4%B8%8E%E6%9D%83%E9%99%90%E6%A8%A1%E5%9E%8B/" title="01.01.01 Linux 必备命令与权限模型">Linux 必备命令与权限模型</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.04-tmux%E3%80%81zsh-%E4%B8%8E-fzf-%E9%AB%98%E6%95%88%E5%B7%A5%E4%BD%9C%E6%B5%81/" title="01.01.04 tmux、zsh 与 fzf 高效工作流">tmux、zsh 与 fzf 高效工作流</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.01-%E8%A7%A3%E9%87%8A%E5%99%A8%E3%80%81%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E4%B8%8E-uv-conda-pip-%E5%8F%96%E8%88%8D/" title="01.03.01 解释器、虚拟环境与 uv&#x2F;conda&#x2F;pip 取舍">解释器、虚拟环境与 uv&#x2F;conda&#x2F;pip 取舍</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.08-%E5%AE%9E%E9%AA%8C%E7%AE%A1%E7%90%86%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0/01.08.03-Docker-%E4%B8%8E-devcontainer-%E5%9B%BA%E5%8C%96%E7%8E%AF%E5%A2%83/" title="01.08.03 Docker 与 devcontainer 固化环境">Docker 与 devcontainer 固化环境</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.03-Shell-%E8%84%9A%E6%9C%AC%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E-dotfiles-%E7%AE%A1%E7%90%86/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.03-Shell-%E8%84%9A%E6%9C%AC%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E-dotfiles-%E7%AE%A1%E7%90%86/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                                    <span class="chip bg-color">环境与操作系统</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.04-tmux%E3%80%81zsh-%E4%B8%8E-fzf-%E9%AB%98%E6%95%88%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/0.jpg" class="responsive-img" alt="01.01.04 tmux、zsh 与 fzf 高效工作流">
+                        
+                        <span class="card-title">01.01.04 tmux、zsh 与 fzf 高效工作流</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                    01.01 环境与操作系统
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                        <span class="chip bg-color">环境与操作系统</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.02-WSL2-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E3%80%81GPU-%E4%B8%8E-CUDA-%E5%85%A8%E6%B5%81%E7%A8%8B%E9%85%8D%E7%BD%AE/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/9.jpg" class="responsive-img" alt="01.01.02 WSL2 图形界面、GPU 与 CUDA 全流程配置">
+                        
+                        <span class="card-title">01.01.02 WSL2 图形界面、GPU 与 CUDA 全流程配置</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="post-category">
+                                    01.01 环境与操作系统
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                        <span class="chip bg-color">环境与操作系统</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

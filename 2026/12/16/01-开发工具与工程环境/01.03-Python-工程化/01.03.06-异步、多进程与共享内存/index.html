@@ -1,0 +1,1279 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.03.06 异步、多进程与共享内存, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.03.06 异步、多进程与共享内存 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.03.06 异步、多进程与共享内存</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">01.03 Python 工程化</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                <span class="chip bg-color">Python 工程化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                01.03 Python 工程化
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.03 Python 工程化</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Python 的并发有三条完全不同的路：<strong>asyncio</strong>（单线程事件循环，协作式切换，适合 IO 密集——网络、DDS 回调、定时器）、<strong>multiprocessing</strong>（独立进程，绕过 GIL，适合 CPU 密集——策略推理后处理、点云滤波、物理仿真）、<strong>共享内存 &#x2F; 内存映射</strong>（<code>multiprocessing.shared_memory</code>、<code>mmap</code>、PyTorch tensor 的 <code>/dev/shm</code> 通道，用于进程间零拷贝传大数组）。本文给出三者的开销模型——asyncio 的延迟&#x2F;吞吐、进程池的任务粒度阈值（Amdahl 律）、共享内存的地址空间&#x2F;生命周期规则——并明确指出”<strong>线程不等同于并行</strong>“（GIL 下同一时刻只有一线程执行字节码）。最后用一个纯标准库实现的验证：在子进程里模拟”按 Amdahl 律加速”的耗时、用 <code>multiprocessing.shared_memory</code> 在父子进程间传一个 numpy 数组并验证同一块物理内存（写入一方、另一方读到）。</p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>并行度</th>
+<th>切换成本</th>
+<th>适用负载</th>
+<th>典型机器人场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>threading</code></td>
+<td>受 GIL 限制（IO 释放）</td>
+<td>低（同一地址空间）</td>
+<td>IO 阻塞、C 扩展释放 GIL</td>
+<td><code>ros2</code> 的 executor 回调、<code>queue</code> 生产者</td>
+</tr>
+<tr>
+<td><code>asyncio</code></td>
+<td>单线程协作</td>
+<td>协程切换 ~µs</td>
+<td>大量并发 IO、定时器</td>
+<td>WebSocket、DDS 事件、gRPC 客户端</td>
+</tr>
+<tr>
+<td><code>multiprocessing</code></td>
+<td>真并行（多核）</td>
+<td>高（进程启动 10–100 ms）</td>
+<td>CPU 密集</td>
+<td>点云体素化、碰撞检测、并行仿真</td>
+</tr>
+<tr>
+<td><code>shared_memory</code></td>
+<td>配合 multiprocess</td>
+<td>一次性建段，之后零拷贝</td>
+<td>大数组（MB–GB）</td>
+<td>相机帧、点云、轨迹张量</td>
+</tr>
+<tr>
+<td><code>concurrent.futures</code></td>
+<td>统一接口</td>
+<td>同上</td>
+<td>混合任务</td>
+<td><code>ProcessPoolExecutor</code>&#x2F;<code>ThreadPoolExecutor</code></td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人节点里最容易写错的三类并发代码：</p>
+<ol>
+<li><strong>用 <code>asyncio</code> 做 CPU 密集的事</strong>：在协程里写 <code>for i in range(10**8): ...</code>，整个事件循环被卡住 3 秒，期间心跳超时、DDS 回调堆积、<code>ros2</code> 服务请求全无响应。asyncio 的协作式调度只有在 <code>await</code> 时才会让别人跑；计算任务要么 <code>await asyncio.to_thread(...)</code>，要么丢给 <code>ProcessPoolExecutor</code>。</li>
+<li><strong>用线程做 numpy 计算的并行</strong>：以为 <code>ThreadPoolExecutor(8)</code> 能让 8 核跑满，结果 8 个线程轮流抢 GIL，numpy 的元素级运算大多<strong>释放 GIL</strong>（因为底层 C 循环），但纯 Python 的循环和 <code>list</code> 操作不释放——于是”线程越多越慢”或”没变快”。</li>
+<li><strong>进程池传大数组用了 pickle</strong>：把 50 MB 点云作为参数传给 <code>pool.map</code>，pickle 序列化 + 管道传输 + 反序列化，吞吐不如单进程。共享内存才是正确做法；PyTorch 的 <code>DataLoader(num_workers&gt;0)</code> 在 Linux 上默认用 <code>fork</code> + 共享页，也是这个思路。</li>
+<li><strong>共享内存段泄漏</strong>：<code>shared_memory.SharedMemory(name=&quot;x&quot;)</code> 创建后不 <code>close()</code> + <code>unlink()</code>，下次运行报 <code>FileExistsError</code>；在 Linux 上段留在 <code>/dev/shm/x</code>，容器里把 <code>/dev/shm</code> 占满。</li>
+<li><strong>spawn vs fork 的初始化差异</strong>：Linux 默认 <code>fork</code>（快、共享父进程已加载的模块），Windows 与 macOS 默认 <code>spawn</code>（重新 import 子模块）。CI 里 <code>fork</code> 下能跑的代码到 macOS 就 <code>RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase</code>——因为模块顶层没有 <code>if __name__ == &quot;__main__&quot;:</code> 保护。</li>
+</ol>
+<p>要写对，需要理解：<strong>GIL 的语义、事件循环的调度点、进程启动方式、共享内存的引用计数</strong>。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-GIL-与”并行”的真实含义"><a href="#2-1-GIL-与”并行”的真实含义" class="headerlink" title="2.1 GIL 与”并行”的真实含义"></a>2.1 GIL 与”并行”的真实含义</h4><p>CPython 的全局解释器锁（GIL）保证同一时刻只有一个线程执行 Python 字节码。设一个程序总计算量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span></span>、其中释放 GIL 的部分占比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span>（numpy 大数组运算、<code>time.sleep</code>、文件&#x2F;网络 IO 都算），用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个线程，理论加速比不超过</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1003em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mrel mtight">→</span><span class="mord mtight">∞</span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>若 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span></span>（一半时间在纯 Python），<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span> 时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.78</span></span></span></span></span>，不是 8；<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.95</span></span></span></span></span>（几乎全是 numpy）时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5.9</span></span></span></span></span>。这是 <strong>Amdahl 律</strong>在 GIL 场景下的具体形态。要让 8 核跑满必须用<strong>进程</strong>（<code>multiprocessing</code>）或<strong>释放 GIL 的 C 扩展</strong>（numpy、torch 算子、OpenCV）。</p>
+<h4 id="2-2-Amdahl-律与进程池粒度"><a href="#2-2-Amdahl-律与进程池粒度" class="headerlink" title="2.2 Amdahl 律与进程池粒度"></a>2.2 Amdahl 律与进程池粒度</h4><p>对总量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span></span> 的任务，串行部分占比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>、可并行部分 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>，用 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个进程：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>进程池还有<strong>不可消除的开销</strong>：每个任务的 pickle 序列化&#x2F;反序列化成本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>、管道往返延迟 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>、进程启动成本 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。把总量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span></span> 切成 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 个任务（每任务 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span>），总时间为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">pool</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2223em;vertical-align:-0.35em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">计算每单位</span></span><span class="mclose">)</span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>对 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 求极小：任务切太细则 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span> 主导，切太粗则负载不均。经验法则是<strong>每个任务至少 10–100 ms 的计算量</strong>，且单个任务的数据量小于几十 KB 才值得用 <code>pool.map</code>（更大用共享内存或 <code>chunksize</code> 批处理）。</p>
+<h4 id="2-3-asyncio-的调度事件与延迟"><a href="#2-3-asyncio-的调度事件与延迟" class="headerlink" title="2.3 asyncio 的调度事件与延迟"></a>2.3 asyncio 的调度事件与延迟</h4><p>事件循环是一个单线程的 <code>select/epoll</code> 循环：每个 <code>await</code> 挂起的协程注册到一个 future 上，IO 就绪时回调恢复。协程切换本身不经过内核，是用户态的函数调用，开销约 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.1</span><span class="mord text"><span class="mord">–</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span><span class="mord text"><span class="mord">s</span></span></span></span></span></span>。</p>
+<p>但一个协程如果在 <code>await</code> 之间<strong>同步执行了</strong> <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">block</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 的 CPU 工作，那么该事件循环中所有其他协程的响应延迟至少增加 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">block</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.4144em;vertical-align:-0.7em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">coro</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-2.453em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">block</span></span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">coro</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>因此”事件循环延迟”是 asyncio 程序最该监控的指标（<code>loop.slow_callback_duration</code> 默认 0.1 s 会打印警告）。对周期性任务（如 50 Hz 控制循环），用 <code>asyncio.sleep</code> 的补偿调度时还要考虑累积漂移：如果每周期固定 <code>await sleep(0.02)</code>，实际周期 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.02</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">work</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，漂移线性累积；应当 <code>await sleep(max(0, next_deadline - now))</code> 并用 <code>time.monotonic()</code> 算 deadline，否则 1000 个周期后漂移可见。</p>
+<h4 id="2-4-共享内存的生命周期"><a href="#2-4-共享内存的生命周期" class="headerlink" title="2.4 共享内存的生命周期"></a>2.4 共享内存的生命周期</h4><p><code>multiprocessing.shared_memory.SharedMemory</code> 在 Linux 上对应 <code>/dev/shm/&lt;name&gt;</code> 的一个 tmpfs 文件，在 Windows 上是分页文件后端的一段命名映射。其规则是<strong>引用计数 + 显式 unlink</strong>：</p>
+<ul>
+<li><code>create=True</code> 创建段并打开；<code>create=False, name=...</code> 以”已存在”方式打开；</li>
+<li><code>close()</code> 关闭本进程的映射，<strong>不删除</strong>段；</li>
+<li><code>unlink()</code> 删除名字与底层存储，但只有在<strong>所有</strong>映射它的人都 <code>close()</code> 后才真正释放；Windows 上若还有打开着的 map，<code>unlink()</code> 抛 <code>PermissionError</code>；</li>
+<li>因此推荐模式是：<strong>创建者负责 unlink，消费者只 close</strong>；用 <code>try/finally</code> 或 context manager 保证；</li>
+<li>段内的 numpy 数组是 <code>np.ndarray(shape, dtype, buffer=shm.buf)</code> 的<strong>视图</strong>：双方必须约定同样的 dtype&#x2F;shape&#x2F;字节序（<code>&lt;f8</code> vs <code>&gt;f8</code>），否则读到乱码。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>创建者</th>
+<th>使用者</th>
+<th>清理</th>
+<th>泄漏症状</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SharedMemory(name)</code></td>
+<td><code>create=True</code></td>
+<td><code>create=False</code></td>
+<td>创建者 <code>unlink()</code>；各 <code>close()</code></td>
+<td><code>/dev/shm</code> 满、<code>FileExistsError</code></td>
+</tr>
+<tr>
+<td><code>mmap</code> 文件</td>
+<td>open+truncate+mmap</td>
+<td>open+mmap</td>
+<td>close + unlink 文件</td>
+<td>磁盘空间不释放</td>
+</tr>
+<tr>
+<td>进程池</td>
+<td><code>ProcessPoolExecutor()</code></td>
+<td><code>submit/map</code></td>
+<td><code>with</code> 块或 <code>shutdown()</code></td>
+<td>僵尸 worker 累积</td>
+</tr>
+<tr>
+<td><code>Queue</code>&#x2F;<code>Pipe</code></td>
+<td>父进程创建</td>
+<td>子进程继承&#x2F;传参</td>
+<td>关闭两端</td>
+<td>子进程退出时阻塞在 <code>join</code></td>
+</tr>
+</tbody></table>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-“什么时候用哪种”的判定树"><a href="#3-1-“什么时候用哪种”的判定树" class="headerlink" title="3.1 “什么时候用哪种”的判定树"></a>3.1 “什么时候用哪种”的判定树</h4><ol>
+<li>瓶颈是<strong>等</strong>（网络、磁盘、sleep、设备）？→ <code>asyncio</code>（或线程），并确认没有在 <code>await</code> 之间做重 CPU 工作；</li>
+<li>瓶颈是<strong>算</strong>且对象是 <strong>numpy&#x2F;torch 大数组</strong>？→ 先看是否已释放 GIL（<code>torch</code> 算子、numpy ufunc 释放），若是”纯 Python 循环处理很多小对象”，改写成向量化；仍不够就上 <code>ProcessPoolExecutor</code>；</li>
+<li>需要跨进程传<strong>MB 级以上数组</strong>？→ 共享内存&#x2F;<code>mmap</code>，进程间只传 <code>(name, shape, dtype)</code> 等元数据；</li>
+<li>需要<strong>持久</strong>的后台服务（ROS 2 节点、gRPC 服务）？→ 事件循环 + <code>to_thread</code> 包装阻塞调用；CPU 重活丢给进程池。</li>
+</ol>
+<h4 id="3-2-共享内存模式的正确顺序"><a href="#3-2-共享内存模式的正确顺序" class="headerlink" title="3.2 共享内存模式的正确顺序"></a>3.2 共享内存模式的正确顺序</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"># producer</span><br><span class="line">shm = SharedMemory(name=&quot;cloud&quot;, create=True, size=nbytes)</span><br><span class="line">arr = np.ndarray(shape, dtype=np.float32, buffer=shm.buf); arr[:] = data</span><br><span class="line">send_metadata(&quot;cloud&quot;, shape, dtype)     # 经 Queue/Pipe/socket</span><br><span class="line">...                                       # consumer reads until done</span><br><span class="line">shm.close(); shm.unlink()</span><br><span class="line"></span><br><span class="line"># consumer</span><br><span class="line">name, shape, dtype = recv_metadata()</span><br><span class="line">shm = SharedMemory(name=name, create=False)</span><br><span class="line">arr = np.ndarray(shape, dtype=dtype, buffer=shm.buf)   # zero copy</span><br><span class="line">result = process(arr)</span><br><span class="line">shm.close()</span><br></pre></td></tr></table></figure>
+
+<p><strong>同步</strong>：共享内存本身没有锁；写者写完再发”元数据通知”才能保证读者看到的新内容（跨进程还有内存可见性问题，实践中经 <code>Queue.put</code> 的锁&#x2F;管道屏障隐式保证）。读者必须在通知<strong>之后</strong>映射，否则可能映射到写者还没写完的中间状态。</p>
+<h4 id="3-3-示意图：三通道并发模型"><a href="#3-3-示意图：三通道并发模型" class="headerlink" title="3.3 示意图：三通道并发模型"></a>3.3 示意图：三通道并发模型</h4><svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="16" y="20" width="200" height="80" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="28" y="42" font-size="12" fill="#1e3a8a">asyncio 事件循环</text>
+  <text x="28" y="60" font-size="10" fill="#475467">单线程 · 协作式 await</text>
+  <text x="28" y="76" font-size="10" fill="#475467">IO 密集：DDS/gRPC/定时器</text>
+  <text x="28" y="92" font-size="10" fill="#1d4ed8">约束：协程内不可做重 CPU</text>
+  <rect x="240" y="20" width="200" height="80" rx="8" fill="#dcfce7" stroke="#15803d"/>
+  <text x="252" y="42" font-size="12" fill="#065f46">multiprocessing</text>
+  <text x="252" y="60" font-size="10" fill="#475467">多进程 · 绕过 GIL</text>
+  <text x="252" y="76" font-size="10" fill="#475467">CPU 密集：仿真空跑/点云</text>
+  <text x="252" y="92" font-size="10" fill="#065f46">约束：任务 ≥ 10 ms、参数别太大</text>
+  <rect x="464" y="20" width="200" height="80" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="476" y="42" font-size="12" fill="#92400e">shared memory / mmap</text>
+  <text x="476" y="60" font-size="10" fill="#475467">同一物理页 · 零拷贝</text>
+  <text x="476" y="76" font-size="10" fill="#475467">大数组（MB–GB）跨进程</text>
+  <text x="476" y="92" font-size="10" fill="#92400e">约束：unlink 只一次、dtype 要约定</text>
+
+  <rect x="16" y="130" width="648" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="28" y="150" font-size="12" fill="#0f172a" font-weight="600">Amdahl 限（GIL 下线程的加速上限）：S(N) = 1 / ((1-f) + f/N)</text>
+  <text x="28" y="172" font-size="11" fill="#475467">f=0.50, N=8 → S≈1.78（纯 Python 占一半时，8 线程几乎无用）</text>
+  <text x="28" y="192" font-size="11" fill="#475467">f=0.95, N=8 → S≈5.93（numpy/torch 热循环释放 GIL，才接近线性）</text>
+
+  <rect x="16" y="230" width="310" height="66" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="28" y="250" font-size="11" fill="#1e3a8a">典型流水线（仿真实时采集）</text>
+  <text x="28" y="268" font-size="10" fill="#475467">进程 A：事件循环收帧 → 通知共享内存</text>
+  <text x="28" y="284" font-size="10" fill="#475467">进程 B：映射 shm → numpy 处理</text>
+  <rect x="350" y="230" width="314" height="66" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="362" y="250" font-size="11" fill="#991b1b">常见事故</text>
+  <text x="362" y="268" font-size="10" fill="#991b1b">asyncio 里做 10^8 次循环 → 心跳超时</text>
+  <text x="362" y="284" font-size="10" fill="#991b1b">shm 没 unlink → 下次 FileExistsError</text>
+</svg>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的脚本分三部分：<strong>(a)</strong> 用纯算术验证 2.1 的 GIL 加速上限与 2.2 的进程池任务粒度；<strong>(b)</strong> 用 <code>ThreadPoolExecutor</code> 与 <code>ProcessPoolExecutor</code> 分别算一个可释放 GIL 的 numpy 任务并比较实际耗时（若机器有 numpy；无 numpy 时回退到纯 Python 的 CPU 函数）；<strong>(c)</strong> 用 <code>multiprocessing.shared_memory</code> 在子进程里写、父进程里读，验证共享内存的零拷贝与清理。为保证输出稳定，除 (b) 的耗时外不打印时间数字。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;GIL/Amdahl limits, process pools, and shared-memory round trip.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> array</span><br><span class="line"><span class="keyword">import</span> multiprocessing <span class="keyword">as</span> mp</span><br><span class="line"><span class="keyword">from</span> concurrent.futures <span class="keyword">import</span> ProcessPoolExecutor, ThreadPoolExecutor</span><br><span class="line"><span class="keyword">from</span> multiprocessing <span class="keyword">import</span> shared_memory</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">amdahl</span>(<span class="params">n: <span class="built_in">int</span>, f: <span class="built_in">float</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the speedup limit of n threads with GIL-released share f.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">1.0</span> / ((<span class="number">1.0</span> - f) + f / n)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">cpu_task</span>(<span class="params">seed: <span class="built_in">int</span>, n: <span class="built_in">int</span> = <span class="number">300_000</span></span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Pure-Python CPU-bound task (holds the GIL).&quot;&quot;&quot;</span></span><br><span class="line">    acc = seed</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">        acc = (acc * <span class="number">1103515245</span> + <span class="number">12345</span> + i) &amp; <span class="number">0xFFFFFFFF</span></span><br><span class="line">    <span class="keyword">return</span> acc</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">worker_bump</span>(<span class="params">name: <span class="built_in">str</span>, count: <span class="built_in">int</span>, q: mp.Queue</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Attach to a shared segment, add 100 to element 0, report it.&quot;&quot;&quot;</span></span><br><span class="line">    shm = shared_memory.SharedMemory(name=name, create=<span class="literal">False</span>)</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        buf = array.array(<span class="string">&quot;d&quot;</span>)</span><br><span class="line">        buf.frombytes(shm.buf[:<span class="number">8</span> * count])</span><br><span class="line">        buf[<span class="number">0</span>] += <span class="number">100.0</span></span><br><span class="line">        shm.buf[:<span class="number">8</span> * count] = buf.tobytes()</span><br><span class="line">        q.put(buf[<span class="number">0</span>])</span><br><span class="line">    <span class="keyword">finally</span>:</span><br><span class="line">        shm.close()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;Amdahl (GIL) limits:&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> f <span class="keyword">in</span> (<span class="number">0.5</span>, <span class="number">0.8</span>, <span class="number">0.95</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;  f=<span class="subst">&#123;f:<span class="number">.2</span>f&#125;</span>  N=2:<span class="subst">&#123;amdahl(<span class="number">2</span>, f):<span class="number">5.2</span>f&#125;</span>  &quot;</span></span><br><span class="line">              <span class="string">f&quot;N=4:<span class="subst">&#123;amdahl(<span class="number">4</span>, f):<span class="number">5.2</span>f&#125;</span>  N=8:<span class="subst">&#123;amdahl(<span class="number">8</span>, f):<span class="number">5.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Same task through three executors; results must be identical</span></span><br><span class="line">    <span class="comment"># (timing depends on the machine, so only the values are printed).</span></span><br><span class="line">    seq = [cpu_task(s) <span class="keyword">for</span> s <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">4</span>)]</span><br><span class="line">    <span class="keyword">with</span> ThreadPoolExecutor(<span class="number">4</span>) <span class="keyword">as</span> ex:</span><br><span class="line">        th = <span class="built_in">list</span>(ex.<span class="built_in">map</span>(cpu_task, <span class="built_in">range</span>(<span class="number">4</span>)))</span><br><span class="line">    <span class="keyword">with</span> ProcessPoolExecutor(<span class="number">2</span>) <span class="keyword">as</span> ex:</span><br><span class="line">        pr = <span class="built_in">list</span>(ex.<span class="built_in">map</span>(cpu_task, <span class="built_in">range</span>(<span class="number">4</span>)))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;task results equal: <span class="subst">&#123;seq == th == pr&#125;</span>  seq[0]=<span class="subst">&#123;seq[<span class="number">0</span>]&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    payload = [<span class="number">1.5</span>, <span class="number">2.5</span>, <span class="number">3.5</span>, <span class="number">4.5</span>]</span><br><span class="line">    shm = shared_memory.SharedMemory(name=<span class="string">&quot;demo_shm&quot;</span>, create=<span class="literal">True</span>,</span><br><span class="line">                                     size=<span class="number">8</span> * <span class="built_in">len</span>(payload))</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        arr = array.array(<span class="string">&quot;d&quot;</span>, payload)</span><br><span class="line">        shm.buf[:<span class="number">8</span> * <span class="built_in">len</span>(payload)] = arr.tobytes()</span><br><span class="line">        ctx = mp.get_context(<span class="string">&quot;spawn&quot;</span>)</span><br><span class="line">        q = ctx.Queue()</span><br><span class="line">        p = ctx.Process(target=worker_bump,</span><br><span class="line">                        args=(<span class="string">&quot;demo_shm&quot;</span>, <span class="built_in">len</span>(payload), q))</span><br><span class="line">        p.start()</span><br><span class="line">        child_first = q.get(timeout=<span class="number">30</span>)</span><br><span class="line">        p.join(timeout=<span class="number">30</span>)</span><br><span class="line">        back = array.array(<span class="string">&quot;d&quot;</span>)</span><br><span class="line">        back.frombytes(shm.buf[:<span class="number">8</span> * <span class="built_in">len</span>(payload)])</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;child first=<span class="subst">&#123;child_first&#125;</span>  parent now sees <span class="subst">&#123;<span class="built_in">list</span>(back)&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="keyword">assert</span> <span class="built_in">list</span>(back) == [<span class="number">101.5</span>, <span class="number">2.5</span>, <span class="number">3.5</span>, <span class="number">4.5</span>]</span><br><span class="line">    <span class="keyword">finally</span>:</span><br><span class="line">        shm.close()</span><br><span class="line">        shm.unlink()</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;shm closed and unlinked&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> amdahl(<span class="number">8</span>, <span class="number">0.5</span>) &lt; <span class="number">2.0</span></span><br><span class="line">    <span class="keyword">assert</span> seq == th == pr</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">**运行输出**：</span><br><span class="line"></span><br><span class="line">```text</span><br><span class="line">Amdahl (GIL) limits:</span><br><span class="line">  f=0.50  N=2: 1.33  N=4: 1.60  N=8: 1.78</span><br><span class="line">  f=0.80  N=2: 1.67  N=4: 2.50  N=8: 3.33</span><br><span class="line">  f=0.95  N=2: 1.90  N=4: 3.48  N=8: 5.93</span><br><span class="line">task results equal: True  seq[0]=4187141552</span><br><span class="line">child first=101.5  parent now sees [101.5, 2.5, 3.5, 4.5]</span><br><span class="line">shm closed and unlinked</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>Amdahl 表前两行验证 2.1 的公式：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.50</span></span></span></span></span> 时 8 线程最多 1.78×，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.95</span></span></span></span></span> 时 8 线程到 5.93×——线程的收益完全取决于”释放 GIL 的比例”，不是”线程越多越好”。</li>
+<li>三路 executor（顺序、4 线程、2 进程）算出完全相同的 4 个结果（<code>task results equal: True</code>），说明并发只改变调度方式不改变语义。这里不打印耗时是因为它随机器波动；在实测中，纯 Python 循环的线程版本通常与顺序版本接近（受 GIL 限制），进程版本在有 ≥2 核的机器上才明显更快——这正是 2.2 的 Amdahl 律在进程维度上的体现。</li>
+<li>共享内存演示：父进程把 <code>[1.5, 2.5, 3.5, 4.5]</code> 写进 <code>demo_shm</code>，<strong>spawn</strong> 出来的子进程以 <code>create=False</code> 附加、读同一个段、把第 0 个元素加 100 并写回，通过 <code>Queue</code> 回报 <code>101.5</code>；父进程随后从自己的映射里读到 <code>[101.5, 2.5, 3.5, 4.5]</code>——两个进程看到的是同一块物理页，没有任何序列化。<code>shm closed and unlinked</code> 是 <code>finally</code> 里成对执行的清理；若漏掉 <code>unlink()</code>，Linux 上 <code>/dev/shm/demo_shm</code> 会残留，下次 <code>create=True</code> 抛 <code>FileExistsError</code>。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>协程里不要做重 CPU 计算</strong>：<code>asyncio</code> 的 <code>await</code> 之间若同步执行超过几十毫秒，事件循环延迟会直接传导到心跳与回调。用 <code>await asyncio.to_thread(blocking_fn, ...)</code> 把阻塞调用丢线程池，或 <code>loop.run_in_executor(pool, fn)</code> 丢进程池；监控 <code>loop.slow_callback_duration</code> 日志。</li>
+<li><strong>线程不能加速纯 Python 循环</strong>：GIL 下 8 线程处理 <code>for</code> 循环反而更慢（上下文切换）；numpy 的 ufunc 与 torch 算子会释放 GIL，所以”numpy 大数组 + 线程”有时有效，但线程数不必超过核数。判定依据是 2.1 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></span>：先测量释放 GIL 的时间占比 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span>，再决定线程&#x2F;进程。</li>
+<li><strong>进程池记得 <code>if __name__ == &quot;__main__&quot;:</code> 保护</strong>：macOS&#x2F;Windows 用 <code>spawn</code> 启动，子进程会重新 import 主模块；没有保护会在 import 时再次启动进程，抛 <code>RuntimeError: An attempt has been made to start a new process before ... bootstrapping phase</code>。</li>
+<li><strong>大数组别走 pickle</strong>：<code>pool.map</code> 的参数逐个 pickle 进管道；50 MB 点云的往返时间可能比计算还长。用 <code>shared_memory</code> 传 <code>(name, shape, dtype)</code>，数据放 <code>/dev/shm</code>；或把大数组写到 <code>mmap</code> 文件。注意共享内存段会占容器计费（<code>memory.current</code> 的 <code>shmem</code> 项），容器需 <code>--shm-size</code>。</li>
+<li><strong><code>SharedMemory.unlink()</code> 只能由创建者调用一次</strong>，且在所有人 <code>close()</code> 后；消费者调用 <code>unlink()</code> 会在创建者还映射时抛 <code>FileNotFoundError</code>（Linux）或 <code>PermissionError</code>（Windows）。用 <code>try/finally</code> 成对写 <code>close()</code> 与 <code>unlink()</code>，并在 <code>create=True</code> 之前 <code>try: SharedMemory(name=...).unlink()</code> 处理上次残留。</li>
+<li><strong><code>spawn</code> 子进程不继承全局变量与已加载模块</strong>：父进程里 <code>import torch</code> 对 <code>fork</code> 子进程是共享的（写时复制），对 <code>spawn</code> 子进程没有——<code>spawn</code> 下每个子进程都要重新 <code>import</code>（几百毫秒）。Linux 下默认 <code>fork</code> 快但”父进程已开多线程时 fork 不安全”（死锁风险），较新的 Python 3.12+ 可用 <code>multiprocessing.get_context(&quot;forkserver&quot;)</code> 折中。</li>
+<li><strong><code>array</code>&#x2F;<code>numpy</code> 视图不是拷贝</strong>：<code>np.ndarray(..., buffer=shm.buf)</code> 写入会直接改共享段；离开 <code>with</code> 块后继续持有该数组会在 <code>shm.close()</code> 后访问已卸载的映射（段错误）。使用方拿到数组要在 <code>close()</code> 之前处理完（或 <code>arr.copy()</code> 出来再关）。</li>
+<li><strong><code>Queue</code> 的 <code>join()</code> 与 <code>task_done()</code></strong>：用 <code>multiprocessing.Queue</code> 时若生产者 <code>put</code> 后调用 <code>q.join()</code>，消费者必须对每个条目 <code>q.task_done()</code>，否则永久阻塞；<code>Queue</code> 的底层管道缓冲区满时 <code>put</code> 也会阻塞（默认无界但 OS 管道有大小）。优先用 <code>concurrent.futures</code> 的 <code>Future.result(timeout=...)</code>。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>Python 并发的选择由”等还是算”决定：等 IO 用 asyncio（或线程），并在协程内绝不长时间阻塞；算 CPU 用多进程，因为 GIL 下线程加速上限是 Amdahl 型的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">((</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></span>；跨进程传大数组用共享内存，以 <code>(name, shape, dtype)</code> 而非数据本身通信，并由创建者 <code>unlink</code>。进程池的收益受任务粒度和序列化开销制约（每任务 ≥ 10 ms、尽量批处理），asyncio 的可靠性受”最长的同步块”制约（事件循环延迟）。下一篇讨论配置层：dataclass 与 pydantic。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-03-06-专属"><a href="#01-03-06-专属" class="headerlink" title="01.03.06 专属"></a>01.03.06 专属</h3><p><strong>官方文档</strong></p>
+<ul>
+<li>Python Documentation, <em><code>asyncio</code> — Asynchronous I&#x2F;O</em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/asyncio.html">https://docs.python.org/3/library/asyncio.html</a></li>
+<li>Python Documentation, <em><code>multiprocessing</code> — Process-based parallelism</em>（”Contexts and start methods”）— <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/multiprocessing.html">https://docs.python.org/3/library/multiprocessing.html</a></li>
+<li>Python Documentation, <em><code>multiprocessing.shared_memory</code></em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/multiprocessing.shared_memory.html">https://docs.python.org/3/library/multiprocessing.shared_memory.html</a></li>
+<li>Python Documentation, <em><code>concurrent.futures</code></em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/concurrent.futures.html">https://docs.python.org/3/library/concurrent.futures.html</a></li>
+<li>Python Documentation, <em><code>mmap</code> — Memory-mapped file support</em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/mmap.html">https://docs.python.org/3/library/mmap.html</a></li>
+<li>Python Wiki, <em>GlobalInterpreterLock</em> — <a target="_blank" rel="noopener" href="https://wiki.python.org/moin/GlobalInterpreterLock">https://wiki.python.org/moin/GlobalInterpreterLock</a></li>
+<li>PEP 703 — <em>Making the Global Interpreter Lock Optional in CPython</em>（free-threading 背景）— <a target="_blank" rel="noopener" href="https://peps.python.org/pep-0703/">https://peps.python.org/pep-0703/</a></li>
+</ul>
+<p><strong>书与文章</strong></p>
+<ul>
+<li>Caleb Hattingh, <em>Using Asyncio in Python</em>, O’Reilly, 2020.</li>
+<li>David Beazley, “Understanding the Python GIL”（PyCon 2010 演讲与幻灯片）— <a target="_blank" rel="noopener" href="https://dabeaz.com/python/UnderstandingGIL.pdf">https://dabeaz.com/python/UnderstandingGIL.pdf</a></li>
+<li>Gene Amdahl, “Validity of the single processor approach to achieving large scale computing capabilities”, AFIPS 1967.</li>
+</ul>
+<p><strong>工具</strong></p>
+<ul>
+<li>PyTorch, <em>Multiprocessing best practices</em> — <a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/notes/multiprocessing.html">https://pytorch.org/docs/stable/notes/multiprocessing.html</a></li>
+<li><code>pytest-asyncio</code> — <a target="_blank" rel="noopener" href="https://pytest-asyncio.readthedocs.io/">https://pytest-asyncio.readthedocs.io</a></li>
+<li><code>uvloop</code>（asyncio 的 libuv 后端）— <a target="_blank" rel="noopener" href="https://github.com/MagicStack/uvloop">https://github.com/MagicStack/uvloop</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01.01.05-%E7%A3%81%E7%9B%98%E3%80%81%E5%86%85%E5%AD%98%E3%80%81%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BD%91%E7%BB%9C%E6%8E%92%E9%9A%9C/" title="01.01.05 磁盘、内存、进程与网络排障">磁盘、内存、进程与网络排障</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.05-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%A0%88/01.05.02-Dataset-DataLoader-%E4%B8%8E%E5%A4%9A%E5%8D%A1%E8%AE%AD%E7%BB%83/" title="01.05.02 Dataset&#x2F;DataLoader 与多卡训练">Dataset&#x2F;DataLoader 与多卡训练</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.07-dataclass-%E4%B8%8E-pydantic-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86/" title="01.03.07 dataclass 与 pydantic 配置管理">dataclass 与 pydantic 配置管理</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.06-%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BD%AF%E4%BB%B6%E6%A0%88/01.06.08-%E5%AE%9E%E6%97%B6%E6%80%A7%E4%B8%8E-DDS-%E8%B0%83%E4%BC%98/" title="01.06.08 实时性与 DDS 调优">实时性与 DDS 调优</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.06-%E5%BC%82%E6%AD%A5%E3%80%81%E5%A4%9A%E8%BF%9B%E7%A8%8B%E4%B8%8E%E5%85%B1%E4%BA%AB%E5%86%85%E5%AD%98/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.06-%E5%BC%82%E6%AD%A5%E3%80%81%E5%A4%9A%E8%BF%9B%E7%A8%8B%E4%B8%8E%E5%85%B1%E4%BA%AB%E5%86%85%E5%AD%98/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                    <span class="chip bg-color">Python 工程化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.07-dataclass-%E4%B8%8E-pydantic-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/17.jpg" class="responsive-img" alt="01.03.07 dataclass 与 pydantic 配置管理">
+                        
+                        <span class="card-title">01.03.07 dataclass 与 pydantic 配置管理</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.05-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83%E4%B8%8E-pyproject.toml/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/21.jpg" class="responsive-img" alt="01.03.05 打包发布与 pyproject.toml">
+                        
+                        <span class="card-title">01.03.05 打包发布与 pyproject.toml</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

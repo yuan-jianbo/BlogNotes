@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 535" width="658" height="535" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="658" height="535" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="626.0" height="92.0" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="29.0" y="37.7" font-size="14.0" fill="#1e3a8a">阶段 A  准备（离线）</text>
+  <text x="29.0" y="56.7" font-size="14.0" fill="#1e3a8a">A1 挑选基座: 动作空间(离散/连续) × 本体自由度 × 相机数 → 候选 2–3 个</text>
+  <text x="29.0" y="75.7" font-size="14.0" fill="#1e3a8a">A2 数据规范化: 统一到控制频率 f、per-dim 1%/99% 归一化、动作块 H</text>
+  <text x="29.0" y="94.7" font-size="14.0" fill="#1e3a8a">A3 切分: 训练集 / 验证集(按任务/场景) / 压力集(分布外物体、遮挡、罕见指令)</text>
+  <line x1="329.0" y1="111.0" x2="329.0" y2="131.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="329.0,133.0 325.4,127.0 332.6,127.0" fill="#1d4ed8"/>
+  <rect x="44.0" y="134.0" width="570.0" height="130.0" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="57.0" y="155.7" font-size="14.0" fill="#134e4a">阶段 B  微调</text>
+  <text x="57.0" y="174.7" font-size="14.0" fill="#134e4a">B1  Baseline = LoRA(r=16, 全部线性, α=2r) + 新动作头全参</text>
+  <text x="57.0" y="193.7" font-size="14.0" fill="#134e4a">B2  lr 扫描 {1e-4, 3e-4, 6e-4}, cosine, warmup 5%, epoch 2–5</text>
+  <text x="57.0" y="212.7" font-size="14.0" fill="#134e4a">B3  每 epoch 在验证集上闭环比: 任务成功率, 首次成功时间, 动作平滑度</text>
+  <text x="57.0" y="231.7" font-size="14.0" fill="#134e4a">B4  若成功率 &lt; 目标: 数据 &gt;&gt; 容量 &gt;&gt; 目标模块(注意力→全投影) &gt;&gt; 秩</text>
+  <text x="57.0" y="250.7" font-size="14.0" fill="#134e4a">B5  若显存不足: QLoRA(4-bit 底座) 或 冻结视觉塔 + 梯度检查点</text>
+  <line x1="329.0" y1="267.0" x2="329.0" y2="287.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="329.0,289.0 325.4,283.0 332.6,283.0" fill="#1d4ed8"/>
+  <rect x="28.0" y="290.0" width="602.0" height="92.0" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="41.0" y="311.7" font-size="14.0" fill="#78350f">阶段 C  压缩</text>
+  <text x="41.0" y="330.7" font-size="14.0" fill="#78350f">C1  若是扩散/流匹配头: 一致性蒸馏或块回归 → 单步头; 验证碰撞/多模态坍缩</text>
+  <text x="41.0" y="349.7" font-size="14.0" fill="#78350f">C2  若是 7B 级: 输出蒸馏到 1–2B 小 VLA(教师标注 ≥ 1e5 条状态)</text>
+  <text x="41.0" y="368.7" font-size="14.0" fill="#78350f">C3  INT8/W4A16 量化主干, 动作头留 BF16; 对比量化前后成功率</text>
+  <line x1="329.0" y1="385.0" x2="329.0" y2="405.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="329.0,407.0 325.4,401.0 332.6,401.0" fill="#1d4ed8"/>
+  <rect x="44.0" y="408.0" width="570.0" height="111.0" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="57.0" y="429.7" font-size="14.0" fill="#4c1d95">阶段 D  部署</text>
+  <text x="57.0" y="448.7" font-size="14.0" fill="#4c1d95">D1  实测 τ 分布(≥2000 次): τ50, σ, p99; 算 τ99 与 式(5)</text>
+  <text x="57.0" y="467.7" font-size="14.0" fill="#4c1d95">D2  选 H 使 Pr[τ&gt;H/f] ≤ 1e-2 且 H/f ≤ 0.5 s; 开 temporal ensembling</text>
+  <text x="57.0" y="486.7" font-size="14.0" fill="#4c1d95">D3  异步: 双缓冲, 新块到达按时间戳对齐; 监测"动作耗尽"事件</text>
+  <text x="57.0" y="505.7" font-size="14.0" fill="#4c1d95">D4  线上日志: 每块 τ, 错失计数, 重试计数, 失败分类 → 回流训练集</text>
+</svg>

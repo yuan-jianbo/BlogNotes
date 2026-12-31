@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 299" width="762" height="299" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="762" height="299" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="730.0" height="130.0" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="29.0" y="37.7" font-size="14.0" fill="#1e3a8a">Stage A  特权预训练（一次，离线）</text>
+  <text x="29.0" y="56.7" font-size="14.0" fill="#1e3a8a">D_RL: (P_t, R_t, A_t)  —— 100,000 条成功 rollout（SimToolReal 教师在程序化位姿对齐上）</text>
+  <text x="29.0" y="75.7" font-size="14.0" fill="#1e3a8a">P_t --T--&gt; --Q--&gt; Z_priv (M x d)</text>
+  <text x="29.0" y="94.7" font-size="14.0" fill="#1e3a8a">A_t^0 --插值--&gt; A_tau ;  R_t, tau --AdaLN--&gt; v</text>
+  <text x="29.0" y="113.7" font-size="14.0" fill="#1e3a8a">min || v(A_tau, tau, Z_priv, R_t) - (A_t^1 - A_t^0) ||^2</text>
+  <text x="29.0" y="132.7" font-size="14.0" fill="#1e3a8a">⇒ 冻结 v（以及数据生成用的 T, Q）</text>
+  <line x1="381.0" y1="149.0" x2="381.0" y2="169.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="381.0,171.0 377.4,165.0 384.6,165.0" fill="#1d4ed8"/>
+  <rect x="100.0" y="172.0" width="562.0" height="111.0" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="113.0" y="193.7" font-size="14.0" fill="#134e4a">Stage B  视觉适配（每个下游任务一次）</text>
+  <text x="113.0" y="212.7" font-size="14.0" fill="#134e4a">D_vis: (I_t, R_t, A_t)  —— 少量示教，无特权标签、可与 D_RL 不配对</text>
+  <text x="113.0" y="231.7" font-size="14.0" fill="#134e4a">I_t --E_vis(DINOv2-Small)--&gt; F_t --Q--&gt; Z_latent</text>
+  <text x="113.0" y="250.7" font-size="14.0" fill="#134e4a">min L_FM(v 冻结; Z=Z_latent, R_t)</text>
+  <text x="113.0" y="269.7" font-size="14.0" fill="#134e4a">⇒ 冻结 v；E_vis 只在小学习率（0~0.2x）下更新</text>
+</svg>

@@ -1,0 +1,1360 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.02.04 大文件 LFS 与数据集版本管理, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.02.04 大文件 LFS 与数据集版本管理 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.02.04 大文件 LFS 与数据集版本管理</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/">01.02 版本控制与协作</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/">
+                                <span class="chip bg-color">版本控制与协作</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/" class="post-category">
+                                01.02 版本控制与协作
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.02 版本控制与协作</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Git 的对象库是”全量、内容寻址、每个克隆都拿到全部历史”的设计，这对源码完美，对 rosbag、点云、模型权重、HDF5 数据集是灾难：一个大文件被修改 10 次就让每个克隆多出 10 份体积，且 <code>git clone</code> 无法只拉最新版。<strong>Git LFS</strong>（Large File Storage）用<strong>指针文件</strong>替换大文件、把内容放到独立的对象存储，让 Git 侧只记录一个 130 字节的文本指针。本文推导”直接提交 vs LFS”的仓库体积随版本数的增长函数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>，说明指针文件的格式与 <code>smudge/clean</code> 过滤器机制；给出数据集版本管理（代码与数据分离、DVC 式的 <code>.dvc</code> 文件、内容哈希清单）的对比；并用纯 Python 实现指针编解码、对象统计与”如果去掉历史大文件体积会降多少”的估算。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>Git 里存什么</th>
+<th>历史增长</th>
+<th>需要服务端</th>
+<th>典型工具</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直接提交</td>
+<td>全量二进制，每个版本一份</td>
+<td>线性 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></span></td>
+<td>否</td>
+<td>原生 git</td>
+</tr>
+<tr>
+<td>Git LFS</td>
+<td>文本指针（130 B）+ 外部对象</td>
+<td>指针 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>；对象可只拉一份</td>
+<td>是（LFS 端点）</td>
+<td>git-lfs、GitHub&#x2F;GitLab LFS</td>
+</tr>
+<tr>
+<td>数据版本管理</td>
+<td><code>.dvc</code> 元数据 + 远程存储校验和</td>
+<td>元数据小</td>
+<td>远程可用 S3&#x2F;NAS</td>
+<td>DVC</td>
+</tr>
+<tr>
+<td>外部清单</td>
+<td>文件名 + SHA-256 的 manifest</td>
+<td>文本</td>
+<td>任意存储</td>
+<td>自写脚本、Hugging Face datasets</td>
+</tr>
+<tr>
+<td><code>git-annex</code></td>
+<td>符号链接 + annex 对象</td>
+<td>符号链接</td>
+<td>任意</td>
+<td>git-annex</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人数据集的典型形态：10 小时的 rosbag 约 30–80 GB；一辆车一天的激光雷达点云 100 GB 量级；一个模仿学习演示轨迹集合几十 GB；一个策略 checkpoint 几十 MB 到几 GB。开发者常犯的两个错：</p>
+<ol>
+<li><strong><code>git add weights.pt</code> 一把梭</strong>：文件 200 MB 进了对象库。此后每次小改一次权重就多 200 MB；<code>.git</code> 目录变成 5 GB，同事 <code>git clone</code> 要半小时，CI 每次 <code>actions/checkout</code> 都超时。哪怕后来 <code>git rm</code> 掉，<strong>历史里那份 blob 还在</strong>，daemon 仍会把它传给每个新克隆。</li>
+<li><strong>把数据集和代码混在同一个仓库</strong>：数据换一版（新增 500 条演示）就是一次几十 GB 的”提交”，而代码 diff 只有 3 行。代码评审、CI、IDE、<code>git grep</code> 全被拖慢；且数据集往往有访问控制（内部资产不能进公共仓库），与代码的权限模型不兼容。</li>
+</ol>
+<p>两个问题的数学根源是”内容寻址 + 克隆即全量”：历史里每个不同的 blob 都作为独立对象永久保留，除非重写历史并 gc。要解决，必须把”大块内容”搬到 Git 对象库之外，Git 里只留一个可解析的引用。这就是 LFS 的指针（pointer）与数据集管理工具的”元文件”。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-仓库体积的增长模型"><a href="#2-1-仓库体积的增长模型" class="headerlink" title="2.1 仓库体积的增长模型"></a>2.1 仓库体积的增长模型</h4><p>设一个文件大小为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 字节，版本数为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span>，每版改变量占 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span>（完全重写 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>，逐字节只改少量 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>）。不加 LFS 时，zlib&#x2F;pack 对二进制文件压缩率很低，第 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 个版本所需新增对象近似为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>（若整体重写）或 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">s</span></span></span></span></span>（若增量高度相似且 pack 找到了 delta）。于是期望对象库体积为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">direct</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.1032em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">ρ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>而对于 LFS，Git 里每个版本是 130 字节左右的指针，对象存储里每个版本的 blob 大小仍是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>，但<strong>对象存储可以只拉取当前 checkout 所需的版本</strong>（无 <code>--all</code> 时按引用拉），且在 clone 时可以通过 <code>GIT_LFS_SKIP_SMUDGE=1</code> 只要指针。</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">lfs, git</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord">130</span><span class="mspace"> </span><span class="mord text"><span class="mord">B</span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">lfs, full</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">git</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mord">.</span></span></span></span></span></div>
+<p>两条曲线的交叉点在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>，即 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span> 后 LFS 的 git 侧就明显更小；更关键的是 <code>git clone</code> 不必下载 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span></span></span></span></span>。实际文本仓库里 <code>.git</code> 体积的另一个增长项是 <strong>tree 对象</strong>：每次提交都会新增沿途所有目录的 tree，若有 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 层嵌套则每个提交新增 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 个 tree（每个 100–300 B），对高频提交（每日数十次）的仓库影响也不小。</p>
+<h4 id="2-2-LFS-指针格式与-clean-smudge-过滤"><a href="#2-2-LFS-指针格式与-clean-smudge-过滤" class="headerlink" title="2.2 LFS 指针格式与 clean&#x2F;smudge 过滤"></a>2.2 LFS 指针格式与 clean&#x2F;smudge 过滤</h4><p>LFS 的指针是一个纯文本文件（LF 换行）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">version https://git-lfs.github.com/spec/v1</span><br><span class="line">oid sha256:4d7a214614ab2935c943f9e0ff69d22eadbb8f32b1258daaa5e2ca24d17e2393</span><br><span class="line">size 12345</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>version</code>：协议版本；</li>
+<li><code>oid</code>：内容 SHA-256 的十六进制（与 Git 的 SHA-1 不同，防碰撞更强）；</li>
+<li><code>size</code>：字节数。</li>
+</ul>
+<p>Git 的 <code>.gitattributes</code> 里写 <code>*.pt filter=lfs diff=lfs merge=lfs -text</code>，触发两个过滤器：</p>
+<ul>
+<li><strong>clean</strong>（工作区 → 对象库，<code>git add</code> 时）：把真实文件内容搬到 <code>.git/lfs/objects/&lt;oid 前 2&gt;/&lt;后 2&gt;/&lt;oid&gt;</code>，把 130 B 的指针写进 index；</li>
+<li><strong>smudge</strong>（对象库 → 工作区，<code>checkout</code> 时）：读指针，从本地缓存或远程 LFS 服务器取对象，还原文件；对象缺失时得到的是指针文本（”pointer file”），需要 <code>git lfs pull</code>。</li>
+</ul>
+<p>因此”工作区里的 <code>weights.pt</code> 是 200 MB，<code>git show HEAD:weights.pt</code> 却只有 130 B”是正常现象——前者经过了 smudge，后者是库里的原始对象。判断”文件是否真被 LFS 管住”要 <code>git lfs ls-files</code> 与 <code>git lfs status</code>，而不是看 <code>ls -lh</code>。</p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>方向</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败症状</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>clean</td>
+<td>工作区 → index</td>
+<td>原始字节</td>
+<td>指针</td>
+<td>未在 <code>.gitattributes</code> 登记 → 原始字节入库</td>
+</tr>
+<tr>
+<td>smudge</td>
+<td>index → 工作区</td>
+<td>指针</td>
+<td>原始字节</td>
+<td>对象不在本地且远端不可达 → 文件变成 130 B 文本</td>
+</tr>
+<tr>
+<td>diff</td>
+<td>比较</td>
+<td>两个指针</td>
+<td><code>oid</code>&#x2F;<code>size</code> 差异</td>
+<td>需要 <code>git lfs diff</code> 或 <code>GIT_EXTERNAL_DIFF</code></td>
+</tr>
+<tr>
+<td>pre-push</td>
+<td>推送前</td>
+<td>需上传的 oid 列表</td>
+<td>上传对象</td>
+<td>没装 <code>git lfs install</code> → 只推了指针，远端缺对象</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-内容哈希与去重"><a href="#2-3-内容哈希与去重" class="headerlink" title="2.3 内容哈希与去重"></a>2.3 内容哈希与去重</h4><p>LFS 的 oid 是 SHA-256：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">oid</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">256</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span></span></span></span></span>。相同内容（例如同一份预训练权重在多个仓库里）得到相同 oid，于是：</p>
+<ul>
+<li>同一仓库内即使不同文件名，LFS 对象也只存一份；</li>
+<li>跨仓库复用取决于 LFS 服务器是否共享存储，GitHub 上游通常<strong>不</strong>跨仓库共享，所以复制仓库会复制对象。</li>
+</ul>
+<p>SHA-256 对 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span></span> 个对象的碰撞概率是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">257</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">18</span></span></span></span></span></span></span></span></span><span class="mord">/2.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">77</span></span></span></span></span></span></span></span></span></span></span></span></span>，可忽略；它的抗碰撞性至今没有实际攻击，因此 LFS 根本不使用 Git 的 SHA-1。</p>
+<h4 id="2-4-数据集版本管理的三种模式"><a href="#2-4-数据集版本管理的三种模式" class="headerlink" title="2.4 数据集版本管理的三种模式"></a>2.4 数据集版本管理的三种模式</h4><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>代码仓库里</th>
+<th>数据放哪</th>
+<th>版本标识</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同仓库 + LFS</td>
+<td>指针</td>
+<td>LFS 服务端</td>
+<td>Git commit SHA</td>
+<td>一个 SHA 锁定一切</td>
+<td>平台配额（GitHub 1 GB 免费存储&#x2F;月流量）</td>
+</tr>
+<tr>
+<td>数据仓库分离</td>
+<td>空（或只需 <code>data_ref.txt</code>）</td>
+<td>独立 repo（可也用 LFS）或对象存储</td>
+<td>子模块 &#x2F; submodule SHA</td>
+<td>权限与体积解耦</td>
+<td>需要同步两个仓库的版本</td>
+</tr>
+<tr>
+<td>DVC &#x2F; manifest</td>
+<td><code>.dvc</code> 文件（含 md5&#x2F;etag 与 S3 路径）</td>
+<td>S3&#x2F;GCS&#x2F;NAS&#x2F;本地缓存</td>
+<td><code>*.dvc</code> 的版本</td>
+<td>无大文件拉取即可切换版本；<code>dvc checkout</code> 按需取</td>
+<td>需要配置 remote；文件不是 Git 对象，<code>git clone</code> 后还需 <code>dvc pull</code></td>
+</tr>
+</tbody></table>
+<p>对科研项目，实践上推荐”<strong>manifest 优先</strong>“：数据目录下放一个 <code>MANIFEST.sha256</code>（<code>sha256sum</code> 生成），代码仓库只追踪 <code>manifest</code> 与 <code>dataset_card.md</code>（来源、许可、划分、统计），数据本体放 NAS 或对象存储。理由：数据通常受”不可公开”约束、体量远大于代码、更新频率低；而 manifest 是<strong>可验证的接口</strong>——任何环境下 <code>sha256sum -c MANIFEST.sha256</code> 都能判定数据是否完整。</p>
+<h4 id="2-5-历史清理：为什么-git-rm-不够"><a href="#2-5-历史清理：为什么-git-rm-不够" class="headerlink" title="2.5 历史清理：为什么 git rm 不够"></a>2.5 历史清理：为什么 <code>git rm</code> 不够</h4><p>因为对象库里 blob 是按内容寻址的，<code>git rm --cached weights.pt</code> 只改变了新提交的 tree；旧 commit 仍引用该 blob 的 tree，blob 仍可达。要真正删除需要<strong>改写历史</strong>：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord">∀</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">历史</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord text"><span class="mord">tree</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord cjk_fallback">去掉</span><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">的条目</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord cjk_fallback">重建的</span><span class="mord"> commit</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">所有</span><span class="mord"> ref </span><span class="mord cjk_fallback">指向</span><span class="mord"> </span></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></div>
+<p>然后 <code>git reflog expire --expire=now --all &amp;&amp; git gc --prune=now</code>。<code>git filter-repo</code>（取代了旧的 <code>filter-branch</code>）就是做这件事的标准工具：<code>git filter-repo --path weights.pt --invert-paths</code> 或 <code>--strip-blobs-bigger-than 1M</code>。注意它会重写所有 commit SHA，<strong>所有协作者都必须重新 clone</strong>，这是破坏性操作。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-指针的编解码"><a href="#3-1-指针的编解码" class="headerlink" title="3.1 指针的编解码"></a>3.1 指针的编解码</h4><p>编码：给定内容 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>，计算 <code>oid</code>、<code>size</code>，输出三行 + 结尾换行，总长度</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.9202em;vertical-align:-1.2758em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span style="top:-1.7242em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord texttt mtight">version ...</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">62</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2758em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0709em;vertical-align:-1.4264em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span style="top:-1.6737em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0813em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">256</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">64</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4264em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2758em;vertical-align:-1.5258em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.75em;"><span style="top:-1.4742em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord texttt mtight">size ...</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.75em;"><span class="svg-align" style="top:-2.102em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord text"><span class="mord">digits</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">size</span></span><span class="mclose">)</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.898em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.5258em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">130</span><span class="mspace"> </span><span class="mord text"><span class="mord">B</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>解码：逐行匹配 <code>key value</code>，必须恰好有 <code>version</code>&#x2F;<code>oid</code>&#x2F;<code>size</code> 三个键，<code>oid</code> 必须 64 位十六进制。健壮性要求：解码器不能直接 <code>split(&#39;\n&#39;)</code> 就假设顺序——Git LFS 规范允许扩展键（例如 <code>x-custom</code>），必须按 key 解析并忽略未知键。</p>
+<h4 id="3-2-判断”这个文件该不该-LFS”"><a href="#3-2-判断”这个文件该不该-LFS”" class="headerlink" title="3.2 判断”这个文件该不该 LFS”"></a>3.2 判断”这个文件该不该 LFS”</h4><p>一个工程判据是”大小 × 修改次数”阈值。设阈值 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>（实践取 1 MiB），若文件大小 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 或后缀在二进制集合（<code>.pt .pth .onnx .bag .mcap .hdf5 .ply .pcd .npy .npz .so .bin</code>）中，则用 LFS。更定量地，若预计仓库剩余生命周期内文件会变更 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 次，且团队有 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 人 clone，则总浪费约为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">s</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>超过 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>（一次 LFS pull）时就该用 LFS。在 CI 中更实用的做法是<strong>客户端钩子 + <code>check-added-large-files</code></strong> 双保险：钩子按文件大小拦（&gt; 500 KB 报错并提示 <code>git lfs track</code>），或在 pre-commit 里用 <code>--maxkb</code>。</p>
+<h4 id="3-3-示意图：直接提交与-LFS-的仓库结构对比"><a href="#3-3-示意图：直接提交与-LFS-的仓库结构对比" class="headerlink" title="3.3 示意图：直接提交与 LFS 的仓库结构对比"></a>3.3 示意图：直接提交与 LFS 的仓库结构对比</h4><svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="l1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="16" y="16" width="300" height="280" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="28" y="38" font-size="13" fill="#991b1b" font-weight="600">直接提交：每个版本一份 blob</text>
+  <rect x="32" y="56" width="84" height="52" rx="6" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="40" y="76" font-size="11" fill="#991b1b">commit 1</text>
+  <text x="40" y="94" font-size="10" fill="#991b1b">weights.pt</text>
+  <rect x="132" y="56" width="84" height="52" rx="6" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="140" y="76" font-size="11" fill="#991b1b">commit 2</text>
+  <text x="140" y="94" font-size="10" fill="#991b1b">weights.pt'</text>
+  <rect x="232" y="56" width="72" height="52" rx="6" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="240" y="76" font-size="11" fill="#991b1b">commit n</text>
+  <text x="240" y="94" font-size="10" fill="#991b1b">…</text>
+  <line x1="116" y1="82" x2="132" y2="82" stroke="#b91c1c" stroke-width="1.4"/>
+  <line x1="216" y1="82" x2="232" y2="82" stroke="#b91c1c" stroke-width="1.4"/>
+  <rect x="32" y="130" width="272" height="40" rx="6" fill="#fff" stroke="#b91c1c" stroke-dasharray="4 3"/>
+  <text x="44" y="146" font-size="11" fill="#991b1b">.git/objects：n × 200 MB 的 blob</text>
+  <text x="44" y="162" font-size="11" fill="#991b1b">每次 clone 下载全部历史</text>
+  <text x="32" y="196" font-size="11" fill="#991b1b">git rm --cached 只改新 tree，</text>
+  <text x="32" y="214" font-size="11" fill="#991b1b">旧 blob 仍可达 → 必须 filter-repo</text>
+  <text x="32" y="252" font-size="11" fill="#475467">V(n) ≈ n · s</text>
+  <text x="32" y="270" font-size="11" fill="#475467">n=10, s=200 MB → 2 GB</text>
+
+  <rect x="350" y="16" width="314" height="280" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+  <text x="362" y="38" font-size="13" fill="#065f46" font-weight="600">Git LFS：Git 里只有指针</text>
+  <rect x="366" y="56" width="84" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="374" y="76" font-size="11" fill="#065f46">commit 1</text>
+  <text x="374" y="94" font-size="10" fill="#065f46">pointer1</text>
+  <rect x="466" y="56" width="84" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="474" y="76" font-size="11" fill="#065f46">commit 2</text>
+  <text x="474" y="94" font-size="10" fill="#065f46">pointer2</text>
+  <rect x="566" y="56" width="84" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="574" y="76" font-size="11" fill="#065f46">commit n</text>
+  <text x="574" y="94" font-size="10" fill="#065f46">pointer_n</text>
+  <line x1="450" y1="82" x2="466" y2="82" stroke="#0f766e" stroke-width="1.4"/>
+  <line x1="550" y1="82" x2="566" y2="82" stroke="#0f766e" stroke-width="1.4"/>
+  <rect x="366" y="130" width="284" height="54" rx="6" fill="#fff" stroke="#0f766e"/>
+  <text x="376" y="148" font-size="10" fill="#065f46" font-family="monospace">version https://git-lfs.github.com/spec/v1</text>
+  <text x="376" y="162" font-size="10" fill="#065f46" font-family="monospace">oid sha256:4d7a…2393</text>
+  <text x="376" y="176" font-size="10" fill="#065f46" font-family="monospace">size 209715200</text>
+  <rect x="366" y="204" width="284" height="44" rx="6" fill="#ecfeff" stroke="#0e7490"/>
+  <text x="378" y="222" font-size="11" fill="#155e75">LFS 对象存储：n × 200 MB</text>
+  <text x="378" y="238" font-size="11" fill="#155e75">clone 时按需 smudge，可跳过</text>
+  <text x="366" y="270" font-size="11" fill="#065f46">Git 侧 V(n) ≈ n · 130 B ≈ 1.3 KB</text>
+  <text x="366" y="288" font-size="11" fill="#065f46">对象存储与代码仓库解耦</text>
+  <line x1="598" y1="108" x2="510" y2="130" stroke="#0f766e" stroke-width="1.3" marker-end="url(#l1)"/>
+</svg>
+
+<h4 id="3-4-算法：从-git-log-numstat-估算可回收体积"><a href="#3-4-算法：从-git-log-numstat-估算可回收体积" class="headerlink" title="3.4 算法：从 git log --numstat 估算可回收体积"></a>3.4 算法：从 <code>git log --numstat</code> 估算可回收体积</h4><p>Git 不直接给出”每个 blob 多大”，但 <code>git rev-list --objects --all | git cat-file --batch-check=&#39;%(objecttype) %(objectname) %(objectsize) %(rest)&#39;</code> 给出每个可达对象的类型与大小。过滤 <code>blob</code>，按路径分组、按时间排序，就能算出每个路径的历史总大小、当前大小与”若只保留最新版可省多少”：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">reclaimable</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.2037em;vertical-align:-1.4382em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4382em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">(</span></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.7655em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.4141em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3531em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span></div>
+<p>对 LFS 仓库，<code>git lfs ls-files -s</code> 给出指针对应的 size，同样可算；对 <code>filter-repo --strip-blobs-bigger-than T</code> 的效果预期就是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2528em;vertical-align:-0.5028em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1786em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span><span class="mrel mtight">&gt;</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5028em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>。</p>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的脚本实现：LFS 指针的编码&#x2F;解码（含扩展键的处理与大写十六进制拒绝），<code>.gitattributes</code> 规则匹配（直观的 glob 前缀&#x2F;后缀&#x2F;通配），基于模拟的 <code>rev-list</code> 输出计算”可直接回收的历史体积”，以及 <code>V(n)</code> 模型对比。它只用标准库。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Model Git LFS pointers, size accounting, and history bloat.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> hashlib</span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"></span><br><span class="line">OID_RE = re.<span class="built_in">compile</span>(<span class="string">r&quot;^sha256:[0-9a-f]&#123;64&#125;$&quot;</span>)</span><br><span class="line">POINTER_KEYS = (<span class="string">&quot;version&quot;</span>, <span class="string">&quot;oid&quot;</span>, <span class="string">&quot;size&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">lfs_pointer</span>(<span class="params">data: <span class="built_in">bytes</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the canonical LFS pointer text for some file content.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        data: Raw file bytes (e.g. b&#x27;weights...&#x27;).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        A three-line pointer followed by a newline.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> (<span class="string">&quot;version https://git-lfs.github.com/spec/v1\n&quot;</span></span><br><span class="line">            <span class="string">f&quot;oid sha256:<span class="subst">&#123;hashlib.sha256(data).hexdigest()&#125;</span>\n&quot;</span></span><br><span class="line">            <span class="string">f&quot;size <span class="subst">&#123;<span class="built_in">len</span>(data)&#125;</span>\n&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">parse_pointer</span>(<span class="params">text: <span class="built_in">str</span></span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">str</span>] | <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Parse an LFS pointer; return None when it is not valid.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        text: Candidate pointer text (only the first ~1 KiB matters).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        Dict with version/oid/size, or None if any is missing or</span></span><br><span class="line"><span class="string">        malformed. Unknown keys are allowed and ignored.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(text) &gt; <span class="number">1024</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line">    fields = &#123;&#125;</span><br><span class="line">    <span class="keyword">for</span> line <span class="keyword">in</span> text.splitlines():</span><br><span class="line">        <span class="keyword">if</span> line.strip():</span><br><span class="line">            key, _, val = line.partition(<span class="string">&quot; &quot;</span>)</span><br><span class="line">            fields[key] = val</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> <span class="built_in">all</span>(k <span class="keyword">in</span> fields <span class="keyword">for</span> k <span class="keyword">in</span> POINTER_KEYS):</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> OID_RE.<span class="keyword">match</span>(fields[<span class="string">&quot;oid&quot;</span>]) <span class="keyword">or</span> <span class="keyword">not</span> fields[<span class="string">&quot;size&quot;</span>].isdigit():</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">return</span> &#123;k: fields[k] <span class="keyword">for</span> k <span class="keyword">in</span> POINTER_KEYS&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">matches_attr</span>(<span class="params">path: <span class="built_in">str</span>, pattern: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Match a .gitattributes glob (&#x27;*&#x27; and &#x27;?&#x27;, optional dir prefix).</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        path: Repo-relative path with forward slashes.</span></span><br><span class="line"><span class="string">        pattern: One whitespace-separated pattern token.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        True if path matches pattern.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> <span class="string">&quot;/&quot;</span> <span class="keyword">in</span> pattern:</span><br><span class="line">        head, _, tail = pattern.partition(<span class="string">&quot;*&quot;</span>)</span><br><span class="line">        <span class="keyword">return</span> path.startswith(head) <span class="keyword">and</span> path.endswith(tail)</span><br><span class="line">    name = path.rsplit(<span class="string">&quot;/&quot;</span>, <span class="number">1</span>)[-<span class="number">1</span>]</span><br><span class="line">    rx = (<span class="string">&quot;^&quot;</span> + re.escape(pattern).replace(<span class="string">r&quot;\*&quot;</span>, <span class="string">&quot;[^/]*&quot;</span>)</span><br><span class="line">          .replace(<span class="string">r&quot;\?&quot;</span>, <span class="string">&quot;[^/]&quot;</span>) + <span class="string">&quot;$&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> re.<span class="keyword">match</span>(rx, name) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">bloat_report</span>(<span class="params">history: <span class="built_in">list</span>[<span class="built_in">tuple</span>[<span class="built_in">str</span>, <span class="built_in">str</span>, <span class="built_in">int</span>]]</span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">int</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return totals and reclaimable bytes from (commit, path, size).&quot;&quot;&quot;</span></span><br><span class="line">    latest: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">int</span>] = &#123;&#125;</span><br><span class="line">    total = <span class="number">0</span></span><br><span class="line">    <span class="keyword">for</span> _, path, size <span class="keyword">in</span> history:  <span class="comment"># ordered oldest -&gt; newest</span></span><br><span class="line">        total += size</span><br><span class="line">        latest[path] = size</span><br><span class="line">    keep = <span class="built_in">sum</span>(latest.values())</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;total&quot;</span>: total, <span class="string">&quot;keep_latest&quot;</span>: keep,</span><br><span class="line">            <span class="string">&quot;reclaimable&quot;</span>: total - keep&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    data = <span class="string">b&quot;neural-net weights&quot;</span> * <span class="number">1000</span></span><br><span class="line">    text = lfs_pointer(data)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;pointer lines:&quot;</span>, <span class="built_in">len</span>(text.splitlines()), <span class="string">&quot;bytes:&quot;</span>, <span class="built_in">len</span>(text))</span><br><span class="line">    <span class="built_in">print</span>(text.splitlines()[<span class="number">1</span>][:<span class="number">24</span>] + <span class="string">&quot;...&quot;</span>)</span><br><span class="line">    parsed = parse_pointer(text)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;roundtrip size match:&quot;</span>, parsed[<span class="string">&quot;size&quot;</span>] == <span class="built_in">str</span>(<span class="built_in">len</span>(data)))</span><br><span class="line"></span><br><span class="line">    bad = [<span class="string">&quot;&quot;</span>, <span class="string">&quot;oid sha256:&quot;</span> + <span class="string">&quot;0&quot;</span> * <span class="number">64</span>,</span><br><span class="line">           <span class="string">&quot;version x\noid sha256:&quot;</span> + <span class="string">&quot;ab&quot;</span> * <span class="number">32</span>,</span><br><span class="line">           text.replace(<span class="string">&quot;sha256:&quot;</span>, <span class="string">&quot;SHA256:&quot;</span>)]</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;invalid pointers rejected:&quot;</span>,</span><br><span class="line">          [parse_pointer(x) <span class="keyword">is</span> <span class="literal">None</span> <span class="keyword">for</span> x <span class="keyword">in</span> bad])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;extra keys accepted:&quot;</span>, parse_pointer(text + <span class="string">&quot;x-k: v\n&quot;</span>) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>)</span><br><span class="line">    <span class="keyword">for</span> pat <span class="keyword">in</span> [<span class="string">&quot;*.pt&quot;</span>, <span class="string">&quot;models/*.pt&quot;</span>, <span class="string">&quot;*.bag&quot;</span>]:</span><br><span class="line">        <span class="keyword">for</span> path <span class="keyword">in</span> [<span class="string">&quot;models/policy.pt&quot;</span>, <span class="string">&quot;a/b/c.bag&quot;</span>, <span class="string">&quot;README.md&quot;</span>]:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;  <span class="subst">&#123;path:18s&#125;</span> vs <span class="subst">&#123;pat:12s&#125;</span> -&gt; &quot;</span></span><br><span class="line">                  <span class="string">f&quot;<span class="subst">&#123;matches_attr(path, pat)&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    hist = [(<span class="string">&quot;c1&quot;</span>, <span class="string">&quot;weights.pt&quot;</span>, <span class="number">200</span>), (<span class="string">&quot;c2&quot;</span>, <span class="string">&quot;weights.pt&quot;</span>, <span class="number">210</span>),</span><br><span class="line">            (<span class="string">&quot;c3&quot;</span>, <span class="string">&quot;weights.pt&quot;</span>, <span class="number">190</span>), (<span class="string">&quot;c1&quot;</span>, <span class="string">&quot;src/a.py&quot;</span>, <span class="number">1</span>),</span><br><span class="line">            (<span class="string">&quot;c2&quot;</span>, <span class="string">&quot;src/a.py&quot;</span>, <span class="number">1</span>)]</span><br><span class="line">    rep = bloat_report(hist)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;bloat report (MB):&quot;</span>, rep)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;V_direct(10) =&quot;</span>,</span><br><span class="line">          <span class="number">10</span> * <span class="number">200</span> * <span class="number">1024</span> ** <span class="number">2</span> // <span class="number">1024</span> ** <span class="number">2</span>, <span class="string">&quot;MiB&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;V_lfs_git(10) =&quot;</span>, <span class="number">10</span> * <span class="number">130</span>, <span class="string">&quot;bytes&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;zero-byte pointer ok:&quot;</span>, parse_pointer(lfs_pointer(<span class="string">b&quot;&quot;</span>))[<span class="string">&quot;size&quot;</span>])</span><br><span class="line">    <span class="keyword">assert</span> parse_pointer(lfs_pointer(<span class="string">b&quot;&quot;</span>))[<span class="string">&quot;size&quot;</span>] == <span class="string">&quot;0&quot;</span></span><br><span class="line">    <span class="keyword">assert</span> rep == &#123;<span class="string">&quot;total&quot;</span>: <span class="number">602</span>, <span class="string">&quot;keep_latest&quot;</span>: <span class="number">191</span>, <span class="string">&quot;reclaimable&quot;</span>: <span class="number">411</span>&#125;</span><br><span class="line">    <span class="keyword">assert</span> parse_pointer(text)[<span class="string">&quot;oid&quot;</span>].startswith(<span class="string">&quot;sha256:&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">pointer lines: 3 bytes: 130</span><br><span class="line">oid sha256:a1f828831a63f...</span><br><span class="line">roundtrip size match: True</span><br><span class="line">invalid pointers rejected: [True, True, True, True]</span><br><span class="line">extra keys accepted: True</span><br><span class="line">  models/policy.pt   vs *.pt         -&gt; True</span><br><span class="line">  a/b/c.bag          vs *.pt         -&gt; False</span><br><span class="line">  README.md          vs *.pt         -&gt; False</span><br><span class="line">  models/policy.pt   vs models/*.pt  -&gt; True</span><br><span class="line">  a/b/c.bag          vs models/*.pt  -&gt; False</span><br><span class="line">  README.md          vs models/*.pt  -&gt; False</span><br><span class="line">  models/policy.pt   vs *.bag        -&gt; False</span><br><span class="line">  a/b/c.bag          vs *.bag        -&gt; True</span><br><span class="line">  README.md          vs *.bag        -&gt; False</span><br><span class="line">bloat report (MB): &#123;&#x27;total&#x27;: 602, &#x27;keep_latest&#x27;: 191, &#x27;reclaimable&#x27;: 411&#125;</span><br><span class="line">V_direct(10) = 2000 MiB</span><br><span class="line">V_lfs_git(10) = 1300 bytes</span><br><span class="line">zero-byte pointer ok: 0</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>指针恰好 3 行、130 字节（<code>len(text)==130</code>），与 Git LFS 规范一致；<code>oid</code> 是内容 SHA-256，可以用 <code>sha256sum</code> 对同一文件手工验证。<code>zero-byte pointer ok: 0</code> 说明空文件也能由指针表示（<code>size 0</code>）。</li>
+<li>四条非法样本均被拒绝：空文本、缺 <code>version</code>&#x2F;<code>size</code>、只有 32 字节的 <code>oid</code>、以及把 <code>sha256:</code> 前缀改成大写的写法——<code>OID_RE</code> 只认小写 64 位十六进制 + 固定前缀。扩展键 <code>x-k: v</code> 被接受并忽略，符合向前兼容的要求。</li>
+<li><code>.gitattributes</code> 规则：<code>*.pt</code> 匹配任意目录下 basename 为 <code>.pt</code> 的文件（<code>models/policy.pt</code> 为 True），<code>models/*.pt</code> 只匹配 <code>models/</code> 下一层（<code>a/b/c.bag</code> 与 <code>README.md</code> 均为 False），<code>*.bag</code> 由 basename 匹配到 <code>a/b/c.bag</code>。注意真实 git 的 <code>models/*.pt</code> 语义是”从 .gitattributes 所在目录起”且 <code>*</code> 可匹配多级目录（<code>**</code> 则显式跨目录）；这里展示的是简化版本。</li>
+<li>体积账本：<code>weights.pt</code> 三个版本 200+210+190&#x3D;600 MB，<code>src/a.py</code> 两版各 1 MB，共 602 MB；按路径只保留最新一份得 <code>keep_latest = 190 + 1 = 191</code>，可回收 <code>602 - 191 = 411</code> MB。若打算用 <code>filter-repo --strip-blobs-bigger-than 100M</code> 清理，就是这个 <code>reclaimable</code> 量级。</li>
+<li><code>V_direct(10) = 2000 MiB</code> 即 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">200</span><span class="mspace"> </span><span class="mord text"><span class="mord">MiB</span></span></span></span></span></span>，而 LFS 的 Git 侧只有 <code>10×130 = 1300 bytes</code>——三个数量级的差别最直接地回答了”为什么要把大文件交给 LFS”。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong><code>git lfs install</code> 是每用户一次的钩子注册，但 <code>.gitattributes</code> 要进仓库</strong>。只装客户端不加规则，文件仍然按原始字节入库；判断是否被管住用 <code>git lfs ls-files</code>，不要看工作区文件大小。</li>
+<li><strong><code>.gitattributes</code> 的规则覆盖要小心</strong>：<code>*.pt filter=lfs</code> 会连小文件也走 LFS（每次 checkout 都要取对象）；可以用 <code>*.pt filter=lfs diff=lfs merge=lfs -text</code> 加 <code>git lfs migrate info</code> 先看哪些被选中。<code>-text</code> 禁止行尾规范化（对二进制是必须的）。</li>
+<li><strong>已经犯的错：把大文件提交进历史</strong>。先 <code>git lfs migrate import --include=&#39;*.pt&#39; --everything</code> 把它转成 LFS（会重写历史）或 <code>git filter-repo --strip-blobs-bigger-than 5M</code> 直接删掉；两种都会改 SHA，需要全员重新 clone 并 <code>git push --force</code>。<code>filter-repo</code> 前先 <code>git clone --mirror</code> 做备份。</li>
+<li><strong>LFS 的对象要与远端对齐</strong>：只推了指针而对象没上传（断网&#x2F;配额满）时，别人 checkout 得到的是 130 字节文本。<code>git lfs push --all origin main</code> 与 <code>git lfs fsck</code> 可检查；CI 中若检出错误，设置 <code>GIT_LFS_SKIP_SMUDGE=1</code> 先跳过，再对需要的路径 <code>git lfs pull --include</code>.</li>
+<li><strong>配额与流量</strong>：GitHub 的 LFS 有存储与月流量配额（默认 1 GB 存储 + 1 GB&#x2F;月带宽），一个 30 GB 的 rosbag 仓库用 LFS 会被限；要评估用对象存储或 DVC。企业自建可用 GitLab 的 LFS 存储或 <code>lfs-server</code> 兼容的 S3 网关。</li>
+<li><strong>数据集用 manifest 而不是”隐含在 commit 里”</strong>：<code>sha256sum -c MANIFEST.sha256</code> 是零依赖的完整性检查；manifest 与 <code>dataset_card.md</code>（来源、许可、划分、样本数、已知偏差）一起进 Git，数据本体放 NAS&#x2F;S3。这样数据可审计、可追溯，且代码仓库保持轻量。</li>
+<li><strong>DVC 的 <code>.dvc</code> 文件是缓存键而非内容</strong>：<code>dvc add data/train</code> 生成 <code>train.dvc</code>（含 <code>md5</code>、<code>size</code>、<code>path</code>），<code>dvc push</code> 把内容放到配置的 remote；换机器 <code>dvc pull</code>。<code>dvc repro</code> 把”数据版本 + 代码 + 参数 → 产物”的依赖图流水化，适合”数据集与实验一一对应”的场景，但要求 <code>.dvc/cache</code> 或 remote 可访问。</li>
+<li><strong>submodule 不是数据版本管理的替代品</strong>：它只是”引用另一个 Git 仓库的某个 SHA”，如果数据仓本身用 LFS，克隆方仍要 <code>git submodule update --init --recursive</code> 并配置 LFS；且 submodule 的指针与主仓的提交容易不同步，需要 CI 校验。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>大文件进 Git 对象库的代价是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>：每个版本一份 blob 且克隆时全量下载，<code>git rm</code> 不回收已进入历史的对象。Git LFS 把库里的文件换成 130 字节的 SHA-256 指针，通过 <code>gitattributes</code> 的 clean&#x2F;smudge 过滤器在两端自动转换，使 Git 侧体积降到 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">ℓ</span></span></span></span></span> 并让大对象按需拉取。数据集的更好实践是”代码仓只追踪 manifest &#x2F; <code>.dvc</code> 元数据，数据本体放对象存储并在各环境按校验和验证”；已经污染的仓库用 <code>git filter-repo</code> 或 <code>git lfs migrate</code> 重写历史并通知全员。下一篇把提交前的本地检查推到远端：GitHub Actions 的流水线。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-02-04-专属"><a href="#01-02-04-专属" class="headerlink" title="01.02.04 专属"></a>01.02.04 专属</h3><p><strong>规范与官方文档</strong></p>
+<ul>
+<li>GitHub Docs, <em>About Git Large File Storage</em> — <a target="_blank" rel="noopener" href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage">https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage</a></li>
+<li>Git LFS, <em>Specification</em>（pointer 格式、batch API、locking）— <a target="_blank" rel="noopener" href="https://github.com/git-lfs/git-lfs/blob/main/docs/spec.md">https://github.com/git-lfs/git-lfs/blob/main/docs/spec.md</a></li>
+<li>Git LFS, <em>git-lfs-migrate(1)</em> &#x2F; <em>git-lfs-track(1)</em> — <a target="_blank" rel="noopener" href="https://github.com/git-lfs/git-lfs/tree/main/docs">https://github.com/git-lfs/git-lfs/tree/main/docs</a></li>
+<li>Git, <em>gitattributes(5)</em>（filter、diff、merge 驱动与 <code>-text</code>）— <a target="_blank" rel="noopener" href="https://git-scm.com/docs/gitattributes">https://git-scm.com/docs/gitattributes</a></li>
+<li>Git, <em>git-filter-repo</em> — <a target="_blank" rel="noopener" href="https://github.com/newren/git-filter-repo">https://github.com/newren/git-filter-repo</a> （官方推荐的替代 <code>filter-branch</code> 的工具）</li>
+<li>DVC, <em>Documentation</em>（<code>dvc add</code>&#x2F;<code>dvc push</code>&#x2F;<code>dvc repro</code>、.dvc 文件格式）— <a target="_blank" rel="noopener" href="https://dvc.org/doc">https://dvc.org/doc</a></li>
+<li>GitHub Docs, <em>Managing large files — About storage and bandwidth usage</em> — <a target="_blank" rel="noopener" href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-storage-and-bandwidth-usage">https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-storage-and-bandwidth-usage</a></li>
+</ul>
+<p><strong>书与文章</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Chapter 7 “Git Tools — Submodules”（与数据仓库分离的对比）。</li>
+<li>Prem Kumar, “Git LFS: How to handle large files in Git”（各类教程可自行检索；此处不列具体 URL 以免失效）。</li>
+<li>Hugging Face, <em>Datasets — Loading and sharing</em> — <a target="_blank" rel="noopener" href="https://huggingface.co/docs/datasets">https://huggingface.co/docs/datasets</a> （manifest 与数据集卡片的数据版本实践）。</li>
+</ul>
+<p><strong>工具</strong></p>
+<ul>
+<li>git-annex — <a target="_blank" rel="noopener" href="https://git-annex.branchable.com/">https://git-annex.branchable.com</a></li>
+<li>git-sizer — <a target="_blank" rel="noopener" href="https://github.com/github/git-sizer">https://github.com/github/git-sizer</a> （仓库体积与对象形状分析）</li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.01-Git-%E5%86%85%E9%83%A8%E6%A8%A1%E5%9E%8B%EF%BC%9A%E5%AF%B9%E8%B1%A1%E3%80%81%E5%BC%95%E7%94%A8%E4%B8%8E-DAG/" title="01.02.01 Git 内部模型：对象、引用与 DAG">Git 内部模型：对象、引用与 DAG</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.03-%E6%8F%90%E4%BA%A4%E8%A7%84%E8%8C%83%E4%B8%8E-pre-commit-%E9%92%A9%E5%AD%90/" title="01.02.03 提交规范与 pre-commit 钩子">提交规范与 pre-commit 钩子</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.05-GitHub-Actions-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E6%B0%B4%E7%BA%BF/" title="01.02.05 GitHub Actions 自动化流水线">GitHub Actions 自动化流水线</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.08-%E5%AE%9E%E9%AA%8C%E7%AE%A1%E7%90%86%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0/01.08.01-W&B%E3%80%81MLflow-%E4%B8%8E-TensorBoard-%E9%80%89%E5%9E%8B/" title="01.08.01 W&amp;B、MLflow 与 TensorBoard 选型">W&amp;B、MLflow 与 TensorBoard 选型</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.04-%E5%A4%A7%E6%96%87%E4%BB%B6-LFS-%E4%B8%8E%E6%95%B0%E6%8D%AE%E9%9B%86%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.04-%E5%A4%A7%E6%96%87%E4%BB%B6-LFS-%E4%B8%8E%E6%95%B0%E6%8D%AE%E9%9B%86%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/">
+                                    <span class="chip bg-color">版本控制与协作</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.05-GitHub-Actions-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E6%B0%B4%E7%BA%BF/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/16.jpg" class="responsive-img" alt="01.02.05 GitHub Actions 自动化流水线">
+                        
+                        <span class="card-title">01.02.05 GitHub Actions 自动化流水线</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/" class="post-category">
+                                    01.02 版本控制与协作
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/">
+                        <span class="chip bg-color">版本控制与协作</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.03-%E6%8F%90%E4%BA%A4%E8%A7%84%E8%8C%83%E4%B8%8E-pre-commit-%E9%92%A9%E5%AD%90/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/5.jpg" class="responsive-img" alt="01.02.03 提交规范与 pre-commit 钩子">
+                        
+                        <span class="card-title">01.02.03 提交规范与 pre-commit 钩子</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/" class="post-category">
+                                    01.02 版本控制与协作
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/">
+                        <span class="chip bg-color">版本控制与协作</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 689" width="732" height="689" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="732" height="689" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="306.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="36.7" font-size="14.0" fill="#1e3a8a">症状：周期抖动大 / 端到端延迟超预算</text>
+  <rect x="16.0" y="55.0" width="346.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="75.7" font-size="14.0" fill="#1e3a8a">先隔离时钟：同机打点时间差是否 &lt; 50 µs？</text>
+  <rect x="42.0" y="94.0" width="482.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="114.7" font-size="14.0" fill="#134e4a">否 → 打点本身有问题：时钟域混用 / 日志在热路径 / 内存分配</text>
+  <path d="M24.0 110.5 L40.0 110.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="133.0" width="146.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="153.7" font-size="14.0" fill="#134e4a">是 → 进入下一层</text>
+  <path d="M24.0 149.5 L40.0 149.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="16.0" y="172.0" width="674.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="192.7" font-size="14.0" fill="#1e3a8a">看「唤醒延迟」分布（定时器到期 → 线程开始跑）：用 cyclictest -m -t -n -p80 -i1000</text>
+  <rect x="42.0" y="211.0" width="602.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="231.7" font-size="14.0" fill="#134e4a">max &gt;&gt; p99 → 偶发抢占/中断：查 /proc/interrupts、IRQ affinity、NMI看门狗</text>
+  <path d="M24.0 227.5 L40.0 227.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="250.0" width="658.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="270.7" font-size="14.0" fill="#134e4a">分布整体偏高 → CPU 降频/调频（cpupower frequency-set -g performance）、C-states</text>
+  <path d="M24.0 266.5 L40.0 266.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="289.0" width="538.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="309.7" font-size="14.0" fill="#134e4a">尾巴来自 page fault / 缺页 → 预分配、mlockall、避免热路径 malloc</text>
+  <path d="M24.0 305.5 L40.0 305.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="16.0" y="328.0" width="466.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="348.7" font-size="14.0" fill="#1e3a8a">看「调度延迟」：perf sched latency，/proc/PID/schedstat</text>
+  <rect x="42.0" y="367.0" width="530.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="387.7" font-size="14.0" fill="#134e4a">高延迟线程被抢占 → SCHED_FIFO + chrt、isolcpus、PREEMPT_RT 内核</text>
+  <path d="M24.0 383.5 L40.0 383.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="406.0" width="298.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="426.7" font-size="14.0" fill="#134e4a">同一核上有中断 → 隔离核 + 中断亲和</text>
+  <path d="M24.0 422.5 L40.0 422.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="16.0" y="445.0" width="426.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="465.7" font-size="14.0" fill="#1e3a8a">看「通信延迟」：DDS 的 send→recv、回调函数执行时间</text>
+  <rect x="42.0" y="484.0" width="482.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="504.7" font-size="14.0" fill="#134e4a">20 ms 级周期 → 发现机制/心跳、QoS 队列深度（见 01.06.08）</text>
+  <path d="M24.0 500.5 L40.0 500.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="523.0" width="426.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="543.7" font-size="14.0" fill="#134e4a">大消息拷贝 → loaned message、零拷贝、shm transport</text>
+  <path d="M24.0 539.5 L40.0 539.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="16.0" y="562.0" width="354.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="582.7" font-size="14.0" fill="#1e3a8a">看「控制律执行时间」：p50/p99，是否接近 T</text>
+  <rect x="42.0" y="601.0" width="354.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="621.7" font-size="14.0" fill="#134e4a">接近 → 降维/查表/预计算、把非实时任务迁出</text>
+  <path d="M24.0 617.5 L40.0 617.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <rect x="42.0" y="640.0" width="306.0" height="33.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="55.0" y="660.7" font-size="14.0" fill="#134e4a">远低于 → 瓶颈在调度或通信，不在算法</text>
+  <path d="M24.0 656.5 L40.0 656.5" stroke="#64748b" stroke-width="1.5" fill="none"/>
+</svg>

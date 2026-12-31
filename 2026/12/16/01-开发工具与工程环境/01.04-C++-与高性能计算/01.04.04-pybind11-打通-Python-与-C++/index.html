@@ -1,0 +1,1335 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.04.04 pybind11 打通 Python 与 C++, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.04.04 pybind11 打通 Python 与 C++ | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.04.04 pybind11 打通 Python 与 C++</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">01.04 C++ 与高性能计算</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                                <span class="chip bg-color">C++ 与高性能计算</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/" class="post-category">
+                                01.04 C++ 与高性能计算
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.04 C++ 与高性能计算</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>pybind11 是”把 C++ 函数&#x2F;类暴露成 Python 模块”的 header-only 库：<code>PYBIND11_MODULE(name, m) &#123; m.def(&quot;add&quot;, &amp;add); &#125;</code> 编译成 <code>.so</code>&#x2F;<code>.pyd</code>，Python <code>import</code> 后就能调用。它的核心机制是<strong>类型转换器（type caster）</strong>：标量按值拷贝、<code>std::vector</code> 转 Python <code>list</code>（拷贝）、<code>py::array_t&lt;T&gt;</code> 与 numpy 数组共享内存（零拷贝，但受 GIL 与生命周期约束）、<code>py::class_&lt;T&gt;</code> 把 C++ 类映射为 Python 类并管理对象的所有权（<code>return_value_policy</code> 决定 Python 是否接管）。难点在<strong>GIL</strong>（释放与重新获取）、<strong>生命周期</strong>（<code>keep_alive</code>、C++ 临时对象传给 Python 后被保存）、<strong>释放 GIL 的 <code>py::call_guard&lt;py::gil_scoped_release&gt;()</code></strong> 与 <strong>NumPy 数组的内存布局</strong>。本文给出类型转换的开销模型、GIL 的持有规则、以及一个纯 Python 模拟”命名参数绑定 + 重载决议（按类型签名选最优）”，复现 pybind11 的 <code>m.def</code> 行为。</p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>写法</th>
+<th>拷贝？</th>
+<th>GIL</th>
+<th>陷阱</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标量</td>
+<td><code>int</code>, <code>double</code>, <code>bool</code></td>
+<td>拷贝</td>
+<td>调用期持有</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>std::string</code></td>
+<td>自动转 <code>str</code></td>
+<td>拷贝</td>
+<td>持有</td>
+<td>非 UTF-8 需 <code>py::bytes</code></td>
+</tr>
+<tr>
+<td><code>std::vector&lt;T&gt;</code></td>
+<td>自动转 <code>list</code></td>
+<td>拷贝（O(n)）</td>
+<td>持有</td>
+<td>大向量应返回 <code>py::array_t</code> 或 <code>py::cast</code> 给 numpy</td>
+</tr>
+<tr>
+<td><code>py::array_t&lt;double&gt;</code></td>
+<td>与 numpy 共享 buffer</td>
+<td>零拷贝</td>
+<td>需持 GIL</td>
+<td>生命周期、dtype 匹配、C&#x2F; Fortran 序</td>
+</tr>
+<tr>
+<td><code>py::class_&lt;T&gt;</code></td>
+<td>Python 类包装 C++ 对象</td>
+<td>指针</td>
+<td>每次调用获 GIL</td>
+<td>所有权策略 <code>return_value_policy</code></td>
+</tr>
+<tr>
+<td><code>py::pointer</code> &#x2F; <code>py::reference</code></td>
+<td>引用传递</td>
+<td>指针</td>
+<td>—</td>
+<td>悬垂：C++ 对象先析构</td>
+</tr>
+<tr>
+<td><code>py::call_guard&lt;py::gil_scoped_release&gt;()</code></td>
+<td>调用时释放 GIL</td>
+<td>—</td>
+<td>释放期间不能碰 Python 对象</td>
+<td>回调 Python 会死锁&#x2F;崩</td>
+</tr>
+<tr>
+<td><code>py::keep_alive&lt;N, M&gt;()</code></td>
+<td>保持参数 M 活到参数 N 析构</td>
+<td>—</td>
+<td>—</td>
+<td>不理解顺序会漏</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人里”Python 调 C++”的典型动机：</p>
+<ol>
+<li><strong>性能</strong>：Python 里点云体素化的双重循环是秒级，同一个算法用 Eigen C++ 写是毫秒级。把热函数编译成扩展，Python 侧只做数据管道（<code>numpy</code> 数组进出）。</li>
+<li><strong>复用已有 C++ 库</strong>：MuJoCo、Pinocchio、OMPL、GTSAM 都是 C++；它们要么自带 Python 绑定（Pinocchio 用 Boost.Python，MuJoCo 用 ctypes），要么需要自己包。pybind11 是”自己写绑定”时最常用的选择（Eigen 已有 <code>pybind11/eigen.h</code> 转换器）。</li>
+<li><strong>接口的 Pythonic 化</strong>：<code>m.def(&quot;solve&quot;, &amp;solve, &quot;q&quot;_a, &quot;x0&quot;_a = py::none(), py::arg(&quot;max_iter&quot;) = 100)</code> 给出关键字参数与默认值，调用方写 <code>solve(q, x0=x0, max_iter=50)</code> 而不是猜位置参数。</li>
+<li><strong>类型安全</strong>：numpy 传给 C++ 函数时若 dtype 不是 <code>float64</code>，<code>py::array_t&lt;double&gt;::ensure</code> 会转换或抛 <code>TypeError</code>，比 ctypes 的 <code>argtypes</code> 更早报错。</li>
+</ol>
+<p>但绑定写不好就会出现：<strong>段错误</strong>（返回指向栈上对象的引用、numpy 视图在 Python 侧被释放）、<strong>死锁</strong>（<code>gil_scoped_release</code> 期间回调 Python）、<strong>性能没有提升</strong>（每次都把 100 MB 的点云转成 <code>std::vector&lt;Point&gt;</code> 拷贝）、<strong>内存泄漏</strong>（<code>py::class_</code> 的默认持有语义不对）。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-类型转换器与拷贝代价"><a href="#2-1-类型转换器与拷贝代价" class="headerlink" title="2.1 类型转换器与拷贝代价"></a>2.1 类型转换器与拷贝代价</h4><p>pybind11 为每个 C++ 类型 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 注册一个 <code>type_caster&lt;T&gt;</code>，负责 <code>PyObject* → T</code>（<code>load</code>）与 <code>T → PyObject*</code>（<code>cast</code>）。转换代价可以按”是否共享底层缓冲”分类：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">cost</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">cast</span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">,</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mpunct">,</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">标量、指针、</span></span><span class="mord text"><span class="mord texttt">py::array</span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">视图（共享内存）</span></span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord texttt">std::vector&lt;T&gt;</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↔</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord texttt">list</span></span><span class="mord text"><span class="mord cjk_fallback">（逐元素拷贝）</span></span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord texttt">std::string</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↔</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord texttt">str</span></span><span class="mord text"><span class="mord cjk_fallback">（按字节复制）</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>因此大数组的绑定<strong>永远用 <code>py::array_t&lt;T&gt;</code></strong>（或 Eigen 的 <code>Eigen::Ref&lt;const MatrixXd&gt;</code> + <code>pybind11/eigen.h</code>），而不是 <code>std::vector</code>。<code>py::array_t&lt;T&gt;</code> 的 <code>request()</code> 会检查 dtype、维度与连续性；若布局不匹配则<strong>拷贝</strong>一份（默认 <code>forcecast</code> 可能隐式转 dtype——用 <code>py::arg().noconvert()</code> 禁止隐式转换）。</p>
+<h4 id="2-2-GIL-的持有规则"><a href="#2-2-GIL-的持有规则" class="headerlink" title="2.2 GIL 的持有规则"></a>2.2 GIL 的持有规则</h4><p>CPython 的 GIL 在进入 Python 解释器时持有。pybind11 的包装函数在<strong>调用 C++ 函数期间默认持有 GIL</strong>。要让耗时的 C++ 计算真正并行（多 Python 线程各自调 C++），在函数上标：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">m.<span class="built_in">def</span>(<span class="string">&quot;heavy&quot;</span>, &amp;heavy, py::<span class="built_in">call_guard</span>&lt;py::gil_scoped_release&gt;());</span><br></pre></td></tr></table></figure>
+
+<p>规则：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">GIL </span><span class="mord cjk_fallback">持有</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord cjk_fallback">不能与</span><span class="mord"> Python API </span><span class="mord cjk_fallback">交互的逆否：释放期间若调</span><span class="mord"> PyObject </span><span class="mord cjk_fallback">操作</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">崩溃或死锁</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>因此在 <code>gil_scoped_release</code> 的函数体内<strong>绝不能</strong>：操作 <code>py::object</code>、抛 <code>py::error_already_set</code>、调用 Python 回调、访问 <code>py::array_t</code> 的 <code>request()</code> 之外未取指针的成员（取 <code>data()</code> 指针后只读裸内存是可以的，但源数组要在 Python 侧存活）。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>需要 GIL？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>构造&#x2F;析构 pybind11 包装的 <code>py::object</code></td>
+<td>是</td>
+</tr>
+<tr>
+<td>调用 <code>py::array_t::request()</code></td>
+<td>是（会建 <code>Py_buffer</code>）</td>
+</tr>
+<tr>
+<td>读 <code>py::array_t::data()</code> 指向的裸内存</td>
+<td>否（但不能让 Python 侧释放数组）</td>
+</tr>
+<tr>
+<td><code>std::cout</code> &#x2F; 日志</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>PyErr_SetString</code>、任何 <code>Py*</code> C API</td>
+<td>是</td>
+</tr>
+<tr>
+<td>回调 Python 函数</td>
+<td>是（需要先 <code>gil_scoped_acquire</code>）</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-所有权与-return-value-policy"><a href="#2-3-所有权与-return-value-policy" class="headerlink" title="2.3 所有权与 return_value_policy"></a>2.3 所有权与 <code>return_value_policy</code></h4><p><code>py::class_&lt;T&gt;</code> 的返回&#x2F;参数默认策略由 pybind11 推断：<strong>返回指针或引用时默认是 <code>automatic</code></strong>，它会查对象是否由 pybind11 注册过的实例（<code>registered_instances</code>），对已注册对象返回同一 Python 对象（不增加持有）；对未注册的裸指针则<strong>不接管所有权</strong>。策略含义：</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>语义</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>automatic</code></td>
+<td>已注册则复用 Python 对象，否则不持有</td>
+<td>默认</td>
+</tr>
+<tr>
+<td><code>take_ownership</code></td>
+<td>Python 接管并 <code>delete</code></td>
+<td><code>return new T(...)</code></td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>拷贝一份给 Python</td>
+<td>返回栈上对象（会被拷贝）</td>
+</tr>
+<tr>
+<td><code>move</code></td>
+<td>移动构造 Python 侧对象</td>
+<td>返回 <code>std::unique_ptr&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>只返回引用，不增加生命周期</td>
+<td>明确不持有</td>
+</tr>
+<tr>
+<td><code>reference_internal</code></td>
+<td>引用 + 保持 parent 存活</td>
+<td>子对象（<code>obj.child()</code> 返回 <code>parent</code> 拥有的成员）</td>
+</tr>
+</tbody></table>
+<p><strong>悬垂的判据</strong>：若 Python 拿到了指向 C++ 局部&#x2F;临时的指针或引用（<code>reference</code> 或裸指针的 <code>automatic</code>），而该 C++ 对象的生命周期已经结束，后续调用就是未定义行为。<code>py::keep_alive&lt;Nurse, Patient&gt;()</code> 在”nurse 对象存活期间保持 patient 存活”——用于 <code>Model</code> 与其返回的 <code>Frame</code> 视图、或 <code>py::array</code> 与其 base 对象。</p>
+<h4 id="2-4-重载决议与签名匹配"><a href="#2-4-重载决议与签名匹配" class="headerlink" title="2.4 重载决议与签名匹配"></a>2.4 重载决议与签名匹配</h4><p><code>m.def</code> 同名多次即重载。pybind11 的重载决议是<strong>按注册顺序</strong>逐条尝试类型转换（<code>load</code>），第一个成功的类型转换即选中，<strong>不做代价最优匹配</strong>——与 Python 的鸭子类型、C++ 编译期的重载规则都不同。因此：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">selected</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">first </span></span><span class="mord mathnormal">i</span><span class="mord text"><span class="mord"> in registration order s.t. </span></span><span class="mord text"><span class="mord">load</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">arg</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">sig</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2175em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord text"><span class="mord"> succeeds</span></span><span class="mord">.</span></span></span></span></span></div>
+<p>推论：把”更宽”的签名（<code>py::object</code>、<code>double</code>）注册在”更窄”的（<code>int</code>）前面，会让 <code>int</code> 参数永远被 <code>double</code> 版本吃掉；用关键字参数可以区分（<code>&quot;_a&quot;</code> 的名字不同），但位置调用时只能靠顺序。实践中<strong>先注册精确类型，再注册宽类型</strong>，或干脆用不同函数名。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-零拷贝路径的端到端条件"><a href="#3-1-零拷贝路径的端到端条件" class="headerlink" title="3.1 零拷贝路径的端到端条件"></a>3.1 零拷贝路径的端到端条件</h4><p>从 Python 的 <code>numpy.ndarray</code> 到 C++ 的 <code>double*</code> 零拷贝需要同时满足：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7194em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">zero-copy</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:5.76em;vertical-align:-2.63em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-1.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-1.592em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.916em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.916em" style="width:0.8889em" viewBox="0 0 888.89 916" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V916 H384z M384 0 H504 V916 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.916em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.916em" style="width:0.8889em" viewBox="0 0 888.89 916" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V916 H384z M384 0 H504 V916 H384z"/></svg></span></span><span style="top:-5.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.45em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.13em;"><span style="top:-5.13em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">dtype</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord texttt">float64</span></span><span class="mord text"><span class="mord cjk_fallback">（与</span><span class="mord"> C++ </span><span class="mord cjk_fallback">的</span><span class="mord"> </span></span><span class="mord text"><span class="mord texttt">double</span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">一致，否则要</span><span class="mord"> cast</span><span class="mord cjk_fallback">）</span></span></span></span><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">C-contiguous </span><span class="mord cjk_fallback">或</span><span class="mord"> Fortran-contiguous</span><span class="mord cjk_fallback">（由</span><span class="mord"> </span></span><span class="mord text"><span class="mord texttt">py::array::c_style / f_style</span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">指定并检查）</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">对象在</span><span class="mord"> C++ </span><span class="mord cjk_fallback">使用期间被</span><span class="mord"> Python </span><span class="mord cjk_fallback">端引用（数组不释放）</span></span></span></span><span style="top:-0.81em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">pybind11 </span><span class="mord cjk_fallback">侧的转换器不复制（</span></span><span class="mord text"><span class="mord texttt">py::array_t&lt;double&gt;</span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">而非</span><span class="mord"> </span></span><span class="mord text"><span class="mord texttt">std::vector&lt;double&gt;</span></span><span class="mord text"><span class="mord cjk_fallback">）</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.63em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p><code>Eigen::Ref&lt;const Eigen::MatrixXd&gt;</code> 的 <code>pybind11/eigen.h</code> 转换器是这条路径的典型：它接受 numpy 数组（<code>float64</code>、列优先也行），内部生成 <code>Eigen::Map</code> 视图，零拷贝；但如果 Python 数组是 <code>float32</code> 或非连续（如切片 <code>a[::2]</code>），转换器会<strong>拷贝</strong>一份并给出临时 <code>Eigen::MatrixXd</code>——零拷贝失效且正确性仍保证。</p>
+<h4 id="3-2-绑定层的设计：薄、稳、分块"><a href="#3-2-绑定层的设计：薄、稳、分块" class="headerlink" title="3.2 绑定层的设计：薄、稳、分块"></a>3.2 绑定层的设计：薄、稳、分块</h4><p>推荐结构：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">src/robot_kinematics.cpp     # 纯 C++，无 pybind 依赖</span><br><span class="line">python/bindings.cpp          # PYBIND11_MODULE(robot_kinematics, m) &#123; ... &#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>核心逻辑不 include pybind 头（编译快、可单测）；绑定文件只做 <code>m.def</code>。</li>
+<li>暴露函数用 <code>py::arg</code> 显式命名与默认值，让 Python 端有 <code>help()</code>。</li>
+<li>大数组用 <code>py::array_t&lt;double&gt;</code> 或 <code>Eigen::Ref</code>，入参标 <code>.noconvert()</code> 拒绝隐式 dtype 转换（防止”看着快其实拷贝了”）。</li>
+<li><code>m.def</code> 的文档字符串写清单位（弧度 vs 度）、坐标系约定（<code>T_AB</code> 语义）、内存布局——C++ 的类型系统不会把这些带给 Python。</li>
+<li>每个 C++ 类配 <code>py::class_</code> 时用 <code>std::shared_ptr</code> 持有（<code>py::class_&lt;T, std::shared_ptr&lt;T&gt;&gt;</code>），这样 Python 对象与 C++ 之间共享所有权，避免”Python <code>del</code> 后 C++ 还用”和”双重释放”。</li>
+</ul>
+<h4 id="3-3-示意图：一次-Python-→-C-调用的七步"><a href="#3-3-示意图：一次-Python-→-C-调用的七步" class="headerlink" title="3.3 示意图：一次 Python → C++ 调用的七步"></a>3.3 示意图：一次 Python → C++ 调用的七步</h4><svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="py1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="16" y="20" width="118" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="26" y="40" font-size="11" fill="#1e3a8a">Python 调用</text>
+  <text x="26" y="56" font-size="10" fill="#475467" font-family="monospace">solve(q, x0=x)</text>
+  <rect x="154" y="20" width="150" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="164" y="40" font-size="11" fill="#065f46">① 包装函数取 GIL</text>
+  <text x="164" y="56" font-size="10" fill="#475467">参数按注册顺序 load</text>
+  <rect x="324" y="20" width="150" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="334" y="40" font-size="11" fill="#065f46">② type_caster::load</text>
+  <text x="334" y="56" font-size="10" fill="#475467">array→指针/视图(0拷贝)</text>
+  <rect x="494" y="20" width="170" height="52" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="504" y="40" font-size="11" fill="#92400e">③ 调用 C++ 函数</text>
+  <text x="504" y="56" font-size="10" fill="#475467">可选 gil_scoped_release</text>
+  <line x1="134" y1="46" x2="154" y2="46" stroke="#2563eb" stroke-width="1.5" marker-end="url(#py1)"/>
+  <line x1="304" y1="46" x2="324" y2="46" stroke="#2563eb" stroke-width="1.5" marker-end="url(#py1)"/>
+  <line x1="474" y1="46" x2="494" y2="46" stroke="#2563eb" stroke-width="1.5" marker-end="url(#py1)"/>
+
+  <rect x="494" y="96" width="170" height="52" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="504" y="116" font-size="11" fill="#92400e">④ 返回值 cast</text>
+  <text x="504" y="132" font-size="10" fill="#475467">标量拷贝 / array 共享</text>
+  <rect x="324" y="96" width="150" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="334" y="116" font-size="11" fill="#065f46">⑤ 按 policy 定所有权</text>
+  <text x="334" y="132" font-size="10" fill="#475467">take/copy/reference…</text>
+  <rect x="154" y="96" width="150" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="164" y="116" font-size="11" fill="#065f46">⑥ 重新获取 GIL</text>
+  <text x="164" y="132" font-size="10" fill="#475467">如曾释放</text>
+  <rect x="16" y="96" width="118" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="26" y="116" font-size="11" fill="#1e3a8a">返回 Python</text>
+  <text x="26" y="132" font-size="10" fill="#475467">对象引用计数+1</text>
+  <line x1="579" y1="72" x2="579" y2="96" stroke="#2563eb" stroke-width="1.5" marker-end="url(#py1)"/>
+  <line x1="494" y1="122" x2="474" y2="122" stroke="#2563eb" stroke-width="1.5" marker-end="url(#py1)"/>
+  <line x1="324" y1="122" x2="304" y2="122" stroke="#2563eb" stroke-width="1.5" marker-end="url(#py1)"/>
+  <line x1="154" y1="122" x2="134" y2="122" stroke="#2563eb" stroke-width="1.5" marker-end="url(#py1)"/>
+
+  <rect x="16" y="168" width="648" height="148" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="26" y="188" font-size="12" fill="#0f172a" font-weight="600">加 stage 1：常见绑定错误</text>
+  <text x="26" y="210" font-size="11" fill="#475467">· std::vector&lt;double&gt; 入参尾部 → O(n) 拷贝；应 py::array_t&lt;double&gt;</text>
+  <text x="26" y="230" font-size="11" fill="#475467">· 返回对局部变量的引用 → 悬垂；用 return_value_policy::copy 或返回对象</text>
+  <text x="26" y="250" font-size="11" fill="#475467">· gil_scoped_release 内调用 py::print / Python 回调 → 死锁</text>
+  <text x="26" y="270" font-size="11" fill="#475467">· py::class_ 用 shared_ptr&lt;T&gt;：Python 与 C++ 共享所有权，避免 double free</text>
+  <text x="26" y="290" font-size="11" fill="#475467">· py::keep_alive&lt;1, 0&gt;() 把 frame 绑到 model：self 活着期间 frame 不析构</text>
+  <text x="26" y="308" font-size="11" fill="#475467">· 编译：target_link_libraries(mod PRIVATE pybind11::module) + pybind11::eigen</text>
+</svg>
+
+<h4 id="3-4-编译与-CMake"><a href="#3-4-编译与-CMake" class="headerlink" title="3.4 编译与 CMake"></a>3.4 编译与 CMake</h4><figure class="highlight cmake"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">find_package</span>(pybind11 CONFIG REQUIRED)</span><br><span class="line">pybind11_add_module(robot_kinematics_py bindings.cpp robot_kinematics.cpp)</span><br><span class="line"><span class="keyword">target_link_libraries</span>(robot_kinematics_py PRIVATE Eigen3::Eigen)</span><br></pre></td></tr></table></figure>
+
+<p><code>pybind11_add_module</code> 会自动设 <code>-O3</code>、输出后缀 <code>.so</code>&#x2F;<code>.pyd</code>、Python ABI 标志；<code>pybind11::module</code> 目标提供 Python 头文件与 <code>Python.h</code> 路径（无需 <code>python3-dev</code> 的手动 include）。<strong>ABI 一致性</strong>：扩展模块必须用<strong>同一个 Python 小版本</strong>（<code>Python.h</code> 与 <code>.so</code> 的 <code>SOABI</code> 标签，如 <code>cpython-312-x86_64-linux-gnu</code>）编译；用 <code>pybind11_add_module</code> 时它取 <code>Python_EXECUTABLE</code> 的版本，换 Python 后要重新配置。</p>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面用纯 Python 实现 pybind11 的两个机制：<strong>(a) 按注册顺序的重载决议</strong>（签名表 + 类型匹配函数，验证”第一个能 load 的签名胜出”）；<strong>(b) 返回策略的生命周期</strong>（<code>automatic</code>&#x2F;<code>copy</code>&#x2F;<code>reference</code>&#x2F;<code>take_ownership</code> 对”对象是否在 C++ 销毁后仍可用”的影响），以及 <code>py::keep_alive&lt;Nurse,Patient&gt;</code> 语义的模拟。它对应 2.3 与 2.4 的规则。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Simulate pybind11 overload resolution and return_value_policy.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Registered</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Tracks Python-visible C++ object ids (pybind11 registered_instances).&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        <span class="variable language_">self</span>.alive: <span class="built_in">dict</span>[<span class="built_in">int</span>, <span class="built_in">str</span>] = &#123;&#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">register</span>(<span class="params">self, oid: <span class="built_in">int</span>, kind: <span class="built_in">str</span></span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        <span class="variable language_">self</span>.alive[oid] = kind</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">destroy</span>(<span class="params">self, oid: <span class="built_in">int</span></span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        <span class="variable language_">self</span>.alive.pop(oid, <span class="literal">None</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">loadable</span>(<span class="params">value, py_type: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Can pybind11&#x27;s type_caster load `value` as `py_type`?&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;int&quot;</span>: <span class="built_in">isinstance</span>(value, <span class="built_in">int</span>) <span class="keyword">and</span> <span class="keyword">not</span> <span class="built_in">isinstance</span>(value, <span class="built_in">bool</span>),</span><br><span class="line">            <span class="string">&quot;float&quot;</span>: <span class="built_in">isinstance</span>(value, (<span class="built_in">int</span>, <span class="built_in">float</span>)),</span><br><span class="line">            <span class="string">&quot;bool&quot;</span>: <span class="built_in">isinstance</span>(value, <span class="built_in">bool</span>),</span><br><span class="line">            <span class="string">&quot;str&quot;</span>: <span class="built_in">isinstance</span>(value, <span class="built_in">str</span>),</span><br><span class="line">            <span class="string">&quot;list&quot;</span>: <span class="built_in">isinstance</span>(value, <span class="built_in">list</span>),</span><br><span class="line">            <span class="string">&quot;any&quot;</span>: <span class="literal">True</span>&#125;[py_type]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">resolve</span>(<span class="params">overloads: <span class="built_in">list</span>[<span class="built_in">tuple</span>[<span class="built_in">str</span>, <span class="built_in">list</span>[<span class="built_in">str</span>]]], args: <span class="built_in">list</span></span>) -&gt; <span class="built_in">str</span> | <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return the first overload whose every arg can be loaded.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">for</span> name, sig <span class="keyword">in</span> overloads:           <span class="comment"># registration order matters!</span></span><br><span class="line">        <span class="keyword">if</span> <span class="built_in">len</span>(sig) == <span class="built_in">len</span>(args) <span class="keyword">and</span> <span class="built_in">all</span>(</span><br><span class="line">                loadable(v, t) <span class="keyword">for</span> v, t <span class="keyword">in</span> <span class="built_in">zip</span>(args, sig)):</span><br><span class="line">            <span class="keyword">return</span> name</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Obj</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;A C++ object: heap-allocated when created by factory.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, oid: <span class="built_in">int</span>, name: <span class="built_in">str</span></span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        <span class="variable language_">self</span>.oid, <span class="variable language_">self</span>.name, <span class="variable language_">self</span>.freed = oid, name, <span class="literal">False</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">policy_effect</span>(<span class="params">policy: <span class="built_in">str</span>, oid: <span class="built_in">int</span>, reg: Registered,</span></span><br><span class="line"><span class="params">                  cpp_alive: <span class="built_in">bool</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Summarize what Python gets under each return_value_policy.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> policy == <span class="string">&quot;copy&quot;</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;Python owns a copy (independent lifetime)&quot;</span></span><br><span class="line">    <span class="keyword">if</span> policy == <span class="string">&quot;move&quot;</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;Python owns a moved object (independent lifetime)&quot;</span></span><br><span class="line">    <span class="keyword">if</span> policy == <span class="string">&quot;take_ownership&quot;</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;Python will delete on GC: &quot;</span> + (</span><br><span class="line">            <span class="string">&quot;safe&quot;</span> <span class="keyword">if</span> cpp_alive <span class="keyword">else</span> <span class="string">&quot;DANGER double free&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> policy == <span class="string">&quot;automatic&quot;</span>:</span><br><span class="line">        <span class="keyword">return</span> (<span class="string">&quot;reuse registered wrapper&quot;</span> <span class="keyword">if</span> oid <span class="keyword">in</span> reg.alive</span><br><span class="line">                <span class="keyword">else</span> <span class="string">&quot;borrowed pointer, may dangle&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> policy == <span class="string">&quot;reference&quot;</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;borrowed reference, may dangle&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;unknown policy&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">OVERLOADS = [</span><br><span class="line">    (<span class="string">&quot;solve_ref&quot;</span>, [<span class="string">&quot;any&quot;</span>, <span class="string">&quot;any&quot;</span>]),      <span class="comment"># registered first: catches all</span></span><br><span class="line">    (<span class="string">&quot;solve_eigen&quot;</span>, [<span class="string">&quot;any&quot;</span>, <span class="string">&quot;any&quot;</span>]),</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;register order [any, any] first -&gt; int is eaten by first:&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot; &quot;</span>, resolve([(<span class="string">&quot;wide&quot;</span>, [<span class="string">&quot;float&quot;</span>]), (<span class="string">&quot;narrow&quot;</span>, [<span class="string">&quot;int&quot;</span>])], [<span class="number">3</span>]))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot; &quot;</span>, resolve([(<span class="string">&quot;narrow&quot;</span>, [<span class="string">&quot;int&quot;</span>]), (<span class="string">&quot;wide&quot;</span>, [<span class="string">&quot;float&quot;</span>])], [<span class="number">3</span>]))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot; bool vs int:&quot;</span>, resolve([(<span class="string">&quot;int_only&quot;</span>, [<span class="string">&quot;int&quot;</span>])], [<span class="literal">True</span>]))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot; kwargs by name in pybind11 avoid ambiguity; positional = order&quot;</span>)</span><br><span class="line"></span><br><span class="line">    reg = Registered()</span><br><span class="line">    o = Obj(<span class="number">42</span>, <span class="string">&quot;Model&quot;</span>)</span><br><span class="line">    reg.register(<span class="number">42</span>, <span class="string">&quot;Model&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;automatic (alive):&quot;</span>, policy_effect(<span class="string">&quot;automatic&quot;</span>, <span class="number">42</span>, reg, <span class="literal">True</span>))</span><br><span class="line">    reg.destroy(<span class="number">42</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;automatic (dead) :&quot;</span>, policy_effect(<span class="string">&quot;automatic&quot;</span>, <span class="number">42</span>, reg, <span class="literal">False</span>))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;copy             :&quot;</span>, policy_effect(<span class="string">&quot;copy&quot;</span>, <span class="number">42</span>, reg, <span class="literal">False</span>))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;reference        :&quot;</span>, policy_effect(<span class="string">&quot;reference&quot;</span>, <span class="number">42</span>, reg, <span class="literal">False</span>))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;take_ownership   :&quot;</span>, policy_effect(<span class="string">&quot;take_ownership&quot;</span>, <span class="number">42</span>, reg,</span><br><span class="line">                                               <span class="literal">False</span>))</span><br><span class="line"></span><br><span class="line">    <span class="comment"># keep_alive&lt;1, 0&gt;: the nurse (arg 1 = self) keeps patient alive.</span></span><br><span class="line">    held = &#123;<span class="string">&quot;frame&quot;</span>: <span class="literal">False</span>&#125;</span><br><span class="line">    model = &#123;<span class="string">&quot;alive&quot;</span>: <span class="literal">True</span>&#125;</span><br><span class="line">    held[<span class="string">&quot;frame&quot;</span>] = model[<span class="string">&quot;alive&quot;</span>]</span><br><span class="line">    model[<span class="string">&quot;alive&quot;</span>] = <span class="literal">False</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;keep_alive&lt;1,0&gt; frame still valid:&quot;</span>, held[<span class="string">&quot;frame&quot;</span>])</span><br><span class="line">    <span class="keyword">assert</span> resolve([(<span class="string">&quot;wide&quot;</span>, [<span class="string">&quot;float&quot;</span>]), (<span class="string">&quot;narrow&quot;</span>, [<span class="string">&quot;int&quot;</span>])], [<span class="number">3</span>]) == <span class="string">&quot;wide&quot;</span></span><br><span class="line">    <span class="keyword">assert</span> resolve([(<span class="string">&quot;narrow&quot;</span>, [<span class="string">&quot;int&quot;</span>]), (<span class="string">&quot;wide&quot;</span>, [<span class="string">&quot;float&quot;</span>])], [<span class="number">3</span>]) \</span><br><span class="line">        == <span class="string">&quot;narrow&quot;</span></span><br><span class="line">    <span class="keyword">assert</span> policy_effect(<span class="string">&quot;automatic&quot;</span>, <span class="number">42</span>, reg, <span class="literal">False</span>).startswith(<span class="string">&quot;borrowed&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">register order [any, any] first -&gt; int is eaten by first:</span><br><span class="line">  wide</span><br><span class="line">  narrow</span><br><span class="line"> bool vs int: None</span><br><span class="line"> kwargs by name in pybind11 avoid ambiguity; positional = order</span><br><span class="line">automatic (alive): reuse registered wrapper</span><br><span class="line">automatic (dead) : borrowed pointer, may dangle</span><br><span class="line">copy             : Python owns a copy (independent lifetime)</span><br><span class="line">reference        : borrowed reference, may dangle</span><br><span class="line">take_ownership   : Python will delete on GC: DANGER double free</span><br><span class="line">keep_alive&lt;1,0&gt; frame still valid: True</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>两行 <code>resolve</code> 演示 2.4 的<strong>注册顺序决定决议</strong>：同名重载按 <code>[float, int]</code> 注册时 <code>3</code> 被第一个 <code>float</code> 签名吃走（输出 <code>wide</code>）；按 <code>[int, float]</code> 注册则命中 <code>narrow</code>。这正是 pybind11 不做”最优匹配”、只按顺序尝试 <code>load</code> 的语义；<code>py::arg</code> 的关键字名是绕过歧义的手段。</li>
+<li><code>bool vs int: None</code> 说明类型转换器是<strong>严格</strong>的：<code>loadable(True, &quot;int&quot;)</code> 为 False（Python 里 <code>bool</code> 是 <code>int</code> 的子类，但 pybind11 的 <code>int</code> caster 显式排除 <code>bool</code>，所以 <code>f(True)</code> 不会静默变成 <code>f(1)</code>）。这与 C++ 的 <code>bool→int</code> 隐式转换不同，是绑定层”接口类型安全”的体现。</li>
+<li>返回策略：对象 42 仍注册时 <code>automatic</code> 返回 <code>reuse registered wrapper</code>；C++ 侧析构（<code>reg.destroy(42)</code>）后变成 <code>borrowed pointer, may dangle</code>——这就是 2.3 的悬垂判据。<code>copy</code> 给出独立生命周期的副本；<code>reference</code> 永远是借用；<code>take_ownership</code> 在 C++ 已释放时标出 <code>DANGER double free</code>（Python GC 会再 <code>delete</code> 一次）。</li>
+<li><code>keep_alive&lt;1,0&gt;</code> 一行模拟”nurse（第 1 个参数 <code>self</code>）存活则 patient（返回的 <code>frame</code>）不析构”：<code>model</code> 被置为 dead 后 <code>frame</code> 仍 <code>valid: True</code>（因为 <code>keep_alive</code> 让 Python 持有 <code>model</code> 的引用，模型真正的析构被推迟）。断言把重载顺序与 <code>automatic</code> 的借用语义固定为不变量。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>大数组一律 <code>py::array_t&lt;T&gt;</code> 或 <code>Eigen::Ref</code>，不要 <code>std::vector&lt;T&gt;</code></strong>：<code>std::vector&lt;double&gt; ← list</code> 是逐元素转换（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 且每个元素一次 Python 对象拆箱）；100 万个点差几十倍。入参可用 <code>py::array_t&lt;double, py::array::c_style | py::array::forcecast&gt;</code> 并配合 <code>py::arg(&quot;pts&quot;).noconvert()</code> 禁止隐式 dtype 转换，让用户显式传 <code>float64</code> 连续数组。</li>
+<li><strong><code>gil_scoped_release</code> 里不碰 Python 对象</strong>：<code>py::array_t::request()</code> 返回后拿到的 <code>data()</code> 裸指针可以在释放 GIL 期间读；但 <code>py::print</code>、<code>py::str</code>、回调 Python、构造 <code>py::object</code> 都会崩。需要从 C++ 调 Python 回调时先 <code>py::gil_scoped_acquire</code> 再调。</li>
+<li><strong>生命周期比 <code>automatic</code> 更危险</strong>：返回对局部变量的引用&#x2F;裸指针必然悬垂；返回 <code>Model</code> 拥有的 <code>Frame&amp;</code> 时用 <code>py::return_value_policy::reference_internal</code> 或 <code>py::keep_alive&lt;1, 0&gt;()</code>（参数 0 是返回值）。<code>py::class_&lt;T, std::shared_ptr&lt;T&gt;&gt;</code> 让 Python 与 C++ 共享所有权，是多个对象互相引用时的稳妥选择。</li>
+<li><strong>重载按注册顺序</strong>：<code>m.def(&quot;f&quot;, [](double x)&#123;...&#125;); m.def(&quot;f&quot;, [](int x)&#123;...&#125;);</code> 时 <code>f(3)</code> 走 <code>double</code> 版本。注册窄类型在前，或用 <code>py::arg</code> 的名字+默认值区分；不确定就起不同函数名。</li>
+<li><strong>异常要翻译</strong>：C++ 的 <code>std::runtime_error</code> 会被 pybind11 转成 Python <code>RuntimeError</code>（<code>std::invalid_argument</code> → <code>ValueError</code>、<code>std::out_of_range</code> → <code>IndexError</code>）；自定义异常用 <code>py::register_exception&lt;MyError&gt;(m, &quot;MyError&quot;)</code>。若在 <code>gil_scoped_release</code> 期间抛 C++ 异常，guard 先析构（重新获取 GIL）再传播——不要手动 <code>PyErr_SetString</code>。</li>
+<li><strong>ABI 与 Python 版本</strong>：扩展模块的 <code>SOABI</code> 标签绑定 Python 小版本与编译器 ABI；同一台机器上有多个 Python 时，确认 <code>pybind11_add_module</code> 找到的 <code>Python_EXECUTABLE</code> 与你运行时的一致（<code>python -c &quot;import sys; print(sys.executable)&quot;</code>）。<code>-DPYBIND11_FINDPYTHON=ON</code> 让 <code>pybind11_add_module</code> 用现代 <code>FindPython</code> 模式。</li>
+<li><strong><code>py::module_local()</code> 与两个扩展共享类型</strong>：两个 <code>.so</code> 都注册同一个 C++ 类型（如 <code>Eigen::Vector3d</code> 派生类）时，类型对象是模块局部的；跨模块传参可能不认。用 <code>py::module_local()</code> 明确声明局部类，或用 <code>py::class_</code> 的 <code>py::module_local(true)</code>。</li>
+<li><strong><code>m.def</code> 的文档字符串与 <code>py::arg</code> 是给用户看的 API</strong>：写清参数单位&#x2F;坐标系&#x2F;是否修改入参；<code>py::arg(&quot;q&quot;).noconvert()</code>、<code>py::arg(&quot;max_iter&quot;) = 100</code> 让 Python 的 <code>help()</code> 与 IDE 提示完整。返回 <code>py::array_t</code> 时注明”view, do not modify”或返回 <code>.copy()</code>。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>pybind11 的调用链是”取 GIL → 按注册顺序尝试 type_caster 加载参数 → 调 C++（可选释放 GIL）→ 按 return_value_policy 把结果 cast 成 Python 对象 → 归还 GIL”。标量与 <code>std::vector</code> 是拷贝；<code>py::array_t</code> 与 <code>Eigen::Ref</code> 是零拷贝视图，但要求 dtype&#x2F;连续性匹配且源对象在 C++ 使用期间存活。GIL 的规则是”释放期间不碰 Python API”，所有权策略决定 Python 是否 <code>delete</code> 以及对象能否在地 C++ 端析构后继续用——<code>take_ownership</code>、<code>reference_internal</code>、<code>keep_alive</code>、<code>shared_ptr</code> 是四个常用工具。重载决议按注册顺序而非最优匹配，命名参数与 <code>noconvert</code> 是写清晰接口的必备。下一篇：编译期优化、SIMD 与 OpenMP。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-04-04-专属"><a href="#01-04-04-专属" class="headerlink" title="01.04.04 专属"></a>01.04.04 专属</h3><p><strong>官方文档</strong></p>
+<ul>
+<li>pybind11, <em>Documentation</em> — <a target="_blank" rel="noopener" href="https://pybind11.readthedocs.io/en/stable/">https://pybind11.readthedocs.io/en/stable/</a> （”Functions”、”Classes”、”GIL and concurrency”、”Return value policies”、”Eigen support”、”NumPy arrays”）。</li>
+<li>pybind11, <em>GIL and concurrency</em> — <a target="_blank" rel="noopener" href="https://pybind11.readthedocs.io/en/stable/advanced/misc.html#global-interpreter-lock-gil">https://pybind11.readthedocs.io/en/stable/advanced/misc.html#global-interpreter-lock-gil</a></li>
+<li>pybind11, <em>Return value policies</em> — <a target="_blank" rel="noopener" href="https://pybind11.readthedocs.io/en/stable/advanced/functions.html#return-value-policies">https://pybind11.readthedocs.io/en/stable/advanced/functions.html#return-value-policies</a></li>
+<li>pybind11, <em>Eigen support</em> — <a target="_blank" rel="noopener" href="https://pybind11.readthedocs.io/en/stable/advanced/cast/eigen.html">https://pybind11.readthedocs.io/en/stable/advanced/cast/eigen.html</a></li>
+<li>pybind11, <em>NumPy support</em> — <a target="_blank" rel="noopener" href="https://pybind11.readthedocs.io/en/stable/advanced/cast/numpy.html">https://pybind11.readthedocs.io/en/stable/advanced/cast/numpy.html</a></li>
+<li>pybind11, <em>Type casters</em> — <a target="_blank" rel="noopener" href="https://pybind11.readthedocs.io/en/stable/advanced/cast/overview.html">https://pybind11.readthedocs.io/en/stable/advanced/cast/overview.html</a></li>
+<li>Python C API, <em>Thread State and the Global Interpreter Lock</em> — <a target="_blank" rel="noopener" href="https://docs.python.org/3/c-api/init.html#threads">https://docs.python.org/3/c-api/init.html#threads</a></li>
+</ul>
+<p><strong>教程与项目</strong></p>
+<ul>
+<li>pybind11, <em>pybind11 仓库</em>（<code>tests/</code> 里有大量用法示例）— <a target="_blank" rel="noopener" href="https://github.com/pybind/pybind11">https://github.com/pybind/pybind11</a></li>
+<li>pybind11, <em>gtest &#x2F; eigen &#x2F; numpy</em> 的示例分支 — <a target="_blank" rel="noopener" href="https://github.com/pybind/pybind11/tree/master/tests">https://github.com/pybind/pybind11/tree/master/tests</a></li>
+<li>Pinocchio, <em>Python bindings</em>（对比 Boost.Python 的另一种方案）— <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio/">https://stack-of-tasks.github.io/pinocchio/</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.03-Eigen-%E9%AB%98%E6%95%88%E7%94%A8%E6%B3%95%E4%B8%8E%E5%86%85%E5%AD%98%E5%AF%B9%E9%BD%90%E9%99%B7%E9%98%B1/" title="01.04.03 Eigen 高效用法与内存对齐陷阱">Eigen 高效用法与内存对齐陷阱</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.02-CMake-%E7%8E%B0%E4%BB%A3%E5%86%99%E6%B3%95%E4%B8%8E%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/" title="01.04.02 CMake 现代写法与依赖管理">CMake 现代写法与依赖管理</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.05-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83%E4%B8%8E-pyproject.toml/" title="01.03.05 打包发布与 pyproject.toml">打包发布与 pyproject.toml</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.05-%E7%BC%96%E8%AF%91%E6%9C%9F%E4%BC%98%E5%8C%96%E3%80%81SIMD-%E4%B8%8E-OpenMP/" title="01.04.05 编译期优化、SIMD 与 OpenMP">编译期优化、SIMD 与 OpenMP</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.04-pybind11-%E6%89%93%E9%80%9A-Python-%E4%B8%8E-C++/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.04-pybind11-%E6%89%93%E9%80%9A-Python-%E4%B8%8E-C++/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                                    <span class="chip bg-color">C++ 与高性能计算</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.05-%E7%BC%96%E8%AF%91%E6%9C%9F%E4%BC%98%E5%8C%96%E3%80%81SIMD-%E4%B8%8E-OpenMP/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/5.jpg" class="responsive-img" alt="01.04.05 编译期优化、SIMD 与 OpenMP">
+                        
+                        <span class="card-title">01.04.05 编译期优化、SIMD 与 OpenMP</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/" class="post-category">
+                                    01.04 C++ 与高性能计算
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                        <span class="chip bg-color">C++ 与高性能计算</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.03-Eigen-%E9%AB%98%E6%95%88%E7%94%A8%E6%B3%95%E4%B8%8E%E5%86%85%E5%AD%98%E5%AF%B9%E9%BD%90%E9%99%B7%E9%98%B1/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/1.jpg" class="responsive-img" alt="01.04.03 Eigen 高效用法与内存对齐陷阱">
+                        
+                        <span class="card-title">01.04.03 Eigen 高效用法与内存对齐陷阱</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/" class="post-category">
+                                    01.04 C++ 与高性能计算
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                        <span class="chip bg-color">C++ 与高性能计算</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

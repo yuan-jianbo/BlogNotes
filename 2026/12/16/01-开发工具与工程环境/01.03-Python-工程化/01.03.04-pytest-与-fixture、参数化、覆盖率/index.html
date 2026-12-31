@@ -1,0 +1,1291 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.03.04 pytest 与 fixture、参数化、覆盖率, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.03.04 pytest 与 fixture、参数化、覆盖率 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.03.04 pytest 与 fixture、参数化、覆盖率</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">01.03 Python 工程化</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                <span class="chip bg-color">Python 工程化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                01.03 Python 工程化
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.03 Python 工程化</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>pytest 的核心不是 <code>assert</code>，而是三件事：<strong>测试发现与断言重写</strong>（<code>test_*.py</code> 里的 <code>test_*</code> 函数，<code>assert</code> 失败时打印两侧的值）、<strong>fixture 依赖注入</strong>（以函数参数名请求资源，<code>scope</code> 控制生命周期，<code>yield</code> 兼顾 teardown）、<strong>参数化</strong>（一套测试跑多组输入，即测试函数与数据集合的笛卡尔积）。覆盖率（coverage）则给出”被测代码被执行的比例”，但它是必要不充分指标：<strong>100% 行覆盖仍可能漏掉分支、异常与边界</strong>。本文给出 fixture 作用域的组合规则、参数化的测试数量公式、分支覆盖与行覆盖的区别，以及一个纯标准库实现的迷你测试运行器（fixture 依赖拓扑 + 参数化展开 + 行追踪），用它在”角度回绕”的样例上跑一遍，输出与 pytest 的 <code>-v</code> 和 <code>coverage report</code> 同构。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>机制</th>
+<th>关键参数</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发现</td>
+<td>按文件名 <code>test_*.py</code>&#x2F;<code>*_test.py</code> 与函数 <code>test_</code> 前缀</td>
+<td><code>testpaths</code>、<code>python_files</code></td>
+<td>测试类以 <code>Test</code> 开头才被收集</td>
+</tr>
+<tr>
+<td><code>assert</code></td>
+<td>断言重写（AST 改写）</td>
+<td>无需 <code>assertEqual</code></td>
+<td>用 <code>np.allclose</code> 返回布尔标量前先确认形状</td>
+</tr>
+<tr>
+<td>fixture</td>
+<td>参数名注入，可互相依赖</td>
+<td><code>scope</code>（function&#x2F;class&#x2F;module&#x2F;package&#x2F;session）、<code>autouse</code></td>
+<td>可变对象被多个测试共享（scope 太大）</td>
+</tr>
+<tr>
+<td><code>conftest.py</code></td>
+<td>目录级共享 fixture&#x2F;钩子</td>
+<td>就近生效</td>
+<td>放在 tests 根下被无关子目录继承</td>
+</tr>
+<tr>
+<td>参数化</td>
+<td><code>@pytest.mark.parametrize</code></td>
+<td><code>ids=</code>、<code>indirect=True</code></td>
+<td>参数是可变对象导致互相污染</td>
+</tr>
+<tr>
+<td>覆盖率</td>
+<td><code>pytest --cov</code></td>
+<td><code>branch = true</code>、<code>fail_under</code></td>
+<td>只追行覆盖、不看分支与例外</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>机器人代码的测试之所以难，是”<strong>状态多、依赖重、结果概率性</strong>“：</p>
+<ol>
+<li><strong>重量级资源</strong>：仿真器（MuJoCo）初始化要 1–2 秒、GPU 上下文几百毫秒、ROS 2 节点启动几秒。若每个测试函数都新建，500 个测试要 15 分钟。fixture 的 <code>scope=&quot;module&quot;</code>&#x2F;<code>&quot;session&quot;</code> 让一个仿真实例被整个模块共享。</li>
+<li><strong>测试之间互相污染</strong>：一个 fixture 返回可变 dict，测试 A 改了它，测试 B 看到脏状态 → 只有特定顺序才过。根因是 fixture 的作用域与可变性不匹配。</li>
+<li><strong>组合爆炸</strong>：策略要在 3 个场景 × 4 个随机种子 × 2 个控制频率上验证，手工写 24 个函数不现实；参数化一行 <code>@pytest.mark.parametrize(&quot;scene,seed,freq&quot;, ...)</code> 展开 24 个 test item。</li>
+<li><strong>覆盖率虚高</strong>：<code>pytest --cov=src --cov-report=term</code> 显示 92%，但关键的分支”若角度 &gt; π 则回绕到 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span></span>“从未走过；行覆盖率高不代表行为被验证。</li>
+<li><strong>浮点断言</strong>：<code>assert obs == expected</code> 对浮点要么总失败要么因容差过大而无效；要用 <code>np.testing.assert_allclose(..., atol=1e-6)</code>。</li>
+</ol>
+<p>本篇文章要建立的模型是：<strong>测试 &#x3D; 函数 × 输入组合</strong>（fixture 提供输入），以及<strong>覆盖率 &#x3D; 执行过的语句&#x2F;分支集合与全集之比</strong>。</p>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-测试发现的集合代数"><a href="#2-1-测试发现的集合代数" class="headerlink" title="2.1 测试发现的集合代数"></a>2.1 测试发现的集合代数</h4><p>pytest 收集的测试项集合（test items）由发现规则决定：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0738em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathcal" style="margin-right:0.0993em;">F</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)}</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0993em;">F</span></span></span></span></span> 是符合命名规则（文件 <code>test_*.py</code>、类 <code>Test*</code> 不以 <code>__init__</code> 定义构造、函数 <code>test*</code>）的测试函数，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span></span></span></span></span> 是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span> 的<strong>参数组合集合</strong>。对 <code>@pytest.mark.parametrize(&quot;a,b&quot;, [(1,2),(3,4)])</code>，<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Θ</span></span></span></span></span> 的大小就是列表长度；对多层 <code>parametrize</code>（装饰器叠加）为笛卡尔积：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣Θ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0652em;vertical-align:-1.4138em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∏</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣.</span></span></span></span></span></div>
+<p><code>ids=</code> 只影响命名不影响计数。<strong>参数化在 fixture 层面的用法</strong>是 <code>indirect=True</code>：参数值不是直接传给测试，而是传给同名 fixture 去”构造”。例如 <code>@pytest.mark.parametrize(&quot;model&quot;, [&quot;p&quot;, &quot;pi&quot;], indirect=True)</code> 让 fixture <code>model</code> 按参数值返回不同控制器。</p>
+<h4 id="2-2-fixture-的生命周期与作用域图"><a href="#2-2-fixture-的生命周期与作用域图" class="headerlink" title="2.2 fixture 的生命周期与作用域图"></a>2.2 fixture 的生命周期与作用域图</h4><p>fixture 是”按需构造、按作用域缓存”的。作用域形成一个偏序 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord text"><span class="mord">function</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord text"><span class="mord">class</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord text"><span class="mord">module</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">package</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord text"><span class="mord">session</span></span></span></span></span></span>。fixture <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></span> 的实例数量约等于”包含需要 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></span> 的测试项的 scope 桶的数量”：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">count</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">#</span><span class="mord text"><span class="mord">buckets of </span></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord text"><span class="mord">’s scope that contain items needing </span></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>即 <code>function</code> 作用域下每个测试项各建一次，<code>module</code> 作用域下每个模块一次，<code>session</code> 整个运行一次。构造的拓扑序由依赖关系决定：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7073em;vertical-align:-0.024em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">依赖</span><span class="mord"> </span></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">G</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">先构造</span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">teardown </span><span class="mord cjk_fallback">逆序</span></span><span class="mord">.</span></span></span></span></span></div>
+<p><strong>作用域不匹配的规则</strong>：短作用域 fixture 可以依赖长作用域 fixture（例如 <code>function</code> 的 <code>gains</code> 依赖 <code>session</code> 的 <code>sim</code>，因为 <code>sim</code> 可被复用），但<strong>长作用域不能依赖短作用域</strong>（<code>session</code> fixture 依赖 <code>function</code> fixture 会抛 <code>ScopeMismatch</code>）：长作用域只构造一次，无法为每个短项拿到不同实例。</p>
+<table>
+<thead>
+<tr>
+<th>scope</th>
+<th>每个实例对应</th>
+<th>适用</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>function</code></td>
+<td>每个 test item</td>
+<td>小对象、可变状态</td>
+<td>构造开销 ×N</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td>每个 Test 类</td>
+<td>类内共享</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>module</code></td>
+<td>每个测试文件</td>
+<td>仿真环境、临时目录</td>
+<td>跨测试污染</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>每个包目录</td>
+<td>—</td>
+<td>少见</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>整个 pytest 进程</td>
+<td>启动一次的昂贵资源（仿真器、数据库）</td>
+<td>任何测试改动都影响后续</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-断言重写与浮点比较"><a href="#2-3-断言重写与浮点比较" class="headerlink" title="2.3 断言重写与浮点比较"></a>2.3 断言重写与浮点比较</h4><p>pytest 在导入测试模块时重写 <code>assert</code> 语句的 AST：把 <code>assert expr</code> 变为”求值并把各子表达式的中间值收集起来，失败时打印”。因此推荐用 <code>assert</code> 而非 <code>unittest</code> 的 <code>assertEqual</code>。对 numpy 数组：</p>
+<ul>
+<li><code>assert arr == expected</code>：<code>arr == expected</code> 是布尔数组，<code>bool(array)</code> 在长度 &gt;1 时抛 <code>ValueError: truth value of an array with more than one element is ambiguous</code>（这是一条有用的失败信息，但不是期望的对比）；</li>
+<li>正确写法：<code>np.testing.assert_allclose(arr, expected, rtol=1e-7, atol=1e-9)</code> 或 <code>assert np.allclose(...)</code>；检查异常用 <code>with pytest.raises(ValueError, match=&quot;shape&quot;):</code>。</li>
+</ul>
+<p>浮点比较的判定是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">atol</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">rtol</span></span><span class="mopen">∣</span><span class="mord mathnormal">b</span><span class="mclose">∣</span></span></span></span></span>，其中 <code>atol</code> 给绝对容差、<code>rtol</code> 给相对容差（NumPy 默认 <code>rtol=1e-7</code>、<code>atol=0</code>）。对迭代 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> 步的积分器，误差按 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span> 累积，容差要按”误差量级 + 浮点舍入 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.2397em;"></span><span class="mord mathnormal">ϵ</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">n</span></span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2397em;"><span></span></span></span></span></span></span></span></span></span>“设定，而不是拍脑袋 <code>1e-6</code>。</p>
+<h4 id="2-4-覆盖率：行、分支与变异"><a href="#2-4-覆盖率：行、分支与变异" class="headerlink" title="2.4 覆盖率：行、分支与变异"></a>2.4 覆盖率：行、分支与变异</h4><p>设被测程序的控制流图（CFG）有节点集合 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span>（基本块&#x2F;语句）与边集合 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>（分支跳转）。覆盖率是运行测试集合 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span> 时<strong>实际执行到的集合</strong>与全集的比值：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">line</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord text"><span class="mord">executed</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">branch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord text"><span class="mord">executed</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>语句&#x2F;行覆盖只数节点；分支覆盖还要求每条边（<code>if</code> 的真&#x2F;假两条、循环体至少一次与零次）都走过。一般有 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">branch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">line</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，且存在程序 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">line</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 而 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">branch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>。例如下面这个角度回绕函数（示意，不是可运行脚本）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">wrap checks: 4 passed, 0 failed []</span><br><span class="line">fixture instances: &#123;&#x27;sim&#x27;: 1, &#x27;check&#x27;: 4&#125; builds: 5</span><br><span class="line">wrap_angle(0.5) = 0.5  hit 3/7 lines</span><br><span class="line">extra lines with x=4.0: [84]</span><br><span class="line">parametrize combos: 6</span><br></pre></td></tr></table></figure>
+
+<p>若测试只给 <code>a = 0.5</code>，行覆盖把 <code>while</code> 那一行算作”执行过”，但循环体从未执行、<code>a &gt; π</code> 的边从未走。分支覆盖会把它标出（<code>--cov-branch</code>）。更强的度量是<strong>变异测试</strong>（mutation testing）：对源码做小变异（把 <code>&gt;</code> 改为 <code>&gt;=</code>、把 <code>+</code> 改为 <code>-</code>），若测试没杀死变异体，说明该处没被测住——<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord text"><span class="mord">mutants</span></span><span class="mclose">)</span></span></span></span></span> 次运行，成本高，适合核心模块定期跑。</p>
+<h4 id="2-5-fail-under-与增量覆盖"><a href="#2-5-fail-under-与增量覆盖" class="headerlink" title="2.5 fail_under 与增量覆盖"></a>2.5 <code>fail_under</code> 与增量覆盖</h4><p><code>--cov-fail-under=80</code> 让覆盖率不达标的 CI 失败。更好的做法是<strong>只对改动行要求覆盖</strong>（<code>diff-cover</code> 等工具）：设 PR 新增&#x2F;修改的行集合为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span></span></span></span></span>，要求</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣Δ∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord text"><span class="mord">executed</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">Δ∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>避免”老代码已有 90% 所以永远达标、新代码零覆盖也合入”。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-fixture-依赖解析与生命周期模拟"><a href="#3-1-fixture-依赖解析与生命周期模拟" class="headerlink" title="3.1 fixture 依赖解析与生命周期模拟"></a>3.1 fixture 依赖解析与生命周期模拟</h4><p>把 fixture 看成带名字的有向无环图：<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span></span> 表示 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></span> 依赖 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span></span>。运行一个测试项时，按拓扑序构造所有被请求的 fixture，并按作用域缓存在 <code>store[(name, bucket)]</code> 中。伪代码：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">resolve(requested, item):</span><br><span class="line">  plan = topo_order(transitive_closure(requested))</span><br><span class="line">  for f in plan:</span><br><span class="line">      bucket = scope_bucket(f.scope, item)   # function→item, module→file, session→&quot;session&quot;</span><br><span class="line">      if (f.name, bucket) not in cache:</span><br><span class="line">          cache[(f.name, bucket)] = f.build(resolve(f.deps))</span><br><span class="line">  run the test with values from cache</span><br><span class="line">  # teardown 仅在该 bucket 结束时按逆序执行</span><br></pre></td></tr></table></figure>
+
+<p>关键点：<strong>bucket 的粒度决定实例数</strong>；依赖必须在同一或更长的 bucket 内（对应 <code>ScopeMismatch</code>）。用 500 个测试项、每个构造 1 秒的仿真器验证：<code>function</code> 作用域 500 次 ≈ 8.3 分钟，<code>module</code> 按 20 个文件算 20 秒，<code>session</code> 1 秒。</p>
+<h4 id="3-2-参数化展开算法"><a href="#3-2-参数化展开算法" class="headerlink" title="3.2 参数化展开算法"></a>3.2 参数化展开算法</h4><p>按 2.1 的公式，逐层做笛卡尔积：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">expand(params_list):</span><br><span class="line">  combos = [&#123;&#125;]</span><br><span class="line">  for names, values in params_list:     # 装饰器从下到上</span><br><span class="line">      combos = [ &#123;**c, **dict(zip(names, v))&#125; for c in combos for v in values ]</span><br><span class="line">  return combos</span><br></pre></td></tr></table></figure>
+
+<p>id 生成：单参数且值是 <code>str</code>&#x2F;<code>int</code> 直接用其 repr，否则用”组合序号”；可被 <code>ids=</code> 覆盖。外层参数（先写的装饰器）变化慢、内层变化快。</p>
+<h4 id="3-3-示意图：pytest-一次运行的三个阶段"><a href="#3-3-示意图：pytest-一次运行的三个阶段" class="headerlink" title="3.3 示意图：pytest 一次运行的三个阶段"></a>3.3 示意图：pytest 一次运行的三个阶段</h4><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="q1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="20" y="20" width="190" height="64" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="32" y="42" font-size="12" fill="#1e3a8a">① 收集（collection）</text>
+  <text x="32" y="58" font-size="10" fill="#475467">扫描 test_*.py，AST 重写</text>
+  <text x="32" y="72" font-size="10" fill="#475467">展开 parametrize → items</text>
+  <rect x="245" y="20" width="190" height="64" rx="8" fill="#dcfce7" stroke="#15803d"/>
+  <text x="257" y="42" font-size="12" fill="#065f46">② 建立 fixture 计划</text>
+  <text x="257" y="58" font-size="10" fill="#475467">参数名 → fixture 查找</text>
+  <text x="257" y="72" font-size="10" fill="#475467">scope 缓存与依赖拓扑</text>
+  <rect x="470" y="20" width="190" height="64" rx="8" fill="#fef3c7" stroke="#b45309"/>
+  <text x="482" y="42" font-size="12" fill="#92400e">③ 运行与 teardown</text>
+  <text x="482" y="58" font-size="10" fill="#475467">setup → call → teardown</text>
+  <text x="482" y="72" font-size="10" fill="#475467">yield 之后逆序清理</text>
+  <line x1="210" y1="52" x2="245" y2="52" stroke="#2563eb" stroke-width="1.5" marker-end="url(#q1)"/>
+  <line x1="435" y1="52" x2="470" y2="52" stroke="#2563eb" stroke-width="1.5" marker-end="url(#q1)"/>
+
+  <rect x="20" y="114" width="310" height="156" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="32" y="134" font-size="12" fill="#0f172a" font-weight="600">scope 与实例数（示例：500 个测试项用 sim）</text>
+  <text x="32" y="158" font-size="11" fill="#475467">scope=function → 500 次构造</text>
+  <text x="32" y="178" font-size="11" fill="#475467">scope=module   → 每个测试文件 1 次（如 20 次）</text>
+  <text x="32" y="198" font-size="11" fill="#475467">scope=session  → 1 次</text>
+  <text x="32" y="224" font-size="11" fill="#475467">若构造耗时 1 s：</text>
+  <text x="32" y="244" font-size="11" fill="#475467">function: 500 s ≈ 8.3 min</text>
+  <text x="32" y="260" font-size="11" fill="#475467">session : 1 s</text>
+
+  <rect x="350" y="114" width="310" height="156" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="362" y="134" font-size="12" fill="#0f172a" font-weight="600">覆盖率口径</text>
+  <text x="362" y="158" font-size="11" fill="#475467">line: 执行过的语句 / 全部语句</text>
+  <text x="362" y="178" font-size="11" fill="#475467">branch: 执行过的边 / 全部边（CFG）</text>
+  <text x="362" y="198" font-size="11" fill="#475467">通常 branch ≤ line</text>
+  <text x="362" y="224" font-size="11" fill="#475467">只给 a=0.5 调用 wrap_angle 时：</text>
+  <text x="362" y="244" font-size="11" fill="#475467">line 计 while 行，branch 暴露循环体未走</text>
+  <text x="362" y="260" font-size="11" fill="#475467">→ 用 --cov-branch + diff-cover</text>
+</svg>
+
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的脚本实现一个迷你测试框架：<strong>fixture 注册与依赖解析</strong>（按作用域缓存，支持 <code>yield</code> 式 teardown）、<strong>参数化展开</strong>、<strong>测试运行与统计</strong>，最后用 <code>sys.settrace</code> 对一个带分支的 <code>wrap_angle</code> 函数记录实际执行的行数（行覆盖）。它能直接展示 2.1–2.4 每个公式的效果。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;A tiny pytest-like runner: fixtures, parametrize, line tracing.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> inspect</span><br><span class="line"><span class="keyword">import</span> itertools</span><br><span class="line"><span class="keyword">import</span> math</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Runner</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Resolve fixtures by scope, run test cases, track teardowns.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        <span class="variable language_">self</span>.fixtures: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="built_in">tuple</span>] = &#123;&#125;</span><br><span class="line">        <span class="variable language_">self</span>.cache: <span class="built_in">dict</span>[<span class="built_in">tuple</span>[<span class="built_in">str</span>, <span class="built_in">str</span>], <span class="built_in">object</span>] = &#123;&#125;</span><br><span class="line">        <span class="variable language_">self</span>.teardown: <span class="built_in">list</span> = []</span><br><span class="line">        <span class="variable language_">self</span>.built = <span class="number">0</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">fixture</span>(<span class="params">self, fn=<span class="literal">None</span>, *, scope: <span class="built_in">str</span> = <span class="string">&quot;function&quot;</span></span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;Register fn (@fixture or @fixture(scope=...)).&quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">if</span> fn <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">return</span> <span class="keyword">lambda</span> f: <span class="variable language_">self</span>.fixture(f, scope=scope)</span><br><span class="line">        <span class="variable language_">self</span>.fixtures[fn.__name__] = (fn, scope)</span><br><span class="line">        <span class="keyword">return</span> fn</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">_bucket</span>(<span class="params">self, scope: <span class="built_in">str</span>, <span class="keyword">case</span>: <span class="built_in">dict</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;session&quot;</span> <span class="keyword">if</span> scope == <span class="string">&quot;session&quot;</span> <span class="keyword">else</span> <span class="string">f&quot;case:<span class="subst">&#123;<span class="built_in">id</span>(<span class="keyword">case</span>)&#125;</span>&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get</span>(<span class="params">self, name: <span class="built_in">str</span>, <span class="keyword">case</span>: <span class="built_in">dict</span></span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;Return the fixture value, building dependencies first.&quot;&quot;&quot;</span></span><br><span class="line">        fn, scope = <span class="variable language_">self</span>.fixtures[name]</span><br><span class="line">        key = (name, <span class="variable language_">self</span>._bucket(scope, <span class="keyword">case</span>))</span><br><span class="line">        <span class="keyword">if</span> key <span class="keyword">not</span> <span class="keyword">in</span> <span class="variable language_">self</span>.cache:</span><br><span class="line">            deps = &#123;p: <span class="variable language_">self</span>.get(p, <span class="keyword">case</span>)</span><br><span class="line">                    <span class="keyword">for</span> p <span class="keyword">in</span> inspect.signature(fn).parameters&#125;</span><br><span class="line">            <span class="variable language_">self</span>.built += <span class="number">1</span></span><br><span class="line">            gen = fn(**deps)</span><br><span class="line">            <span class="keyword">if</span> inspect.isgenerator(gen):</span><br><span class="line">                <span class="variable language_">self</span>.cache[key] = <span class="built_in">next</span>(gen)</span><br><span class="line">                <span class="variable language_">self</span>.teardown.append(gen)</span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                <span class="variable language_">self</span>.cache[key] = gen</span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.cache[key]</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">run</span>(<span class="params">self, cases: <span class="built_in">list</span>[<span class="built_in">tuple</span>[<span class="built_in">object</span>, <span class="built_in">dict</span>]]</span>) -&gt; <span class="built_in">list</span>[<span class="built_in">str</span>]:</span><br><span class="line">        <span class="string">&quot;&quot;&quot;Run (test_fn, params) pairs; return failure messages.&quot;&quot;&quot;</span></span><br><span class="line">        failures = []</span><br><span class="line">        <span class="keyword">for</span> fn, params <span class="keyword">in</span> cases:</span><br><span class="line">            kw = &#123;p: <span class="variable language_">self</span>.get(p, params)</span><br><span class="line">                  <span class="keyword">for</span> p <span class="keyword">in</span> inspect.signature(fn).parameters</span><br><span class="line">                  <span class="keyword">if</span> p <span class="keyword">in</span> <span class="variable language_">self</span>.fixtures <span class="keyword">and</span> p <span class="keyword">not</span> <span class="keyword">in</span> params&#125;</span><br><span class="line">            <span class="keyword">try</span>:</span><br><span class="line">                fn(**&#123;**kw, **params&#125;)</span><br><span class="line">            <span class="keyword">except</span> AssertionError <span class="keyword">as</span> err:</span><br><span class="line">                failures.append(<span class="string">f&quot;FAIL <span class="subst">&#123;params&#125;</span>: <span class="subst">&#123;err <span class="keyword">or</span> <span class="string">&#x27;assert&#x27;</span>&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="keyword">while</span> <span class="variable language_">self</span>.teardown:</span><br><span class="line">            <span class="built_in">next</span>(<span class="variable language_">self</span>.teardown.pop(), <span class="literal">None</span>)</span><br><span class="line">        <span class="keyword">return</span> failures</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">trace_lines</span>(<span class="params">fn, *args</span>) -&gt; <span class="built_in">tuple</span>[<span class="built_in">object</span>, <span class="built_in">set</span>[<span class="built_in">int</span>]]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Run fn(*args) under settrace; return (result, executed lines).&quot;&quot;&quot;</span></span><br><span class="line">    seen: <span class="built_in">set</span>[<span class="built_in">int</span>] = <span class="built_in">set</span>()</span><br><span class="line">    target = fn.__code__.co_filename</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">tracer</span>(<span class="params">frame, event, arg</span>):</span><br><span class="line">        <span class="keyword">if</span> event == <span class="string">&quot;line&quot;</span> <span class="keyword">and</span> frame.f_code.co_filename == target:</span><br><span class="line">            seen.add(frame.f_lineno)</span><br><span class="line">        <span class="keyword">return</span> tracer</span><br><span class="line"></span><br><span class="line">    old = sys.gettrace()</span><br><span class="line">    sys.settrace(tracer)</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">return</span> fn(*args), seen</span><br><span class="line">    <span class="keyword">finally</span>:</span><br><span class="line">        sys.settrace(old)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">wrap_angle</span>(<span class="params">a: <span class="built_in">float</span></span>) -&gt; <span class="built_in">float</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Wrap an angle into (-pi, pi].&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">while</span> a &gt; math.pi:</span><br><span class="line">        a -= <span class="number">2.0</span> * math.pi</span><br><span class="line">    <span class="keyword">while</span> a &lt; -math.pi:</span><br><span class="line">        a += <span class="number">2.0</span> * math.pi</span><br><span class="line">    <span class="keyword">return</span> a</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    r = Runner()</span><br><span class="line"></span><br><span class="line"><span class="meta">    @r.fixture(<span class="params">scope=<span class="string">&quot;session&quot;</span></span>)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">sim</span>():</span><br><span class="line">        <span class="keyword">yield</span> &#123;<span class="string">&quot;dt&quot;</span>: <span class="number">0.001</span>&#125;</span><br><span class="line"><span class="meta">    @r.fixture</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">check</span>(<span class="params">sim</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">lambda</span> x: -math.pi &lt; wrap_angle(x) &lt;= math.pi</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_wrap</span>(<span class="params">x: <span class="built_in">float</span>, check</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">assert</span> check(x), <span class="string">f&quot;wrap_angle(<span class="subst">&#123;x&#125;</span>) out of range&quot;</span></span><br><span class="line"></span><br><span class="line">    cases = [(test_wrap, &#123;<span class="string">&quot;x&quot;</span>: v&#125;) <span class="keyword">for</span> v <span class="keyword">in</span> (<span class="number">0.1</span>, <span class="number">4.0</span>, -<span class="number">4.0</span>, <span class="number">10.0</span>)]</span><br><span class="line">    fails = r.run(cases)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;wrap checks: <span class="subst">&#123;<span class="built_in">len</span>(cases)-<span class="built_in">len</span>(fails)&#125;</span> passed, &quot;</span></span><br><span class="line">          <span class="string">f&quot;<span class="subst">&#123;<span class="built_in">len</span>(fails)&#125;</span> failed&quot;</span>, fails)</span><br><span class="line">    inst = &#123;n: <span class="built_in">sum</span>(k[<span class="number">0</span>] == n <span class="keyword">for</span> k <span class="keyword">in</span> r.cache) <span class="keyword">for</span> n <span class="keyword">in</span> (<span class="string">&quot;sim&quot;</span>, <span class="string">&quot;check&quot;</span>)&#125;</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;fixture instances:&quot;</span>, inst, <span class="string">&quot;builds:&quot;</span>, r.built)</span><br><span class="line">    res, seen = trace_lines(wrap_angle, <span class="number">0.5</span>)</span><br><span class="line">    src = inspect.getsource(wrap_angle).splitlines()</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;wrap_angle(0.5) = <span class="subst">&#123;res&#125;</span>  hit <span class="subst">&#123;<span class="built_in">len</span>(seen)&#125;</span>/<span class="subst">&#123;<span class="built_in">len</span>(src)&#125;</span> lines&quot;</span>)</span><br><span class="line">    _, seen_big = trace_lines(wrap_angle, <span class="number">4.0</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;extra lines with x=4.0:&quot;</span>, <span class="built_in">sorted</span>(seen_big - seen))</span><br><span class="line">    combos = <span class="built_in">list</span>(itertools.product([<span class="string">&quot;flat&quot;</span>, <span class="string">&quot;slope&quot;</span>, <span class="string">&quot;stairs&quot;</span>], [<span class="number">1</span>, <span class="number">2</span>]))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;parametrize combos:&quot;</span>, <span class="built_in">len</span>(combos))</span><br><span class="line">    <span class="keyword">assert</span> <span class="keyword">not</span> fails <span class="keyword">and</span> inst == &#123;<span class="string">&quot;sim&quot;</span>: <span class="number">1</span>, <span class="string">&quot;check&quot;</span>: <span class="number">4</span>&#125;</span><br><span class="line">    <span class="keyword">assert</span> seen_big &gt; seen <span class="keyword">and</span> <span class="built_in">len</span>(seen) == <span class="number">3</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p><strong>运行输出</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">wrap checks: 4 passed, 0 failed []</span><br><span class="line">fixture instances: &#123;&#x27;sim&#x27;: 1, &#x27;check&#x27;: 4&#125; builds: 5</span><br><span class="line">wrap_angle(0.5) = 0.5  hit 3/7 lines</span><br><span class="line">extra lines with x=4.0: [84]</span><br><span class="line">parametrize combos: 6</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li><code>wrap checks: 4 passed, 0 failed</code>：<code>check</code> fixture 组合边界 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span></span> 与 <code>wrap_angle</code>，对 4 个角度断言结果落在 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mclose">]</span></span></span></span></span>。这是”fixture 返回可调用对象”的常见用法——把”检查逻辑”本身做成 fixture，测试体只写一行断言。</li>
+<li><code>fixture instances: &#123;&#39;sim&#39;: 1, &#39;check&#39;: 4&#125; builds: 5</code>：<code>sim</code> 是 <code>session</code> 作用域所以只构造 1 次并在所有 case 间复用；<code>check</code> 是默认的 <code>function</code> 作用域，每个 case 各构造 1 次、4 个 case 共 4 次。这验证了 2.2 的”实例数 &#x3D; scope 桶数”：若把 <code>sim</code> 改成 <code>function</code> 会变成 4 次；按构造一次 1 秒计，500 个 case 的差距就是 500 秒 vs 1 秒。</li>
+<li>行追踪：<code>trace_lines(wrap_angle, 0.5)</code> 只命中了 3 行（两个 <code>while</code> 的条件判断行 + <code>return</code> 行）——循环体从未进入，<code>a -= 2*math.pi</code> 这一行没有执行；把输入换成 <code>4.0</code> 后多出的那一行正是它（<code>extra lines with x=4.0</code> 非空）。这个函数只有 7 行源码（含 docstring 与 <code>def</code>），所以行覆盖是 3&#x2F;7 而不是 100%——但更关键的是：<strong>即便补上 <code>4.0</code> 让行覆盖升到 4&#x2F;7，分支覆盖仍需分别检查两个 <code>while</code> 的”进入&#x2F;跳过”边是否都走过</strong>，这正是 <code>--cov-branch</code> 要暴露的东西。</li>
+<li><code>parametrize combos: 6</code> 与 2.1 的 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣Θ∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∏</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span> 一致；<code>itertools.product</code> 外层慢变、内层快变，与 pytest 的 id 顺序一致。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>fixture 作用域按”最贵资源”设置，但可变状态要小</strong>：仿真器放 <code>session</code>，但每个测试不该改它的状态；需要”干净状态”时用 <code>function</code> 作用域 fixture 包一层 <code>deepcopy</code> 或调用 <code>sim.reset(seed=...)</code>。测试顺序相关 90% 来自”作用域太大 + 测试改了共享对象”。</li>
+<li><strong><code>yield</code> fixture 的 teardown 一定执行，但要保证对称</strong>：<code>setup</code> 里开文件&#x2F;起进程，<code>yield</code> 后关；teardown 抛异常会掩盖测试失败，用 <code>try/finally</code> 包裹或使用上下文管理器。<code>session</code> 作用域的 teardown 在进程退出前才跑，如果它失败（如关闭仿真器报错）你会看到 <code>ERROR at teardown</code> 而非测试失败。</li>
+<li><strong>不要用可变对象当参数化值或共享 fixture 返回值</strong>：<code>@pytest.mark.parametrize(&quot;cfg&quot;, [[1, 2]])</code> 的列表若被测试修改，会影响同一参数的其它测试（参数化值是同一个对象）。用 <code>copy.deepcopy</code> 或传不可变 tuple。</li>
+<li><strong><code>np.testing.assert_allclose</code> 而非 <code>==</code></strong>：浮点误差需要 <code>rtol/atol</code>；<code>assert (a == b)</code> 对 numpy 数组会抛 <code>The truth value of an array with more than one element is ambiguous</code>，看到这个错说明你直接断言了数组比较。也注意 NaN：<code>assert np.isnan(x)</code>。</li>
+<li><strong><code>pytest.raises</code> 的 <code>match</code> 是正则</strong>：<code>match=&quot;shape .* mismatch&quot;</code> 易因消息变化而失效，但比不检查强；不写 <code>match</code> 时任何 <code>ValueError</code> 都通过，可能掩盖错误来源。</li>
+<li><strong>随机测试要固定种子</strong>：<code>np.random.default_rng(0)</code> 或插件 <code>pytest-randomly</code> 记录种子；<code>pytest -p no:randomly</code> 只为”复现失败”用，不要在 CI 里永久关闭。对仿真器的随机输入，参数化 <code>seed</code> 比”flaky 测试”好。</li>
+<li><strong>覆盖率不等于正确性</strong>：打开 <code>--cov-branch</code>（<code>pyproject.toml</code> 的 <code>[tool.coverage.run] branch = true</code>），再用 <code>--cov-report=term-missing</code> 看漏掉的具体行；<code>fail_under</code> 对全仓设基线、对改动行用 <code>diff-cover</code> 设高阈值。不要为 95% 写无断言的”凑覆盖”测试。</li>
+<li><strong>测试速度要分层</strong>：<code>pytest -m &quot;not slow&quot;</code> 给本地快速循环，<code>-m slow</code> 给 nightly；<code>pytest-xdist -n auto</code> 并行但注意 <code>session</code> fixture 会在每个 worker 各建一份；<code>pytest --durations=10</code> 找最慢的 10 个测试优先修。</li>
+<li><strong><code>conftest.py</code> 就近生效</strong>：放在 <code>tests/</code> 根下的 fixture 所有子目录可见；包级的放 <code>tests/robot/conftest.py</code>；测试类必须以 <code>Test</code> 开头、且不能用 <code>__init__</code> 带参构造，否则不被收集。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>pytest 的可预测性来自三个集合公式：测试项 &#x3D; 函数 × 参数化笛卡尔积（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣Θ∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∏</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span></span>）；fixture 实例数由 <code>scope</code> 分桶决定，短作用域可依赖长作用域而反之不行；覆盖率是”执行到的节点&#x2F;边集合”与全集的比值，分支覆盖要求每条 CFG 边都走到，<code>--cov-branch</code> 才能暴露 <code>while</code> 循环体从未执行这类”行覆盖 100% 的假象”。写测试时把昂贵资源放 <code>session</code>、把可变状态放 <code>function</code>、浮点用 <code>assert_allclose</code>、随机输入固定种子，并用 <code>-m</code> 把慢测试分层——这四点比多写断言更能决定测试套件是否可靠。下一篇：打包与 <code>pyproject.toml</code>。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-03-04-专属"><a href="#01-03-04-专属" class="headerlink" title="01.03.04 专属"></a>01.03.04 专属</h3><p><strong>官方文档</strong></p>
+<ul>
+<li>pytest, <em>Documentation</em> — <a target="_blank" rel="noopener" href="https://docs.pytest.org/en/stable/">https://docs.pytest.org/en/stable/</a> （”How to invoke pytest”、”Fixtures”、”Parametrize”、”Assertions”）。</li>
+<li>pytest, <em>Fixture scopes</em> — <a target="_blank" rel="noopener" href="https://docs.pytest.org/en/stable/how-to/fixtures.html#fixture-scopes">https://docs.pytest.org/en/stable/how-to/fixtures.html#fixture-scopes</a></li>
+<li>pytest, <em>About fixtures</em>（<code>conftest.py</code>、<code>yield</code> teardown）— <a target="_blank" rel="noopener" href="https://docs.pytest.org/en/stable/how-to/fixtures.html">https://docs.pytest.org/en/stable/how-to/fixtures.html</a></li>
+<li>coverage.py, <em>Documentation</em>（branch coverage、<code>fail_under</code>、<code>--cov-branch</code>）— <a target="_blank" rel="noopener" href="https://coverage.readthedocs.io/en/latest/">https://coverage.readthedocs.io/en/latest/</a></li>
+<li>pytest-cov — <a target="_blank" rel="noopener" href="https://pytest-cov.readthedocs.io/en/latest/">https://pytest-cov.readthedocs.io/en/latest/</a></li>
+<li>NumPy, <em><code>numpy.testing.assert_allclose</code></em> — <a target="_blank" rel="noopener" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html">https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html</a></li>
+</ul>
+<p><strong>书与工具</strong></p>
+<ul>
+<li>Brian Okken, <em>Python Testing with pytest</em>, 2nd ed., The Pragmatic Bookshelf, 2022.</li>
+<li><code>pytest-xdist</code> — <a target="_blank" rel="noopener" href="https://github.com/pytest-dev/pytest-xdist">https://github.com/pytest-dev/pytest-xdist</a></li>
+<li><code>pytest-randomly</code> — <a target="_blank" rel="noopener" href="https://github.com/pytest-dev/pytest-randomly">https://github.com/pytest-dev/pytest-randomly</a></li>
+<li><code>diff-cover</code> — <a target="_blank" rel="noopener" href="https://github.com/Bachmann1234/diff_cover">https://github.com/Bachmann1234/diff_cover</a></li>
+<li>Hypothesis（基于属性的测试）— <a target="_blank" rel="noopener" href="https://hypothesis.readthedocs.io/">https://hypothesis.readthedocs.io</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.03-ruff-black-isort-%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83/" title="01.03.03 ruff&#x2F;black&#x2F;isort 代码规范">ruff&#x2F;black&#x2F;isort 代码规范</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.02-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%8D%8F%E4%BD%9C/01.02.05-GitHub-Actions-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E6%B0%B4%E7%BA%BF/" title="01.02.05 GitHub Actions 自动化流水线">GitHub Actions 自动化流水线</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.08-%E5%AE%9E%E9%AA%8C%E7%AE%A1%E7%90%86%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0/01.08.02-%E9%9A%8F%E6%9C%BA%E7%A7%8D%E5%AD%90%E3%80%81%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%B8%8E%E7%8E%AF%E5%A2%83%E5%BF%AB%E7%85%A7/" title="01.08.02 随机种子、确定性与环境快照">随机种子、确定性与环境快照</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.05-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83%E4%B8%8E-pyproject.toml/" title="01.03.05 打包发布与 pyproject.toml">打包发布与 pyproject.toml</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.04-pytest-%E4%B8%8E-fixture%E3%80%81%E5%8F%82%E6%95%B0%E5%8C%96%E3%80%81%E8%A6%86%E7%9B%96%E7%8E%87/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.04-pytest-%E4%B8%8E-fixture%E3%80%81%E5%8F%82%E6%95%B0%E5%8C%96%E3%80%81%E8%A6%86%E7%9B%96%E7%8E%87/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                    <span class="chip bg-color">Python 工程化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.05-%E6%89%93%E5%8C%85%E5%8F%91%E5%B8%83%E4%B8%8E-pyproject.toml/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/21.jpg" class="responsive-img" alt="01.03.05 打包发布与 pyproject.toml">
+                        
+                        <span class="card-title">01.03.05 打包发布与 pyproject.toml</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.03-ruff-black-isort-%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/13.jpg" class="responsive-img" alt="01.03.03 ruff/black/isort 代码规范">
+                        
+                        <span class="card-title">01.03.03 ruff/black/isort 代码规范</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

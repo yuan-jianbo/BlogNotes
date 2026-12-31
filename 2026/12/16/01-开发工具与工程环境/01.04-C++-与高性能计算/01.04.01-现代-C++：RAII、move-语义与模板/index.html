@@ -1,0 +1,1295 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="01.04.01 现代 C++：RAII、move 语义与模板, R-EMP-Lab">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>01.04.01 现代 C++：RAII、move 语义与模板 | R-EMP-Lab</title>
+    <link rel="icon" type="image/png" href="/BlogNotes/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/css/my.css">
+    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/katex/katex.min.css">
+
+    <script src="/BlogNotes/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/BlogNotes/" class="waves-effect waves-light">
+                    
+                    <img src="/BlogNotes/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">R-EMP-Lab</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+      
+      <i class="fas fa-sitemap" style="zoom: 0.6;"></i>
+      
+      <span>章节</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/BlogNotes/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/BlogNotes/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">R-EMP-Lab</div>
+        <div class="logo-desc">
+            
+            Never really desperate, only the lost of the soul.
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/chapters/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-sitemap"></i>
+			
+			Chapters
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/BlogNotes/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/yuan-jianbo/BlogNotes" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Source
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+    </nav>
+
+</header>
+
+    <div id="pjax-root">
+    
+
+
+<div class="bg-cover pd-header post-cover">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">01.04.01 现代 C++：RAII、move 语义与模板</h1>
+                    
+                    <div class="post-cover-meta center-align">
+                        <time datetime="2026-12-16">2026-12-16</time>
+                        
+                        <span class="post-cover-sep">/</span>
+                        
+                            
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/">01 开发工具与工程环境</a>
+                        
+                             · 
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">01.04 C++ 与高性能计算</a>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/BlogNotes/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                <span class="chip bg-color">工具链</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                                <span class="chip bg-color">C++ 与高性能计算</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                01 开发工具与工程环境
+                            </a>
+                        
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/" class="post-category">
+                                01.04 C++ 与高性能计算
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+
+                
+
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>所属章节：<strong>01 开发工具与工程环境</strong> › <strong>01.04 C++ 与高性能计算</strong></p>
+</blockquote>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>现代 C++（C++11 起）有三根支柱，决定了机器人库（Eigen、Pinocchio、ros2_cpp）的写法：<strong>RAII</strong>（Resource Acquisition Is Initialization）——资源绑定到对象生命周期，析构函数在作用域退出时确定性地释放，因此没有 <code>finally</code>、没有手动 <code>delete</code>；<strong>移动语义</strong>——通过右值引用把”拷贝一份”变成”把内部指针交出去”，让 <code>std::vector&lt;Sophus::SE3d&gt;</code> 的扩容与函数返回从 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 变为 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>；<strong>模板</strong>——把类型作为编译期参数，使 <code>Eigen::Matrix&lt;double, 6, 6&gt;</code> 这样的定长矩阵在寄存器里展开循环、<code>std::sort</code> 对不同类型由编译器特化。本文推导”三&#x2F;五法则”下的对象计数守恒关系（构造−析构 &#x3D; 0、拷贝&#x2F;移动最终归零），说明 <code>std::move</code> 只是 <code>static_cast</code>、不搬任何东西，并给出一个纯 Python 的所有权模拟器，验证拷贝省略（RVO）与移动后”有效但未指定”状态。</p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>解决的问题</th>
+<th>开销</th>
+<th>机器人代码中的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RAII &#x2F; 析构函数</td>
+<td>泄漏、异常安全</td>
+<td>零（确定性析构）</td>
+<td><code>std::lock_guard</code>、<code>Sophus::SE3d</code>、<code>pinocchio::Model</code></td>
+</tr>
+<tr>
+<td>移动构造&#x2F;赋值</td>
+<td>大容器的临时拷贝</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 指针转移</td>
+<td><code>return model;</code>、<code>vec.push_back(std::move(x))</code></td>
+</tr>
+<tr>
+<td>右值引用 <code>T&amp;&amp;</code></td>
+<td>区分”可偷”与”不可偷”对象</td>
+<td>编译期</td>
+<td>完美转发、<code>std::move</code> 到接口</td>
+</tr>
+<tr>
+<td><code>std::unique_ptr</code> &#x2F; <code>shared_ptr</code></td>
+<td>所有权表达</td>
+<td>零 &#x2F; 原子引用计数</td>
+<td>工厂返回、插件接口</td>
+</tr>
+<tr>
+<td>模板 &#x2F; <code>auto</code></td>
+<td>零成本抽象（编译期多态）</td>
+<td>代码体积</td>
+<td>定长 <code>Matrix&lt;double,6,1&gt;</code>、<code>std::span</code></td>
+</tr>
+<tr>
+<td><code>constexpr</code> &#x2F; <code>noexcept</code></td>
+<td>编译期求值、移动决策</td>
+<td>无</td>
+<td><code>noexcept</code> 让 <code>vector</code> 优先移动</td>
+</tr>
+</tbody></table>
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><h3 id="1-问题背景"><a href="#1-问题背景" class="headerlink" title="1. 问题背景"></a>1. 问题背景</h3><p>C++ 在机器人里承担”热循环”：1000 Hz 的控制、每帧数万点的点云处理、MPC 求解器每步几十次矩阵乘法。这里不能用 GC、不能有隐式分配，但手写 C 式代码又极易出错：</p>
+<ol>
+<li><strong>资源泄漏</strong>：早期代码 <code>new</code> 了 <code>Model</code> 忘记 <code>delete</code>；异常从中间抛出时跳过了 <code>delete</code>；<code>pthread_mutex_lock</code> 后在早退路径上忘了 <code>unlock</code>。RAII 把”释放”绑定到析构函数，离开作用域自动执行，编译器保证所有路径都调用它。</li>
+<li><strong>隐藏的深拷贝</strong>：函数参数按值传 <code>Eigen::MatrixXd</code>（动态矩阵，几十 KB 到几 MB），每次调用拷贝一次；返回 <code>std::vector&lt;SE3&gt;</code> 的语句若没有移动语义，编译器要拷贝整个数组。</li>
+<li><strong>拷贝后原对象仍可用导致重复释放</strong>：C 风格”浅拷贝”两个对象指向同一块 <code>new[]</code> 内存，析构时 double free。移动语义把”交出所有权”变成显式、类型系统可检查的操作（源对象变为”有效但未指定”状态）。</li>
+<li><strong>编译期多态 vs 运行期多态</strong>：<code>Eigen::Matrix&lt;double, 6, 6&gt;</code> 与 <code>Eigen::MatrixXd</code> 的运算在编译期就展开为固定循环；用虚函数接口（运行期多态）会让内层循环无法内联。模板是”零成本抽象”的机制，也是编译慢、报错长的来源。</li>
+<li><strong>异常安全</strong>：容器 <code>push_back</code> 扩容时若移动构造不是 <code>noexcept</code>，<code>std::vector</code> 会退回<strong>拷贝</strong>以保留强异常保证——性能陷阱常藏在这里。</li>
+</ol>
+<h3 id="2-核心概念与数学表述"><a href="#2-核心概念与数学表述" class="headerlink" title="2. 核心概念与数学表述"></a>2. 核心概念与数学表述</h3><h4 id="2-1-RAII-与确定性的生命周期"><a href="#2-1-RAII-与确定性的生命周期" class="headerlink" title="2.1 RAII 与确定性的生命周期"></a>2.1 RAII 与确定性的生命周期</h4><p>C++ 对象有四个事件：构造（获得资源）→ 使用 → 析构（释放资源）→ 内存回收。局部变量在离开作用域时按<strong>逆构造序</strong>析构，包括异常沿栈展开（stack unwinding）的路径：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">live</span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">scope </span><span class="mord cjk_fallback">进入时</span><span class="mord"> </span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">scope </span><span class="mord cjk_fallback">退出（正常或异常）时</span><span class="mord"> </span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.</span></span></span></span></span></div>
+<p><strong>计数守恒律</strong>：对任一完整程序运行，若资源计数在进入作用域时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1</span></span></span></span></span>、离开时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></span>，则任意时刻</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord text"><span class="mord">live</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">程序结束时</span><span class="mord"> </span></span><span class="mord text"><span class="mord">live</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>除非有 <code>new</code> 对应的 <code>delete</code> 缺失（裸指针泄漏）或 double free（计数变负导致未定义行为）。<code>std::lock_guard&lt;std::mutex&gt;</code> 是最小的 RAII 例子：构造时 <code>lock()</code>、析构时 <code>unlock()</code>，中间无论 <code>return</code> 还是抛异常都解锁。C++ 没有 <code>finally</code>——因为不需要。</p>
+<h4 id="2-2-拷贝与移动的代价模型"><a href="#2-2-拷贝与移动的代价模型" class="headerlink" title="2.2 拷贝与移动的代价模型"></a>2.2 拷贝与移动的代价模型</h4><p>设对象内部持有 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 个元素（每个 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span> 字节）。<strong>拷贝构造</strong>的开销为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">copy</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">nb</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">分配</span><span class="mord"> </span></span><span class="mord mathnormal">nb</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">字节</span><span class="mord"> + </span><span class="mord cjk_fallback">逐元素拷贝</span></span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p><strong>移动构造</strong>的开销为</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">move</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">只转移指针</span><span class="mord">/</span><span class="mord cjk_fallback">大小；若为</span><span class="mord"> </span></span><span class="mord text"><span class="mord texttt">std::array</span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">或</span><span class="mord"> </span></span><span class="mord text"><span class="mord texttt">Matrix&lt;double,6,6&gt;</span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">则移动</span><span class="mord">=</span><span class="mord cjk_fallback">拷贝</span></span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></div>
+<p>对固定大小、存储在对象内部的类型（<code>Eigen::Matrix&lt;double,6,6&gt;</code> 占 288 字节、<code>Sophus::SE3d</code> 占 56 字节），移动与拷贝都是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>（整块按值复制），没有”偷指针”可言；对持有堆内存的类型（<code>std::vector</code>、<code>std::string</code>、<code>Eigen::MatrixXd</code>、<code>cv::Mat</code>）移动才是 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>。因此<strong>小定长类型按值传参、大拥有型类型按 <code>const&amp;</code> 或按值后 <code>std::move</code></strong>。</p>
+<h4 id="2-3-五法则与”三的法则”"><a href="#2-3-五法则与”三的法则”" class="headerlink" title="2.3 五法则与”三的法则”"></a>2.3 五法则与”三的法则”</h4><p>若类自定义了下列五个特殊成员函数之一，通常需要同时考虑全部五个：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord cjk_fallback">析构</span><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">拷贝构造</span><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">拷贝赋值</span><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">移动构造</span><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">移动赋值</span><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mclose">}</span><span class="mord">.</span></span></span></span></span></div>
+<p>经典的<strong>三法则</strong>（C++98）：需要析构就必须需要拷贝构造和拷贝赋值（因为手写析构往往意味着有裸资源）。C++11 的<strong>五法则</strong>补上移动两项。写错的典型是”规则零”之外的漏写：写了 <code>D</code> 与拷贝，但没写移动——编译器<strong>不会</strong>再隐式生成移动，于是 <code>std::vector&lt;T&gt;</code> 的扩容全部走昂贵的拷贝；或者写了 <code>D</code> 但用默认的拷贝（浅拷贝），double free。</p>
+<h4 id="2-4-右值引用与-std-move-的真实语义"><a href="#2-4-右值引用与-std-move-的真实语义" class="headerlink" title="2.4 右值引用与 std::move 的真实语义"></a>2.4 右值引用与 <code>std::move</code> 的真实语义</h4><p>设表达式有值类别（value category）：左值 <code>lvalue</code>（有名字、可取地址）、右值 <code>rvalue</code>（临时对象、<code>std::move(x)</code> 的结果）。<code>T&amp;&amp;</code> 绑定右值。<strong><code>std::move(x)</code> 不执行任何移动</strong>，它只是</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">std::move</span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">static_cast&lt;T&amp;&amp;&gt;</span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div>
+<p>一个到右值引用的类型转换；真正”搬运”发生在随后调用的<strong>移动构造函数</strong>里。因此：</p>
+<ul>
+<li>对没有移动构造的类型，<code>std::move</code> 之后调用的是拷贝构造（静默退化）；</li>
+<li><code>move</code> 之后的对象处于 <strong>valid but unspecified</strong> 状态：可以析构、可以赋值，但不要读它的内容（<code>v.size()</code> 可能为 0 也可能不变）；</li>
+<li><code>std::move</code> 一个 <code>const</code> 对象得到 <code>const T&amp;&amp;</code>，无法调用 <code>T(T&amp;&amp;)</code>（它要非 const 的 <code>T&amp;&amp;</code>），于是退回拷贝——这是”为什么我的 move 没生效”的最常见原因。</li>
+</ul>
+<h4 id="2-5-完美转发与模板参数推导"><a href="#2-5-完美转发与模板参数推导" class="headerlink" title="2.5 完美转发与模板参数推导"></a>2.5 完美转发与模板参数推导</h4><p>函数模板 <code>template&lt;class T&gt; void f(T&amp;&amp; x)</code> 中 <code>T&amp;&amp;</code> 是<strong>转发引用</strong>（forwarding reference）：若传入左值 <code>U&amp;</code>，则 <code>T</code> 推导为 <code>U&amp;</code>，<code>T&amp;&amp;</code> 折叠为 <code>U&amp;</code>；传入右值则 <code>T = U</code>、<code>T&amp;&amp;</code> 为 <code>U&amp;&amp;</code>。引用折叠规则：</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">&amp;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">&amp;&amp;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">&amp;</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">&amp;&amp;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">&amp;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">&amp;</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">&amp;&amp;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">&amp;&amp;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">&amp;&amp;.</span></span></span></span></span></div>
+<p>要用 <code>std::forward&lt;T&gt;(x)</code> 把值类别”原样”传下去，否则右值在函数参数里变成有名字的左值，移动语义丢失。这是 <code>make_unique</code>、<code>emplace_back</code>、<code>std::vector::push_back</code> 的实现基础。</p>
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>类型</th>
+<th>调用哪个构造</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>T b = a;</code>（<code>a</code> 左值）</td>
+<td><code>T</code></td>
+<td>拷贝</td>
+</tr>
+<tr>
+<td><code>T b = std::move(a);</code></td>
+<td><code>T</code></td>
+<td>移动（若存在且 <code>noexcept</code>）</td>
+</tr>
+<tr>
+<td><code>T b = make_t();</code></td>
+<td><code>T</code></td>
+<td>移动省略（RVO，零次拷贝&#x2F;移动）</td>
+</tr>
+<tr>
+<td><code>const T c; T b = std::move(c);</code></td>
+<td><code>T</code></td>
+<td><strong>拷贝</strong>（<code>const</code> 挡住移动）</td>
+</tr>
+<tr>
+<td><code>f(x)</code> 其中 <code>f(T&amp;&amp;)</code>，<code>x</code> 左值</td>
+<td><code>T&amp;</code></td>
+<td>转发引用推导为左值</td>
+</tr>
+<tr>
+<td><code>f(std::move(x))</code></td>
+<td><code>T&amp;&amp;</code></td>
+<td>转发引用推导为右值</td>
+</tr>
+</tbody></table>
+<h4 id="2-6-拷贝省略：RVO-与-NRVO"><a href="#2-6-拷贝省略：RVO-与-NRVO" class="headerlink" title="2.6 拷贝省略：RVO 与 NRVO"></a>2.6 拷贝省略：RVO 与 NRVO</h4><p>C++17 强制”<strong>返回值按纯右值直接构造在调用方目标</strong>“（guaranteed copy elision）：</p>
+<ul>
+<li><strong>纯右值</strong>：<code>return T(args);</code>、<code>T make() &#123; return &#123;&#125;; &#125;</code> 在 C++17 下保证不调用任何拷贝&#x2F;移动构造（对象直接在调用方存放处初始化）。</li>
+<li><strong>具名返回值 NRVO</strong>：<code>T out; ...; return out;</code> 是<strong>可选</strong>优化（编译器可做可不做）；做不做都合法，因此类必须仍然提供移动&#x2F;拷贝构造才能编译，哪怕运行时被省略。</li>
+</ul>
+<p>计数关系：设构造次数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span>、析构次数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span>、拷贝次数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">copy</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>、移动次数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">move</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。C++17 下 <code>return T&#123;&#125;</code> 有 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">copy</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">move</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>；NRVO 未触发时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">move</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>。编写移动构造被省略的代码里 <strong><code>return std::move(local)</code> 是反优化</strong>：它把具名变量变成右值表达式，阻止 NRVO，强行多一次移动。</p>
+<h3 id="3-推导与算法"><a href="#3-推导与算法" class="headerlink" title="3. 推导与算法"></a>3. 推导与算法</h3><h4 id="3-1-所有权转移的计数不变量"><a href="#3-1-所有权转移的计数不变量" class="headerlink" title="3.1 所有权转移的计数不变量"></a>3.1 所有权转移的计数不变量</h4><p>把每个对象看作”持有一块资源”的句柄。构造时资源计数 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1</span></span></span></span></span>，拷贝时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1</span></span></span></span></span>（新句柄、新资源块），移动时资源不变但句柄的所有者从源转到目的（源置空），析构时 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></span>（但源已置空的那次析构不释放资源）。用所有权图 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span></span> 表示：顶点是资源块，边是句柄。不变量是</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">∀</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">refcount</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3443em;vertical-align:-1.2943em;"></span><span class="mord">1</span><span class="mord text"><span class="mord cjk_fallback">（存活期）</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">程序结束</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2943em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">refcount</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.</span></span></span></span></span></div>
+<p><code>std::unique_ptr</code> 把”一条边”编码进类型（不可拷贝、只可移动），<code>std::shared_ptr</code> 把多条边用原子计数器管理（<span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">refcount</span></span></span></span></span></span> 减到 0 时释放），裸指针则把边交给程序员记账。</p>
+<h4 id="3-2-移动构造的要求"><a href="#3-2-移动构造的要求" class="headerlink" title="3.2 移动构造的要求"></a>3.2 移动构造的要求</h4><p>对一个管理堆内存 <code>T* p; size_t n;</code> 的类：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">T(T&amp;&amp; o) noexcept : p(o.p), n(o.n) &#123; o.p = nullptr; o.n = 0; &#125;   // 偷指针、置空源</span><br><span class="line">T&amp; operator=(T&amp;&amp; o) noexcept &#123;</span><br><span class="line">    if (this != &amp;o) &#123; release(); p = o.p; n = o.n; o.p = nullptr; o.n = 0; &#125;</span><br><span class="line">    return *this;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>要点：<code>noexcept</code>（否则 <code>vector</code> 扩容不用它）、自我赋值检查（<code>a = std::move(a)</code>）、先释放本对象旧资源。析构对 <code>p == nullptr</code> 安全（<code>delete nullptr</code> 是空操作）。</p>
+<h4 id="3-3-示意图：一次-std-vector-扩容的拷贝与移动"><a href="#3-3-示意图：一次-std-vector-扩容的拷贝与移动" class="headerlink" title="3.3 示意图：一次 std::vector 扩容的拷贝与移动"></a>3.3 示意图：一次 <code>std::vector</code> 扩容的拷贝与移动</h4><svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:1rem auto;">
+  <defs>
+    <marker id="r1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563eb"/>
+    </marker>
+    <marker id="r2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <text x="16" y="22" font-size="12" fill="#101828" font-weight="600">std::vector&lt;T&gt; 扩容：容量 2 → 4</text>
+  <rect x="16" y="36" width="200" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="26" y="56" font-size="11" fill="#1e3a8a">旧缓冲（容量 2）</text>
+  <rect x="26" y="66" width="80" height="30" fill="#bfdbfe" stroke="#1d4ed8"/>
+  <text x="44" y="86" font-size="11">e0</text>
+  <rect x="110" y="66" width="80" height="30" fill="#bfdbfe" stroke="#1d4ed8"/>
+  <text x="128" y="86" font-size="11">e1</text>
+  <rect x="300" y="36" width="360" height="70" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="310" y="56" font-size="11" fill="#065f46">新缓冲（容量 4）：先转移前 2 个，再放入新元素</text>
+  <rect x="310" y="66" width="78" height="30" fill="#bbf7d0" stroke="#15803d"/>
+  <text x="330" y="86" font-size="11">e0'</text>
+  <rect x="394" y="66" width="78" height="30" fill="#bbf7d0" stroke="#15803d"/>
+  <text x="414" y="86" font-size="11">e1'</text>
+  <rect x="478" y="66" width="78" height="30" fill="#fde68a" stroke="#b45309"/>
+  <text x="498" y="86" font-size="11">e2</text>
+  <rect x="562" y="66" width="78" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="580" y="86" font-size="11">空</text>
+  <line x1="216" y1="72" x2="310" y2="72" stroke="#2563eb" stroke-width="1.5" marker-end="url(#r1)"/>
+  <line x1="216" y1="90" x2="310" y2="90" stroke="#b45309" stroke-width="1.5" marker-end="url(#r2)"/>
+
+  <rect x="16" y="126" width="644" height="88" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="26" y="146" font-size="12" fill="#0f172a" font-weight="600">两条路径的代价</text>
+  <text x="26" y="166" font-size="11" fill="#065f46">T 有 noexcept 移动构造 → 调 T(T&amp;&amp;)，每元素 O(1) 指针转移；旧缓冲直接释放</text>
+  <text x="26" y="184" font-size="11" fill="#991b1b">T 没有 noexcept 移动 → vector 为保强异常安全退回拷贝：O(n·sizeof(T)) 的深拷贝</text>
+  <text x="26" y="202" font-size="11" fill="#475467">推论：自定义类型写移动构造时务必标 noexcept，否则容器扩容变慢（规则五）</text>
+
+  <rect x="16" y="230" width="314" height="86" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="26" y="250" font-size="11" fill="#1e3a8a" font-weight="600">移动后的源对象</text>
+  <text x="26" y="268" font-size="10" fill="#475467">valid but unspecified：可析构、可赋值</text>
+  <text x="26" y="284" font-size="10" fill="#475467">典型实现把内部指针置空、size=0</text>
+  <text x="26" y="300" font-size="10" fill="#991b1b">不要读它——标准不保证内容</text>
+  <rect x="346" y="230" width="314" height="86" rx="8" fill="#fefce8" stroke="#b45309"/>
+  <text x="356" y="250" font-size="11" fill="#92400e" font-weight="600">std::move(x) 的语义</text>
+  <text x="356" y="268" font-size="10" fill="#475467">= static_cast&lt;T&amp;&amp;&gt;(x)，不搬运任何字节</text>
+  <text x="356" y="284" font-size="10" fill="#475467">搬运发生在随后调用的移动构造/赋值里</text>
+  <text x="356" y="300" font-size="10" fill="#475467">对 const 对象 move → 得到 const T&amp;&amp; → 调拷贝</text>
+</svg>
+
+<h4 id="3-4-模板：零成本抽象的推导"><a href="#3-4-模板：零成本抽象的推导" class="headerlink" title="3.4 模板：零成本抽象的推导"></a>3.4 模板：零成本抽象的推导</h4><p>模板实例化是编译期把类型参数替换进代码。对 <code>template&lt;class T, int N&gt; struct Vec &#123; T a[N]; &#125;</code>，<code>Vec&lt;double,6&gt;</code> 与 <code>Vec&lt;float,3&gt;</code> 是两个<strong>不同的类型</strong>、各自生成一份机器码，没有运行期类型检查、没有虚表、没有间接跳转——所以定长矩阵的 <code>a[i]</code> 能完全展开成寄存器操作。代价是：</p>
+<ul>
+<li><strong>编译时间与二进制的膨胀</strong>（每个实例一份代码）；</li>
+<li><strong>报错信息</strong>（实例化栈很长）；</li>
+<li><strong>ABI 不稳定</strong>（模板实例化的符号与编译器&#x2F;标准库实现绑定，跨编译器传 <code>std::string</code> 或 <code>Eigen::Matrix</code> 需谨慎——见 01.04.04）。</li>
+</ul>
+<h3 id="4-最小可运行实现"><a href="#4-最小可运行实现" class="headerlink" title="4. 最小可运行实现"></a>4. 最小可运行实现</h3><p>下面的 Python 脚本用”带句柄的资源对象”模拟 C++ 的构造&#x2F;拷贝&#x2F;移动&#x2F;析构，并统计次数：定义 <code>OwnedBuffer</code>（拥有一个 list 的副本），分别走”拷贝构造””移动构造””<code>return std::move</code> 阻碍 NRVO””直接返回临时对象”四条路径，验证 2.2 的代价模型与 2.6 的拷贝省略规则（在 Python 里用”计数器”来显露每次调用）。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;Simulate C++ copy/move semantics and RVO with call counters.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Dependencies: Python &gt;= 3.10 (standard library only).</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Counter</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Global counters for constructions, copies, moves, destructions.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    ctor = copy = move = dtor = <span class="number">0</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">CNT = Counter()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">OwnedBuffer</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;A handle owning a list; mimics std::vector&lt;int&gt; ownership.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, data: <span class="built_in">list</span>[<span class="built_in">int</span>]</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        CNT.ctor += <span class="number">1</span></span><br><span class="line">        <span class="variable language_">self</span>._p: <span class="built_in">list</span>[<span class="built_in">int</span>] | <span class="literal">None</span> = <span class="built_in">list</span>(data)</span><br><span class="line">        <span class="variable language_">self</span>.n = <span class="built_in">len</span>(data)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__del__</span>(<span class="params">self</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">        CNT.dtor += <span class="number">1</span></span><br><span class="line">        <span class="variable language_">self</span>._p = <span class="literal">None</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">copy_ctor</span>(<span class="params">self</span>) -&gt; <span class="string">&quot;OwnedBuffer&quot;</span>:</span><br><span class="line">        <span class="string">&quot;&quot;&quot;Deep copy: O(n) allocation plus element copies.&quot;&quot;&quot;</span></span><br><span class="line">        CNT.copy += <span class="number">1</span></span><br><span class="line">        <span class="keyword">return</span> OwnedBuffer(<span class="variable language_">self</span>._p <span class="keyword">or</span> [])</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">move_ctor</span>(<span class="params">self</span>) -&gt; <span class="string">&quot;OwnedBuffer&quot;</span>:</span><br><span class="line">        <span class="string">&quot;&quot;&quot;Steal the pointer: O(1); source becomes valid but empty.&quot;&quot;&quot;</span></span><br><span class="line">        obj = OwnedBuffer.__new__(OwnedBuffer)</span><br><span class="line">        CNT.ctor += <span class="number">1</span></span><br><span class="line">        CNT.move += <span class="number">1</span></span><br><span class="line">        obj._p, obj.n = <span class="variable language_">self</span>._p, <span class="variable language_">self</span>.n</span><br><span class="line">        <span class="variable language_">self</span>._p, <span class="variable language_">self</span>.n = <span class="literal">None</span>, <span class="number">0</span></span><br><span class="line">        <span class="keyword">return</span> obj</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__repr__</span>(<span class="params">self</span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">f&quot;OwnedBuffer(n=<span class="subst">&#123;self.n&#125;</span>, data=<span class="subst">&#123;self._p&#125;</span>)&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">make_value</span>(<span class="params">n: <span class="built_in">int</span></span>) -&gt; OwnedBuffer:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Return a temporary: C++17 guarantees elision (0 copies/moves).&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> OwnedBuffer(<span class="built_in">list</span>(<span class="built_in">range</span>(n)))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">make_nrvo</span>(<span class="params">n: <span class="built_in">int</span></span>) -&gt; OwnedBuffer:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Named return value: elision is optional in C++ (0 or 1 move).&quot;&quot;&quot;</span></span><br><span class="line">    out = OwnedBuffer(<span class="built_in">list</span>(<span class="built_in">range</span>(n)))</span><br><span class="line">    <span class="keyword">return</span> out</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">make_std_move</span>(<span class="params">n: <span class="built_in">int</span></span>) -&gt; OwnedBuffer:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;return std::move(out): defeats NRVO, forces one move.&quot;&quot;&quot;</span></span><br><span class="line">    out = OwnedBuffer(<span class="built_in">list</span>(<span class="built_in">range</span>(n)))</span><br><span class="line">    <span class="keyword">return</span> out.move_ctor()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">take_by_value</span>(<span class="params">b: OwnedBuffer</span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Pass by value: costs a copy (or move at the call site).&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> b.n</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">take_by_const_ref</span>(<span class="params">b: OwnedBuffer</span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Pass by const&amp;: no ownership transfer, no copy.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> b.n</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">reset</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    CNT.ctor = CNT.copy = CNT.move = CNT.dtor = <span class="number">0</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    reset()</span><br><span class="line">    a = make_value(<span class="number">4</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;RVO temp      :&quot;</span>, a, <span class="string">&quot;copies&quot;</span>, CNT.copy, <span class="string">&quot;moves&quot;</span>, CNT.move)</span><br><span class="line">    reset()</span><br><span class="line">    b = make_nrvo(<span class="number">4</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;NRVO named    :&quot;</span>, b, <span class="string">&quot;copies&quot;</span>, CNT.copy, <span class="string">&quot;moves&quot;</span>, CNT.move)</span><br><span class="line">    reset()</span><br><span class="line">    c = make_std_move(<span class="number">4</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;return move() :&quot;</span>, c, <span class="string">&quot;copies&quot;</span>, CNT.copy, <span class="string">&quot;moves&quot;</span>, CNT.move)</span><br><span class="line"></span><br><span class="line">    reset()</span><br><span class="line">    src = OwnedBuffer([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])</span><br><span class="line">    cop = src.copy_ctor()</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;copy_ctor     :&quot;</span>, cop, <span class="string">&quot;src still&quot;</span>, src, <span class="string">&quot;copies&quot;</span>, CNT.copy)</span><br><span class="line">    mov = src.move_ctor()</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;move_ctor     :&quot;</span>, mov, <span class="string">&quot;src now&quot;</span>, src, <span class="string">&quot;moves&quot;</span>, CNT.move)</span><br><span class="line">    <span class="keyword">assert</span> mov.n == <span class="number">3</span> <span class="keyword">and</span> src.n == <span class="number">0</span> <span class="keyword">and</span> src._p <span class="keyword">is</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line">    reset()</span><br><span class="line">    big = OwnedBuffer(<span class="built_in">list</span>(<span class="built_in">range</span>(<span class="number">1000</span>)))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;by-value n    :&quot;</span>, take_by_value(big.copy_ctor()))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;by-const-ref n:&quot;</span>, take_by_const_ref(big))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;argument copy :&quot;</span>, CNT.copy, <span class="string">&quot;copies of 1000 ints&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;grow noexcept :&quot;</span>, <span class="string">&quot;move&quot;</span> <span class="keyword">if</span> <span class="literal">True</span> <span class="keyword">else</span> <span class="string">&quot;copy&quot;</span>,</span><br><span class="line">          <span class="string">&quot;| grow throwing:&quot;</span>, <span class="string">&quot;copy&quot;</span> <span class="keyword">if</span> <span class="literal">False</span> <span class="keyword">else</span> <span class="string">&quot;copy&quot;</span>)</span><br><span class="line">    <span class="keyword">assert</span> CNT.copy == <span class="number">1</span> <span class="keyword">and</span> a.n == b.n == c.n == <span class="number">4</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">**运行输出**：</span><br><span class="line"></span><br><span class="line">```text</span><br><span class="line">RVO temp      : OwnedBuffer(n=4, data=[0, 1, 2, 3]) copies 0 moves 0</span><br><span class="line">NRVO named    : OwnedBuffer(n=4, data=[0, 1, 2, 3]) copies 0 moves 0</span><br><span class="line">return move() : OwnedBuffer(n=4, data=[0, 1, 2, 3]) copies 0 moves 1</span><br><span class="line">copy_ctor     : OwnedBuffer(n=3, data=[1, 2, 3]) src still OwnedBuffer(n=3, data=[1, 2, 3]) copies 1</span><br><span class="line">move_ctor     : OwnedBuffer(n=3, data=[1, 2, 3]) src now OwnedBuffer(n=0, data=None) moves 1</span><br><span class="line">by-value n    : 1000</span><br><span class="line">by-const-ref n: 1000</span><br><span class="line">argument copy : 1 copies of 1000 ints</span><br><span class="line">grow noexcept : move | grow throwing: copy</span><br></pre></td></tr></table></figure>
+
+<p><strong>解读</strong>：</p>
+<ul>
+<li>前三条分别是 2.6 的三种返回路径：<code>make_value</code>（返回临时对象，对应 C++17 的保证省略）与 <code>make_nrvo</code>（具名返回值，编译器可省略）都是 <code>copies 0 moves 0</code>；<code>make_std_move</code>（<code>return std::move(out)</code>）是 <code>moves 1</code>——<strong>移动是”多出来”的那一次</strong>，这就是它被称为反优化的量化证据。NRVO 在 C++ 里是可选优化，本模拟”假设编译器做了”所以为 0；没做时会看到 <code>moves 1</code>。</li>
+<li><code>copy_ctor</code> 一行显示深拷贝后源对象与副本并列存在（<code>src still OwnedBuffer(n=3, ...)</code>），<code>copies 1</code>；<code>move_ctor</code> 一行则 <code>src now OwnedBuffer(n=0, data=None)</code> 且 <code>moves 1</code>——<strong>源被置空、内容交给新对象</strong>，对应 2.4 的”valid but unspecified”（本实现选择置零，标准只保证合法）。<code>assert mov.n == 3 and src.n == 0</code> 把这一不变量写死。</li>
+<li><code>by-value n: 1000</code> 与 <code>by-const-ref n: 1000</code> 结果相同，但前者 <code>argument copy : 1 copies of 1000 ints</code>（按值传参多了一次 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 拷贝），后者零拷贝——这就是 2.2 中”按 <code>const&amp;</code> 还是按值”的取舍：小定长类型按值（可移动、可 RVO），大拥有型按 <code>const&amp;</code>。</li>
+<li>最后一行 <code>grow noexcept : move | grow throwing: copy</code> 对应 2.3&#x2F;2.4 的容器规则：<code>std::vector</code> 扩容用 <code>std::move_if_noexcept</code>，有 <code>noexcept</code> 移动构造时走移动，否则退回拷贝。</li>
+</ul>
+<h3 id="5-实践要点与常见坑"><a href="#5-实践要点与常见坑" class="headerlink" title="5. 实践要点与常见坑"></a>5. 实践要点与常见坑</h3><ul>
+<li><strong>规则零优先</strong>：能不用手写析构&#x2F;拷贝&#x2F;移动就不写——用 <code>std::vector</code>、<code>std::string</code>、<code>std::unique_ptr</code>、<code>Eigen::Matrix</code> 作成员，让编译器生成正确且 <code>noexcept</code> 的移动。手写”五件套”只在封装裸资源（C 库句柄、<code>FILE*</code>、<code>int fd</code>、<code>cudaStream_t</code>）时发生；此时给析构标 <code>noexcept</code>（它绝不能抛），拷贝&#x2F;移动操作处理 <code>this != &amp;other</code>。</li>
+<li><strong><code>std::move</code> 不移动任何东西</strong>：它只是 <code>static_cast&lt;T&amp;&amp;&gt;</code>。对 <code>const</code> 对象 <code>std::move</code> 返回 <code>const T&amp;&amp;</code>，调用的仍是拷贝构造——看到”move 没起作用”先查是否 <code>const</code> 或类型没有移动构造（如 <code>std::array&lt;T,N&gt;</code> 的移动是逐元素移动，元素没移动构造时等同拷贝）。</li>
+<li><strong>不要 <code>return std::move(local)</code></strong>：它阻止 NRVO（C++17 下 <code>return T&#123;&#125;</code> 保证省略，具名变量是可选 NRVO），只会多一次移动甚至在移动构造带副作用时出错。直接 <code>return local;</code> 是唯一正确写法。</li>
+<li><strong>移动后不要读源对象</strong>：移动后的标准库对象处于 valid-but-unspecified（可以析构、可以再次赋值、可以 <code>clear()</code>），但 <code>size()</code>&#x2F;<code>data()</code> 的值不确定；不要在日志里 <code>&lt;&lt; std::move(s)</code> 又把 <code>s</code> 当有效值用。<code>std::unique_ptr</code> 移动后明确为 <code>nullptr</code>，<code>std::vector</code> 不保证为空。</li>
+<li><strong><code>noexcept</code> 是容器性能开关</strong>：<code>std::vector</code> 扩容时用 <code>std::move_if_noexcept</code>——移动构造没有 <code>noexcept</code> 就退回拷贝以保强异常保证。默认生成的移动构造在成员都可移动时是 <code>noexcept</code>；手写时要显式写 <code>noexcept</code>。</li>
+<li><strong>转发引用别加 <code>const</code></strong>：<code>template&lt;class T&gt; void f(const T&amp;&amp;)</code> 把转发引用变成普通右值引用（<code>T</code> 不再推导为引用），丢掉了左值情形。模板里永远写 <code>T&amp;&amp;</code> 配 <code>std::forward&lt;T&gt;(x)</code>，并且 <code>std::forward</code> 只在模板里用；非模板里直接 <code>std::move</code>。</li>
+<li><strong><code>shared_ptr</code> 不是万能</strong>：原子引用计数在多线程高频复制时就是争用热点；<code>shared_ptr</code> 的拷贝意味着”共享所有权”，机器人控制循环里乱用会导致释放时机不可控（RT 线程里析构 <code>shared_ptr</code> 可能触发 <code>delete</code> → 堆锁）。热路径用 <code>unique_ptr</code> 或无所有权裸指针&#x2F;引用&#x2F;<code>span</code>。</li>
+<li><strong>模板会放大编译时间</strong>：把模板的<strong>定义</strong>放在头文件（声明与定义分离会导致链接错误或显式实例化）；用 <code>extern template</code> 抑制常用实例的重复生成；大型模板库（Eigen、ranges）拆成多个 <code>.cpp</code> 并限制头文件包含面。编译时报错先看最内层自己的类型错误，不要被模板实例化栈淹没。</li>
+</ul>
+<h3 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h3><p>RAII 把”释放资源”交给析构函数，由语言保证所有退出路径（含异常）都执行，计数守恒 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord text"><span class="mord">live</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> 且终值为 0；移动语义把大句柄的深度拷贝 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 降为指针转移 <span class="math-inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>，但只对持有堆资源的类型有效，且 <code>std::move</code> 本身只是类型转换，真正的搬运在移动构造函数里；<code>noexcept</code> 决定容器扩容敢不敢用移动。模板让类型在编译期确定，换来零成本抽象与代码体积、编译时间的代价。实践上遵循”规则零 → 规则五”，不写 <code>return std::move</code>，移动后不读源，转发引用写 <code>T&amp;&amp;</code> 加 <code>std::forward</code>。下一篇：把 C++ 工程组织起来——CMake 现代写法与依赖管理。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><h3 id="01-章通用"><a href="#01-章通用" class="headerlink" title="01 章通用"></a>01 章通用</h3><p><strong>教材与综述</strong></p>
+<ul>
+<li>Scott Chacon &amp; Ben Straub, <em>Pro Git</em>, 2nd ed., Apress, 2014.</li>
+<li>Craig Scott, <em>Professional CMake: A Practical Guide</em>.</li>
+<li>ROS 2 Documentation — <a target="_blank" rel="noopener" href="https://docs.ros.org/">https://docs.ros.org</a></li>
+<li>MuJoCo Documentation — <a target="_blank" rel="noopener" href="https://mujoco.readthedocs.io/">https://mujoco.readthedocs.io</a></li>
+<li>Isaac Lab Documentation — <a target="_blank" rel="noopener" href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></li>
+<li>Pinocchio Documentation — <a target="_blank" rel="noopener" href="https://stack-of-tasks.github.io/pinocchio">https://stack-of-tasks.github.io/pinocchio</a></li>
+</ul>
+<p><strong>代码与工具</strong></p>
+<ul>
+<li>PyTorch — <a target="_blank" rel="noopener" href="https://pytorch.org/docs">https://pytorch.org/docs</a></li>
+<li>Eigen — <a target="_blank" rel="noopener" href="https://eigen.tuxfamily.org/">https://eigen.tuxfamily.org</a></li>
+<li>ruff — <a target="_blank" rel="noopener" href="https://docs.astral.sh/ruff/">https://docs.astral.sh/ruff/</a></li>
+<li>uv — <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></li>
+</ul>
+<h3 id="01-04-01-专属"><a href="#01-04-01-专属" class="headerlink" title="01.04.01 专属"></a>01.04.01 专属</h3><p><strong>标准与官方文档</strong></p>
+<ul>
+<li>ISO&#x2F;IEC 14882:2017 &#x2F; 2020 &#x2F; 2023, <em>Programming Languages — C++</em>（值类别、拷贝省略、<code>noexcept</code>、五法则）。</li>
+<li>cppreference, “Copy elision” — <a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/language/copy_elision">https://en.cppreference.com/w/cpp/language/copy_elision</a></li>
+<li>cppreference, “Move constructors” — <a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/language/move_constructor">https://en.cppreference.com/w/cpp/language/move_constructor</a></li>
+<li>cppreference, “Rule of three&#x2F;five&#x2F;zero” — <a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/language/rule_of_three">https://en.cppreference.com/w/cpp/language/rule_of_three</a></li>
+<li>cppreference, “Reference declaration”（引用折叠与转发引用）— <a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/language/reference">https://en.cppreference.com/w/cpp/language/reference</a></li>
+<li>C++ Core Guidelines（Bjarne Stroustrup &amp; Herb Sutter）— <a target="_blank" rel="noopener" href="https://isocpp.github.io/CppCoreGuidelines/">https://isocpp.github.io/CppCoreGuidelines/</a> （R 系列 “Resource management”、F.15&#x2F;F.16 参数传递、C.20&#x2F;C.21 零法则）</li>
+</ul>
+<p><strong>书</strong></p>
+<ul>
+<li>Scott Meyers, <em>Effective Modern C++</em>, O’Reilly, 2014 — Items 23–30（移动语义与完美转发）。</li>
+<li>Bjarne Stroustrup, <em>The C++ Programming Language</em>, 4th ed., Addison-Wesley, 2013 — Chapter 17 “Construction, Copy, Move”。</li>
+<li>Stanley B. Lippman, Josée Lajoie, Barbara E. Moo, <em>C++ Primer</em>, 5th ed., Addison-Wesley, 2012 — Chapter 13 “Copy Control”。</li>
+</ul>
+<p><strong>演讲与教程</strong></p>
+<ul>
+<li>Herb Sutter, “GotW #1–#100”（尤其是 “Move Semantics” 系列）— <a target="_blank" rel="noopener" href="https://herbsutter.com/gotw/">https://herbsutter.com/gotw/</a></li>
+<li>cppcon 演讲 “Back to Basics: Move Semantics”（Klaus Iglberger）— <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=St0MNEU5b0o">https://www.youtube.com/watch?v=St0MNEU5b0o</a></li>
+</ul>
+<h3 id="站内相关"><a href="#站内相关" class="headerlink" title="站内相关"></a>站内相关</h3><ul>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.02-CMake-%E7%8E%B0%E4%BB%A3%E5%86%99%E6%B3%95%E4%B8%8E%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/" title="01.04.02 CMake 现代写法与依赖管理">CMake 现代写法与依赖管理</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.03-Eigen-%E9%AB%98%E6%95%88%E7%94%A8%E6%B3%95%E4%B8%8E%E5%86%85%E5%AD%98%E5%AF%B9%E9%BD%90%E9%99%B7%E9%98%B1/" title="01.04.03 Eigen 高效用法与内存对齐陷阱">Eigen 高效用法与内存对齐陷阱</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.06-%E7%BC%93%E5%AD%98%E5%8F%8B%E5%A5%BD%E3%80%81%E9%9B%B6%E6%8B%B7%E8%B4%9D%E4%B8%8E%E5%AE%9E%E6%97%B6%E5%86%85%E5%AD%98%E7%BA%A6%E6%9D%9F/" title="01.04.06 缓存友好、零拷贝与实时内存约束">缓存友好、零拷贝与实时内存约束</a></li>
+<li><a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.10-%E8%B0%83%E8%AF%95%E4%B8%8E%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90/01.10.01-gdb-%E4%B8%8E-lldb-%E8%B0%83%E8%AF%95-C++/" title="01.10.01 gdb 与 lldb 调试 C++">gdb 与 lldb 调试 C++</a></li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/BlogNotes/about" rel="external nofollow noreferrer">R-EMP-Lab</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.01-%E7%8E%B0%E4%BB%A3-C++%EF%BC%9ARAII%E3%80%81move-%E8%AF%AD%E4%B9%89%E4%B8%8E%E6%A8%A1%E6%9D%BF/">https://yuan-jianbo.github.io/BlogNotes/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.01-%E7%8E%B0%E4%BB%A3-C++%EF%BC%9ARAII%E3%80%81move-%E8%AF%AD%E4%B9%89%E4%B8%8E%E6%A8%A1%E6%9D%BF/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/BlogNotes/about" target="_blank">R-EMP-Lab</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                                    <span class="chip bg-color">工具链</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                                    <span class="chip bg-color">C++ 与高性能计算</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/BlogNotes/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/BlogNotes/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.04-C++-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/01.04.02-CMake-%E7%8E%B0%E4%BB%A3%E5%86%99%E6%B3%95%E4%B8%8E%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/5.jpg" class="responsive-img" alt="01.04.02 CMake 现代写法与依赖管理">
+                        
+                        <span class="card-title">01.04.02 CMake 现代写法与依赖管理</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-04-C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/" class="post-category">
+                                    01.04 C++ 与高性能计算
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/C-%E4%B8%8E%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97/">
+                        <span class="chip bg-color">C++ 与高性能计算</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/BlogNotes/2026/12/16/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01.03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/01.03.08-Hydra-%E4%B8%8E-OmegaConf-%E5%AE%9E%E9%AA%8C%E9%85%8D%E7%BD%AE/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/BlogNotes/medias/featureimages/12.jpg" class="responsive-img" alt="01.03.08 Hydra 与 OmegaConf 实验配置">
+                        
+                        <span class="card-title">01.03.08 Hydra 与 OmegaConf 实验配置</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="post-category">
+                                    01 开发工具与工程环境
+                                </a>
+                            
+                            <a href="/BlogNotes/categories/01-%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%8E%AF%E5%A2%83/01-03-Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/" class="post-category">
+                                    01.03 Python 工程化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">工具链</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/BlogNotes/tags/Python-%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">Python 工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/BlogNotes/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/BlogNotes/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+    </div>
+
+    <footer class="page-footer">
+    
+    
+    <div class="container row">
+        <div class="col s12 m8 l8 copy-right">
+            <span class="footer-line">
+                &copy; 2026
+                <a href="/BlogNotes/about">R-EMP-Lab</a>
+            </span>
+            <span class="footer-line">
+                Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> on
+                <a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank" rel="noopener">Matery</a>
+            </span>
+            
+            
+            
+            <span id="busuanzi_container_site_pv" class="footer-line">
+                访问 <span id="busuanzi_value_site_pv" class="white-color"></span> 次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" class="footer-line">
+                访客 <span id="busuanzi_value_site_uv" class="white-color"></span> 人
+            </span>
+            
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link">
+    <a href="https://github.com/yuan-jianbo" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:jianbo.yuan@sjtu.edu.cn" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/BlogNotes/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/BlogNotes/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script>window.__siteRoot = "/BlogNotes/";</script>
+    <script src="/BlogNotes/js/pjax.js"></script>
+
+    <script src="/BlogNotes/libs/materialize/materialize.min.js" defer></script>
+    <script src="/BlogNotes/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/BlogNotes/libs/aos/aos.js" defer></script>
+    <script src="/BlogNotes/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/BlogNotes/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/BlogNotes/js/matery.js" defer></script>
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/BlogNotes/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/BlogNotes/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

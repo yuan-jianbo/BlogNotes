@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 626 505" width="626" height="505" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="626" height="505" fill="#ffffff"/>
+  <rect x="244.0" y="16.0" width="138.0" height="35.0" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="257.0" y="37.7" font-size="14.0" fill="#1e3a8a">STATE_MACHINE:</text>
+  <line x1="313.0" y1="54.0" x2="313.0" y2="74.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="313.0,76.0 309.4,70.0 316.6,70.0" fill="#1d4ed8"/>
+  <rect x="68.0" y="77.0" width="490.0" height="35.0" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="81.0" y="98.7" font-size="14.0" fill="#134e4a">S0 预对准: 视觉/示教给出 x0,y0; 销端到孔口上方 5–10 mm</text>
+  <line x1="313.0" y1="115.0" x2="313.0" y2="135.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="313.0,137.0 309.4,131.0 316.6,131.0" fill="#1d4ed8"/>
+  <rect x="44.0" y="138.0" width="538.0" height="73.0" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="57.0" y="159.7" font-size="14.0" fill="#78350f">S1 向下保护运动 (guarded move, axis=z, v=5 mm/s, F_th=F0)</text>
+  <text x="57.0" y="178.7" font-size="14.0" fill="#78350f">├─ 无接触到行程底 → 报错：孔未找到 / 偏太远 → 转 S4 搜索</text>
+  <text x="57.0" y="197.7" font-size="14.0" fill="#78350f">└─ 接触 → S2</text>
+  <line x1="313.0" y1="214.0" x2="313.0" y2="234.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="313.0,236.0 309.4,230.0 316.6,230.0" fill="#1d4ed8"/>
+  <rect x="16.0" y="237.0" width="594.0" height="54.0" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="29.0" y="258.7" font-size="14.0" fill="#4c1d95">S2 判断是否进入倒角: 记录 F_z; 若 F_z 稳定上升且 |F_x| 小 → S3 插入</text>
+  <text x="29.0" y="277.7" font-size="14.0" fill="#4c1d95">若 F_z 快速上升(&gt; 2 F0) 或 |F_x| 较大 → 顶在平面 → S4</text>
+  <line x1="313.0" y1="294.0" x2="313.0" y2="314.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="313.0,316.0 309.4,310.0 316.6,310.0" fill="#1d4ed8"/>
+  <rect x="20.0" y="317.0" width="586.0" height="73.0" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="33.0" y="338.7" font-size="14.0" fill="#14532d">S3 顺应插入: 轴向阻抗/速度控制 (sliding v=5 mm/s, F_z ≤ F_target),</text>
+  <text x="33.0" y="357.7" font-size="14.0" fill="#14532d">横向/转角切到低压刚度 k_x; 若 F_z &gt; F_limit → 回退 1 mm, 转 S4</text>
+  <text x="33.0" y="376.7" font-size="14.0" fill="#14532d">到目标深度 → 完成</text>
+  <line x1="313.0" y1="393.0" x2="313.0" y2="413.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="313.0,415.0 309.4,409.0 316.6,409.0" fill="#1d4ed8"/>
+  <rect x="44.0" y="416.0" width="538.0" height="73.0" rx="7" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="57.0" y="437.7" font-size="14.0" fill="#881337">S4 螺旋搜索: 从当前点出发, Δr = 1.5c, v=20 mm/s, 力阈值 F_th</text>
+  <text x="57.0" y="456.7" font-size="14.0" fill="#881337">找到 (|F| &lt; F_th) → 回 S1 (在该点重新向下)</text>
+  <text x="57.0" y="475.7" font-size="14.0" fill="#881337">超时 5 s → 报错 / 切换圆摆 / 提示人工</text>
+</svg>

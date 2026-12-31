@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 520" width="714" height="520" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="714" height="520" fill="#ffffff"/>
+  <rect x="124.0" y="16.0" width="466.0" height="35.0" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="137.0" y="37.7" font-size="14.0" fill="#1e3a8a">阶段 A: 动作感知未来嵌入模型预训练 (跨本体, ~2000 小时)</text>
+  <line x1="357.0" y1="54.0" x2="357.0" y2="74.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="357.0,76.0 353.4,70.0 360.6,70.0" fill="#1d4ed8"/>
+  <rect x="16.0" y="77.0" width="682.0" height="92.0" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="29.0" y="98.7" font-size="14.0" fill="#134e4a">输入: 图像 256x256 + 语言指令</text>
+  <text x="29.0" y="117.7" font-size="14.0" fill="#134e4a">SigLIP-2 视觉/文本编码器 → 256 patch token + 32 语言 token = 288 token</text>
+  <text x="29.0" y="136.7" font-size="14.0" fill="#134e4a">4 层 self-attention 融合 → Q-former 用 32 个可学习 query 压缩 → 32 个 VL token</text>
+  <text x="29.0" y="155.7" font-size="14.0" fill="#134e4a">把该嵌入接到 8 层 DiT, 用流匹配目标端到端训练 (256xH100, batch 8192, 150k steps)</text>
+  <line x1="357.0" y1="172.0" x2="357.0" y2="192.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="357.0,194.0 353.4,188.0 360.6,188.0" fill="#1d4ed8"/>
+  <rect x="64.0" y="195.0" width="586.0" height="149.0" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="77.0" y="216.7" font-size="14.0" fill="#78350f">阶段 B: 策略后训练 (域内多任务或真机)</text>
+  <text x="77.0" y="235.7" font-size="14.0" fill="#78350f">输入序列 = [state tokens | noisy action tokens | M=32 future tokens]</text>
+  <text x="77.0" y="254.7" font-size="14.0" fill="#78350f">每个 DiT block: self-attention(序列) 交替 cross-attention(ℓ_t)</text>
+  <text x="77.0" y="273.7" font-size="14.0" fill="#78350f">第 L=6 层取 future token 激活 f → MLP → f'</text>
+  <text x="77.0" y="292.7" font-size="14.0" fill="#78350f">目标 g = 冻结/EMA 的嵌入模型对观测 I_{t+H} 的编码</text>
+  <text x="77.0" y="311.7" font-size="14.0" fill="#78350f">L = ||V_θ(τ,A^τ,q) - (ε - A)||²  +  λ · (1 - cos(f', g))</text>
+  <text x="77.0" y="330.7" font-size="14.0" fill="#78350f">λ=0.2, 目标端用 EMA (η=0.995) 更新</text>
+  <line x1="357.0" y1="347.0" x2="357.0" y2="367.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="357.0,369.0 353.4,363.0 360.6,363.0" fill="#1d4ed8"/>
+  <rect x="220.0" y="370.0" width="274.0" height="35.0" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="233.0" y="391.7" font-size="14.0" fill="#4c1d95">推理: 4 步 Euler 去噪出动作块</text>
+  <line x1="357.0" y1="408.0" x2="357.0" y2="428.0" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="357.0,430.0 353.4,424.0 360.6,424.0" fill="#1d4ed8"/>
+  <rect x="112.0" y="431.0" width="490.0" height="73.0" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="125.0" y="452.7" font-size="14.0" fill="#14532d">阶段 C: 用无动作人类视频共训</text>
+  <text x="125.0" y="471.7" font-size="14.0" fill="#14532d">人类视频只提供 (o_t, o_{t+H}) 对 → 只计算 λ · L_align 项</text>
+  <text x="125.0" y="490.7" font-size="14.0" fill="#14532d">机器人演示同时计算 L_fm 与 L_align</text>
+</svg>

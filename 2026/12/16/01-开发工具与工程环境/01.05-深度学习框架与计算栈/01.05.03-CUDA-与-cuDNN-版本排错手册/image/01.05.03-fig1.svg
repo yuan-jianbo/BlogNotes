@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 569" width="834" height="569" style="max-width:100%;height:auto;display:block;margin:1rem auto;" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">
+  <rect x="0" y="0" width="834" height="569" fill="#ffffff"/>
+  <rect x="16.0" y="16.0" width="546.0" height="90.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="36.7" font-size="14.0" fill="#1e3a8a">┌─ 0. nvidia-smi 有输出吗？ ── 否 ─▶ 驱动/内核模块问题:</text>
+  <text x="29.0" y="55.7" font-size="14.0" fill="#1e3a8a">"Failed to initialize NVML" → 驱动未装/版本不匹配/容器未挂 --gpus</text>
+  <text x="29.0" y="74.7" font-size="14.0" fill="#1e3a8a">Windows: WDDM↔TCC; WSL2: 宿主机驱动 + 勿在 WSL 装驱动</text>
+  <text x="29.0" y="93.7" font-size="14.0" fill="#1e3a8a">是</text>
+  <rect x="16.0" y="112.0" width="34.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="132.7" font-size="14.0" fill="#1e3a8a">▼</text>
+  <rect x="16.0" y="151.0" width="802.0" height="52.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="171.7" font-size="14.0" fill="#1e3a8a">┌─ 1. 读三行: nvidia-smi 的 CUDA Version = c_max;  torch.version.cuda = c_w;  cudnn.version() = k</text>
+  <text x="29.0" y="190.7" font-size="14.0" fill="#1e3a8a"></text>
+  <rect x="16.0" y="209.0" width="762.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="229.7" font-size="14.0" fill="#1e3a8a">c_w is None ────────────────▶ CPU wheel: 重装 pip install torch==X --index-url .../whl/cu124</text>
+  <rect x="16.0" y="248.0" width="594.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="268.7" font-size="14.0" fill="#1e3a8a">c_w &gt; c_max ────────────────▶ 驱动太旧: 升驱动 或 改装较低的 cuXX wheel</text>
+  <rect x="16.0" y="287.0" width="674.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="307.7" font-size="14.0" fill="#1e3a8a">import 失败, 含 libcudart.so.XX ─▶ cudart 不在搜索路径: ldconfig -p | grep cudart</text>
+  <rect x="16.0" y="326.0" width="770.0" height="52.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="346.7" font-size="14.0" fill="#1e3a8a">import OK, 首次 conv → undefined symbol cudnn* ─▶ cuDNN 主版本冲突: ldconfig -p | grep cudnn;</text>
+  <text x="29.0" y="365.7" font-size="14.0" fill="#1e3a8a">删系统 libcudnn8，或让 nvidia/cudnn/lib 在前</text>
+  <rect x="16.0" y="384.0" width="738.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="404.7" font-size="14.0" fill="#1e3a8a">no kernel image is available ─▶ 架构不在 arch_list: 换 wheel 或 TORCH_CUDA_ARCH_LIST 重编</text>
+  <rect x="16.0" y="423.0" width="570.0" height="52.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="443.7" font-size="14.0" fill="#1e3a8a">illegal memory access / device-side assert ─▶ 代码越界 (非版本问题):</text>
+  <text x="29.0" y="462.7" font-size="14.0" fill="#1e3a8a">CUDA_LAUNCH_BLOCKING=1 + compute-sanitizer 定位 kernel</text>
+  <rect x="16.0" y="481.0" width="674.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="501.7" font-size="14.0" fill="#1e3a8a">多卡 NCCL ... unhandled system error ─▶ NCCL_DEBUG=INFO; NCCL_SOCKET_IFNAME=eth0;</text>
+  <rect x="16.0" y="520.0" width="234.0" height="33.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="29.0" y="540.7" font-size="14.0" fill="#1e3a8a">容器 --ipc=host; 防火墙/IB</text>
+</svg>
